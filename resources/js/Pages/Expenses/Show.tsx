@@ -1,0 +1,399 @@
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { useState } from 'react';
+
+interface Props {
+    expense: {
+        id: number;
+        expense_code: string;
+        expense_date: string;
+        state: string;
+        total_amount: number;
+        tax_amount: number;
+        invoice_no?: string;
+        notes?: string;
+        void_reason?: string;
+        voided_at?: string;
+        vendor?: { id: number; name: string };
+        vendor_name_adhoc?: string;
+        creator_name?: string;
+        voided_by_name?: string;
+        settled_amount: number;
+        outstanding_balance: number;
+        payment_status: string;
+        allocations: Array<{
+            id: number;
+            description?: string;
+            quantity: number;
+            unit_price: number;
+            line_total: number;
+            is_overhead: boolean;
+            project?: { id: number; project_code: string; title: string };
+            category: { id: number; name: string };
+        }>;
+        settlements: Array<{
+            id: number;
+            payment_date: string;
+            amount: number;
+            method: string;
+            reference?: string;
+            notes?: string;
+            creator?: { name: string };
+        }>;
+        documents: Array<{
+            id: number;
+            file_name: string;
+            file_path: string;
+            file_type?: string;
+            file_size: number;
+        }>;
+    };
+}
+
+export default function Show({ expense }: Props) {
+    const [showVoidModal, setShowVoidModal] = useState(false);
+    const [showSettleModal, setShowSettleModal] = useState(false);
+
+    const voidForm = useForm({
+        void_reason: '',
+    });
+
+    const settleForm = useForm({
+        payment_date: new Date().toISOString().split('T')[0],
+        amount: expense.outstanding_balance > 0 ? String(expense.outstanding_balance) : '',
+        method: 'Cash',
+        reference: '',
+        notes: '',
+    });
+
+    const formatCurrency = (val: number) => {
+        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+
+    const handlePost = () => {
+        if (confirm(`Post expense ${expense.expense_code} to incurred costs?`)) {
+            useForm().post(route('expenses.post', expense.id));
+        }
+    };
+
+    const handleVoid = (e: React.FormEvent) => {
+        e.preventDefault();
+        voidForm.post(route('expenses.void', expense.id), {
+            onSuccess: () => setShowVoidModal(false),
+        });
+    };
+
+    const handleSettle = (e: React.FormEvent) => {
+        e.preventDefault();
+        settleForm.post(route('expenses.settle', expense.id), {
+            onSuccess: () => setShowSettleModal(false),
+        });
+    };
+
+    return (
+        <AuthenticatedLayout
+            header={
+                <div className="flex justify-between items-center">
+                    <div className="flex items-center space-x-3">
+                        <span className="font-mono text-sm px-2.5 py-1 rounded bg-slate-100 text-slate-800 font-bold">
+                            {expense.expense_code}
+                        </span>
+                        <h1 className="text-xl font-bold text-slate-900">
+                            Vendor Bill: {expense.vendor?.name ?? expense.vendor_name_adhoc ?? 'Ad-hoc'}
+                        </h1>
+                        <span className={`text-xs px-2.5 py-0.5 rounded font-bold border ${
+                            expense.state === 'Posted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                            expense.state === 'Voided' ? 'bg-red-50 text-red-700 border-red-200' :
+                            'bg-slate-100 text-slate-700 border-slate-200'
+                        }`}>
+                            {expense.state}
+                        </span>
+                        <span className={`text-xs px-2.5 py-0.5 rounded font-bold border ${
+                            expense.payment_status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                            expense.payment_status === 'Partially Paid' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                            'bg-slate-100 text-slate-700 border-slate-200'
+                        }`}>
+                            {expense.payment_status}
+                        </span>
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                        {expense.state === 'Draft' && (
+                            <button
+                                onClick={handlePost}
+                                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm"
+                            >
+                                Post to Costs
+                            </button>
+                        )}
+                        {expense.state === 'Posted' && (
+                            <button
+                                onClick={() => setShowVoidModal(true)}
+                                className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm"
+                            >
+                                Void Expense
+                            </button>
+                        )}
+                        {expense.state === 'Posted' && expense.outstanding_balance > 0 && (
+                            <button
+                                onClick={() => setShowSettleModal(true)}
+                                className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm"
+                            >
+                                Record Payment Settlement
+                            </button>
+                        )}
+                        <Link
+                            href={route('expenses.index')}
+                            className="text-xs font-semibold text-slate-600 hover:text-slate-800 ml-2"
+                        >
+                            &larr; Back
+                        </Link>
+                    </div>
+                </div>
+            }
+        >
+            <Head title={`Expense ${expense.expense_code}`} />
+
+            {/* Void Notice */}
+            {expense.state === 'Voided' && (
+                <div className="bg-red-50 border border-red-200 p-4 rounded-xl mb-6 text-red-800 text-sm">
+                    <strong>Transaction Voided:</strong> {expense.void_reason} (Voided on {expense.voided_at} by {expense.voided_by_name ?? 'System'}).
+                    Cost impact has been reversed while preserving historical audit trail.
+                </div>
+            )}
+
+            {/* Top Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div className="text-xs text-slate-400 font-bold uppercase">Total Incurred</div>
+                    <div className="text-xl font-extrabold text-slate-900 mt-1">{formatCurrency(expense.total_amount)}</div>
+                    <div className="text-xs text-slate-500 mt-1">Tax: {formatCurrency(expense.tax_amount)}</div>
+                </div>
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div className="text-xs text-slate-400 font-bold uppercase">Settled Payments</div>
+                    <div className="text-xl font-extrabold text-emerald-600 mt-1">{formatCurrency(expense.settled_amount)}</div>
+                    <div className="text-xs text-slate-500 mt-1">{expense.settlements.length} payment records</div>
+                </div>
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div className="text-xs text-slate-400 font-bold uppercase">Payable Balance</div>
+                    <div className="text-xl font-extrabold text-amber-700 mt-1">{formatCurrency(expense.outstanding_balance)}</div>
+                    <div className="text-xs text-slate-500 mt-1">Due to vendor</div>
+                </div>
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <div className="text-xs text-slate-400 font-bold uppercase">Voucher Metadata</div>
+                    <div className="text-xs text-slate-700 mt-1">Date: {expense.expense_date}</div>
+                    <div className="text-xs text-slate-700">Invoice #: {expense.invoice_no || '—'}</div>
+                </div>
+            </div>
+
+            {/* Line Items Table */}
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mb-6">
+                <h2 className="text-base font-bold text-slate-800 mb-4">Cost Line Allocations</h2>
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                    <thead className="bg-slate-50 text-slate-400 uppercase text-xs">
+                        <tr>
+                            <th className="py-2 text-left">Description</th>
+                            <th className="py-2 text-left">Category</th>
+                            <th className="py-2 text-left">Allocated Target</th>
+                            <th className="py-2 text-right">Quantity</th>
+                            <th className="py-2 text-right">Unit Price</th>
+                            <th className="py-2 text-right">Line Total</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                        {expense.allocations.map((a) => (
+                            <tr key={a.id}>
+                                <td className="py-3 font-medium text-slate-900">{a.description || '—'}</td>
+                                <td className="py-3 text-slate-600">{a.category.name}</td>
+                                <td className="py-3">
+                                    {a.is_overhead ? (
+                                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-700">
+                                            Company Overhead
+                                        </span>
+                                    ) : a.project ? (
+                                        <Link href={route('projects.show', a.project.id)} className="text-blue-600 font-semibold hover:underline">
+                                            {a.project.project_code} - {a.project.title}
+                                        </Link>
+                                    ) : (
+                                        <span className="text-slate-400">Unallocated</span>
+                                    )}
+                                </td>
+                                <td className="py-3 text-right text-slate-700">{a.quantity}</td>
+                                <td className="py-3 text-right text-slate-700">{formatCurrency(a.unit_price)}</td>
+                                <td className="py-3 text-right font-bold text-slate-900">{formatCurrency(a.line_total)}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Supplier Settlements (Payments Made) */}
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mb-6">
+                <h2 className="text-base font-bold text-slate-800 mb-4">Supplier Payment Settlements</h2>
+                <table className="min-w-full divide-y divide-slate-200 text-sm">
+                    <thead className="bg-slate-50 text-slate-400 uppercase text-xs">
+                        <tr>
+                            <th className="py-2 text-left">Payment Date</th>
+                            <th className="py-2 text-left">Method</th>
+                            <th className="py-2 text-left">Reference</th>
+                            <th className="py-2 text-left">Recorded By</th>
+                            <th className="py-2 text-right">Settled Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                        {expense.settlements.map((s) => (
+                            <tr key={s.id}>
+                                <td className="py-3 text-slate-900 font-medium">{s.payment_date}</td>
+                                <td className="py-3 text-slate-700">{s.method}</td>
+                                <td className="py-3 text-slate-600">{s.reference || '—'}</td>
+                                <td className="py-3 text-slate-500 text-xs">{s.creator?.name ?? 'System'}</td>
+                                <td className="py-3 text-right font-bold text-emerald-600">{formatCurrency(s.amount)}</td>
+                            </tr>
+                        ))}
+                        {expense.settlements.length === 0 && (
+                            <tr>
+                                <td colSpan={5} className="py-4 text-center text-slate-400">No payment settlements recorded yet.</td>
+                            </tr>
+                        )}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Attached Documents */}
+            {expense.documents.length > 0 && (
+                <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                    <h2 className="text-base font-bold text-slate-800 mb-3">Attached Receipt / Bill Proof</h2>
+                    <div className="flex flex-wrap gap-4">
+                        {expense.documents.map((doc) => (
+                            <a
+                                key={doc.id}
+                                href={`/storage/${doc.file_path}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex items-center space-x-2 px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-sm text-blue-600 font-semibold"
+                            >
+                                <span>📄 {doc.file_name}</span>
+                                <span className="text-xs text-slate-400">({Math.round(doc.file_size / 1024)} KB)</span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {/* Void Modal */}
+            {showVoidModal && (
+                <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
+                        <h3 className="text-lg font-bold text-slate-900 mb-2">Void Expense Voucher</h3>
+                        <p className="text-xs text-slate-500 mb-4">
+                            Voiding reverses the incurred cost effect from project budgets while preserving the audit record.
+                        </p>
+                        <form onSubmit={handleVoid} className="space-y-4">
+                            <div>
+                                <label className="block text-xs font-bold uppercase text-slate-500 mb-1">Mandatory Reason for Voiding *</label>
+                                <textarea
+                                    rows={3}
+                                    value={voidForm.data.void_reason}
+                                    onChange={(e) => voidForm.setData('void_reason', e.target.value)}
+                                    placeholder="State why this expense is being voided..."
+                                    className="w-full rounded-lg border-slate-300 text-sm"
+                                    required
+                                ></textarea>
+                            </div>
+                            <div className="flex justify-end space-x-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowVoidModal(false)}
+                                    className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={voidForm.processing}
+                                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-bold"
+                                >
+                                    Confirm Void
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {/* Settle Modal */}
+            {showSettleModal && (
+                <div className="fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-xl max-w-md w-full p-6 shadow-xl">
+                        <h3 className="text-lg font-bold text-slate-900 mb-2">Record Supplier Settlement</h3>
+                        <p className="text-xs text-slate-500 mb-4">
+                            Disburse payment against this bill. Settling settles liability; it does NOT create a new project cost.
+                        </p>
+                        <form onSubmit={handleSettle} className="space-y-4">
+                            <div>
+                                <label className="block text-xs font-bold uppercase text-slate-500 mb-1">Payment Date</label>
+                                <input
+                                    type="date"
+                                    value={settleForm.data.payment_date}
+                                    onChange={(e) => settleForm.setData('payment_date', e.target.value)}
+                                    className="w-full rounded-lg border-slate-300 text-sm"
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold uppercase text-slate-500 mb-1">Amount (LKR) *</label>
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    max={expense.outstanding_balance}
+                                    value={settleForm.data.amount}
+                                    onChange={(e) => settleForm.setData('amount', e.target.value)}
+                                    className="w-full rounded-lg border-slate-300 text-sm font-bold"
+                                    required
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold uppercase text-slate-500 mb-1">Payment Method</label>
+                                <select
+                                    value={settleForm.data.method}
+                                    onChange={(e) => settleForm.setData('method', e.target.value)}
+                                    className="w-full rounded-lg border-slate-300 text-sm"
+                                >
+                                    <option value="Cash">Cash</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Cheque">Cheque</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-xs font-bold uppercase text-slate-500 mb-1">Reference #</label>
+                                <input
+                                    type="text"
+                                    placeholder="Cheque # or transfer ref"
+                                    value={settleForm.data.reference}
+                                    onChange={(e) => settleForm.setData('reference', e.target.value)}
+                                    className="w-full rounded-lg border-slate-300 text-sm"
+                                />
+                            </div>
+                            <div className="flex justify-end space-x-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowSettleModal(false)}
+                                    className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-600"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={settleForm.processing}
+                                    className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold"
+                                >
+                                    Record Payment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+        </AuthenticatedLayout>
+    );
+}

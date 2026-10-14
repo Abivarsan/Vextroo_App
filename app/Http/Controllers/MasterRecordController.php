@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AuditEvent;
+use App\Models\Client;
+use App\Models\ExpenseCategory;
+use App\Models\SystemSetting;
+use App\Models\Trade;
+use App\Models\Vendor;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class MasterRecordController extends Controller
+{
+    public function clientsIndex(): Response
+    {
+        $clients = Client::withCount('projects')->latest()->paginate(20);
+        $nextNum = Client::withTrashed()->count() + 1;
+        $suggestedCode = 'CLI-' . str_pad((string)$nextNum, 3, '0', STR_PAD_LEFT);
+
+        return Inertia::render('Masters/Clients', [
+            'clients' => $clients,
+            'suggestedCode' => $suggestedCode,
+        ]);
+    }
+
+    public function storeClient(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'client_code' => ['required', 'string', 'unique:clients,client_code'],
+            'name' => ['required', 'string', 'max:255'],
+            'organization' => ['nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'billing_address' => ['nullable', 'string'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $client = Client::create(array_merge($validated, ['status' => 'active']));
+        AuditEvent::log('created', 'Client', $client->id, null, $client->toArray());
+
+        return back()->with('success', "Client {$client->name} registered.");
+    }
+
+    public function vendorsIndex(): Response
+    {
+        $vendors = Vendor::withCount('expenses')->latest()->paginate(20);
+        $nextNum = Vendor::withTrashed()->count() + 1;
+        $suggestedCode = 'VEN-' . str_pad((string)$nextNum, 3, '0', STR_PAD_LEFT);
+
+        return Inertia::render('Masters/Vendors', [
+            'vendors' => $vendors,
+            'suggestedCode' => $suggestedCode,
+        ]);
+    }
+
+    public function storeVendor(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'vendor_code' => ['required', 'string', 'unique:vendors,vendor_code'],
+            'name' => ['required', 'string', 'max:255'],
+            'type' => ['required', 'string', 'in:supplier,subcontractor'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'bank_reference' => ['nullable', 'string'],
+            'notes' => ['nullable', 'string'],
+        ]);
+
+        $vendor = Vendor::create(array_merge($validated, ['status' => 'active']));
+        AuditEvent::log('created', 'Vendor', $vendor->id, null, $vendor->toArray());
+
+        return back()->with('success', "Vendor {$vendor->name} registered.");
+    }
+
+    public function categoriesAndTrades(): Response
+    {
+        $categories = ExpenseCategory::all();
+        $trades = Trade::all();
+        $settings = [
+            'currency' => SystemSetting::get('currency', 'LKR'),
+            'timezone' => SystemSetting::get('timezone', 'Asia/Colombo'),
+            'standard_hours_per_day' => (float)SystemSetting::get('standard_hours_per_day', 8.0),
+            'overtime_multiplier' => (float)SystemSetting::get('overtime_multiplier', 1.5),
+        ];
+
+        return Inertia::render('Masters/Settings', [
+            'categories' => $categories,
+            'trades' => $trades,
+            'settings' => $settings,
+        ]);
+    }
+
+    public function storeCategory(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string'],
+        ]);
+
+        ExpenseCategory::create($validated);
+        return back()->with('success', 'Expense category created.');
+    }
+
+    public function storeTrade(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string'],
+        ]);
+
+        Trade::create($validated);
+        return back()->with('success', 'Trade created.');
+    }
+
+    public function updateSettings(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'standard_hours_per_day' => ['required', 'numeric', 'min:1', 'max:24'],
+            'overtime_multiplier' => ['required', 'numeric', 'min:1', 'max:5'],
+        ]);
+
+        SystemSetting::set('standard_hours_per_day', $validated['standard_hours_per_day']);
+        SystemSetting::set('overtime_multiplier', $validated['overtime_multiplier']);
+
+        return back()->with('success', 'Operational settings updated.');
+    }
+}
