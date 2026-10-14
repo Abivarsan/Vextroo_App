@@ -1,58 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Vextroo Construction Management Web Application (v1.0)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern, full-stack construction project management, workforce tracking, and financial control web application built with **Laravel 11**, **Inertia.js**, **React 18**, **TypeScript**, and **Tailwind CSS**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Quick Start Guide (For Developers & Teammates)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Follow these steps to set up and run the application on your local machine in under 5 minutes.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Prerequisites
+Ensure you have the following installed on your machine:
+- **Git**: [https://git-scm.com/](https://git-scm.com/)
+- **PHP 8.2 or 8.3** with extensions (`pdo_sqlite`, `curl`, `mbstring`, `fileinfo`, `openssl`)
+- **Composer**: [https://getcomposer.org/](https://getcomposer.org/)
+- **Node.js (v18 or v20 LTS)** and **npm**: [https://nodejs.org/](https://nodejs.org/)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 2. Clone & Branch Setup
 
 ```bash
-composer require laravel/boost --dev
+# Clone the repository
+git clone https://github.com/Abivarsan/Vextroo_App.git
 
-php artisan boost:install
+# Navigate into the application root
+cd Vextroo_App/vextroo-app
+
+# Switch to your assigned development branch:
+# If you are Sabeesan:
+git checkout sabeesan
+
+# If you are Abivarsan:
+git checkout Abivarsan
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+### 3. Install Dependencies
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# Install PHP backend dependencies
+composer install
 
-## Code of Conduct
+# Install Frontend JavaScript dependencies
+npm install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+### 4. Environment Configuration
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Copy the environment template
+cp .env.example .env
 
-## License
+# Generate the application encryption key
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+### 5. Database Initialization (SQLite)
+
+The application uses SQLite for zero-configuration, self-contained local development.
+
+#### On Windows (PowerShell):
+```powershell
+New-Item -ItemType File -Path database\database.sqlite -Force
+php artisan migrate --seed
+```
+
+#### On Windows (Command Prompt):
+```cmd
+type nul > database\database.sqlite
+php artisan migrate --seed
+```
+
+#### On macOS / Linux / Git Bash:
+```bash
+touch database/database.sqlite
+php artisan migrate --seed
+```
+
+---
+
+### 6. Run the Application
+
+Open **two terminal tabs** in the `vextroo-app` directory:
+
+#### Terminal 1 — Backend Web Server:
+```bash
+php artisan serve
+```
+> The application will be running at: **[http://localhost:8000](http://localhost:8000)**
+
+#### Terminal 2 — Frontend Hot Module Replacement (Vite):
+```bash
+npm run dev
+```
+
+---
+
+## 🔑 Default Login Credentials
+
+The database seeder pre-populates the system with initial test accounts:
+
+| Role | Username | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- | :--- |
+| **System Administrator** | `admin` | `admin@vextroo.com` | `Password123!` | Full access + User Provisioning & Audit Log |
+| **Operational Staff** | `staff` | `staff@vextroo.com` | `Password123!` | Projects, Workforce, Petty Cash, Site Ops |
+
+*Note: You can log in using either your **username** or **email** alongside your password.*
+
+---
+
+## 🌿 Git Branching Strategy & Workflow
+
+The repository is structured with the following branch hierarchy:
+
+```text
+main (Production)
+ └── dev (Integration)
+      └── v1 (Stable Release v1.0 Base)
+           ├── Abivarsan (Abivarsan's Feature Branch)
+           └── sabeesan  (Sabeesan's Feature Branch)
+```
+
+### Daily Development Routine for Teammates
+
+#### 1. Always pull the latest base changes before starting work:
+```bash
+git fetch origin
+git merge origin/v1
+```
+
+#### 2. Work on your feature, then stage and commit:
+```bash
+git add .
+git commit -m "feat(module): description of changes"
+```
+
+#### 3. Push to your personal branch:
+- **If you are Sabeesan**:
+  ```bash
+  git push origin sabeesan
+  ```
+- **If you are Abivarsan**:
+  ```bash
+  git push origin Abivarsan
+  ```
+
+#### 4. Merging features back into `v1`:
+When a feature is finished and tested:
+1. Open a Pull Request from `sabeesan` &rarr; `v1` (or `Abivarsan` &rarr; `v1`) on GitHub, or
+2. Fast-forward merge via command line:
+   ```bash
+   git checkout v1
+   git pull origin v1
+   git merge sabeesan
+   php artisan test
+   git push origin v1
+   ```
+
+---
+
+## 🧪 Running Automated Tests
+
+Run the full PHPUnit feature test suite (59 tests):
+```bash
+php artisan test
+```
+
+To run a specific test suite:
+```bash
+php artisan test tests/Feature/Auth/UsernameAuthenticationTest.php
+php artisan test tests/Feature/Auth/UserDeactivationTest.php
+```
+
+---
+
+## 🛠️ Tech Stack & Key Modules
+- **Framework**: Laravel 11 (PHP 8.3)
+- **Frontend**: React 18, TypeScript, Inertia.js v2, Tailwind CSS, Lucide React
+- **Database**: SQLite (default dev) / MySQL / PostgreSQL ready
+- **Key Modules**:
+  - Authentication & Role Management (`AUTH-01`, `USR-01`, `USR-02`)
+  - Client & Vendor Management (`CLI-01`, `VND-01`)
+  - Project Tracking & Multi-Tier WBS Tasks (`PRJ-01` to `PRJ-05`, `TSK-01` to `TSK-03`)
+  - Workforce & Attendance Registry (`WKF-01`, `ATT-01`)
+  - Payroll & Advances Ledger (`PAY-01` to `PAY-03`, `ADV-01` to `ADV-03`)
+  - Expense Management & Settlement Approvals (`EXP-01` to `EXP-04`)
+  - Client Invoicing & Receipts (`INV-01` to `INV-03`, `REC-01` to `REC-03`)
