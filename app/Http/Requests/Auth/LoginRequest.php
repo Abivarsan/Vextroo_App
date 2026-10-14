@@ -50,6 +50,22 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // USR-02: Deactivated staff cannot authenticate
+        if (! Auth::user()->isActive()) {
+            Auth::guard('web')->logout();
+            $this->session()->invalidate();
+            $this->session()->regenerateToken();
+
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => 'This account has been deactivated. Please contact an administrator.',
+            ]);
+        }
+
+        // Update last login timestamp upon successful active login
+        Auth::user()->update(['last_login_at' => now()]);
+
         RateLimiter::clear($this->throttleKey());
     }
 
