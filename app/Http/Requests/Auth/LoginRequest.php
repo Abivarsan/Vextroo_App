@@ -28,7 +28,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ];
     }
@@ -42,7 +42,18 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        // Resolve user by either email or username (AUTH-01)
+        $loginInput = trim($this->input('email'));
+        $user = \App\Models\User::where('email', $loginInput)
+            ->orWhere('username', strtolower($loginInput))
+            ->first();
+
+        $credentials = [
+            'email' => $user ? $user->email : $loginInput,
+            'password' => $this->string('password')->toString(),
+        ];
+
+        if (! Auth::attempt($credentials, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

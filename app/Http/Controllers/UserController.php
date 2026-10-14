@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,6 +26,7 @@ class UserController extends Controller
         $users = User::latest()->get()->map(fn($u) => [
             'id' => $u->id,
             'name' => $u->name,
+            'username' => $u->username,
             'email' => $u->email,
             'phone' => $u->phone,
             'role' => $u->role,
@@ -44,16 +46,28 @@ class UserController extends Controller
             abort(403, 'Unauthorized. Admin only.');
         }
 
+        if (!$request->filled('username') && $request->filled('name')) {
+            $slug = Str::slug($request->input('name'), '.');
+            if (empty($slug) && $request->filled('email')) {
+                $slug = explode('@', (string) $request->input('email'))[0];
+            }
+            $request->merge(['username' => $slug]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'username' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[a-zA-Z0-9._-]+$/', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:50'],
             'password' => ['required', 'string', 'min:8'],
             'role' => ['required', 'string', 'in:staff,admin'],
+        ], [
+            'username.regex' => 'The username may only contain letters, numbers, dots, dashes, and underscores.',
         ]);
 
         $user = User::create([
             'name' => $validated['name'],
+            'username' => strtolower($validated['username']),
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
@@ -63,11 +77,12 @@ class UserController extends Controller
 
         AuditEvent::log('created', 'User', $user->id, null, [
             'name' => $user->name,
+            'username' => $user->username,
             'email' => $user->email,
             'role' => $user->role,
         ]);
 
-        return back()->with('success', "User {$user->name} ({$user->role}) created successfully.");
+        return back()->with('success', "User {$user->name} (@{$user->username}) created successfully.");
     }
 
     public function toggleStatus(User $user): RedirectResponse

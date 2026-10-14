@@ -5,6 +5,7 @@ import { useState } from 'react';
 interface UserItem {
     id: number;
     name: string;
+    username: string;
     email: string;
     phone: string | null;
     role: string;
@@ -24,6 +25,7 @@ export default function Index({ users }: Props) {
 
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
+        username: '',
         email: '',
         phone: '',
         password: '',
@@ -35,6 +37,29 @@ export default function Index({ users }: Props) {
     });
 
     const statusForm = useForm({});
+
+    const handleNameChange = (val: string) => {
+        const slug = val
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '.')
+            .replace(/\.+/g, '.')
+            .replace(/^\.|\.$/g, '');
+
+        setData((prev) => {
+            const prevSlug = prev.name
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '.')
+                .replace(/\.+/g, '.')
+                .replace(/^\.|\.$/g, '');
+
+            const isUntouched = prev.username === '' || prev.username === prevSlug;
+            return {
+                ...prev,
+                name: val,
+                username: isUntouched ? slug : prev.username,
+            };
+        });
+    };
 
     const handleCreateUser = (e: React.FormEvent) => {
         e.preventDefault();
@@ -132,7 +157,11 @@ export default function Index({ users }: Props) {
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="text-xs text-slate-400 font-mono">{u.email}</div>
+                                        <div className="flex items-center space-x-2 text-xs">
+                                            <span className="font-mono text-blue-600 font-semibold">@{u.username || '—'}</span>
+                                            <span className="text-slate-300">•</span>
+                                            <span className="text-slate-400 font-mono">{u.email}</span>
+                                        </div>
                                     </td>
                                     <td className="px-4 py-3 text-slate-600">{u.phone || '—'}</td>
                                     <td className="px-4 py-3 text-center">
@@ -210,12 +239,46 @@ export default function Index({ users }: Props) {
                                     <input
                                         type="text"
                                         value={data.name}
-                                        onChange={(e) => setData('name', e.target.value)}
+                                        onChange={(e) => handleNameChange(e.target.value)}
                                         placeholder="e.g. Kamal Silva"
                                         className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
                                         required
                                     />
                                     {errors.name && <p className="text-xs text-rose-500 mt-1">{errors.name}</p>}
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-1">
+                                        Username * (AUTH-01)
+                                    </label>
+                                    <div className="relative rounded-lg">
+                                        <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 font-mono text-sm pointer-events-none">@</span>
+                                        <input
+                                            type="text"
+                                            value={data.username}
+                                            onChange={(e) => setData('username', e.target.value.toLowerCase().replace(/[^a-z0-9_.-]/g, ''))}
+                                            placeholder="kamal.silva"
+                                            className="w-full pl-8 border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500 font-mono"
+                                            required
+                                        />
+                                    </div>
+                                    {errors.username && <p className="text-xs text-rose-500 mt-1">{errors.username}</p>}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-1">
+                                        Email Login *
+                                    </label>
+                                    <input
+                                        type="email"
+                                        value={data.email}
+                                        onChange={(e) => setData('email', e.target.value)}
+                                        placeholder="user@vextroo.com"
+                                        className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
+                                        required
+                                    />
+                                    {errors.email && <p className="text-xs text-rose-500 mt-1">{errors.email}</p>}
                                 </div>
                                 <div>
                                     <label className="block text-sm font-semibold text-slate-700 mb-1">
@@ -237,20 +300,6 @@ export default function Index({ users }: Props) {
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-semibold text-slate-700 mb-1">
-                                        Email Login *
-                                    </label>
-                                    <input
-                                        type="email"
-                                        value={data.email}
-                                        onChange={(e) => setData('email', e.target.value)}
-                                        placeholder="user@vextroo.com"
-                                        className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
-                                        required
-                                    />
-                                    {errors.email && <p className="text-xs text-rose-500 mt-1">{errors.email}</p>}
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-semibold text-slate-700 mb-1">
                                         Phone Number
                                     </label>
                                     <input
@@ -260,23 +309,23 @@ export default function Index({ users }: Props) {
                                         placeholder="+94 77 123 4567"
                                         className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
                                     />
+                                    {errors.phone && <p className="text-xs text-rose-500 mt-1">{errors.phone}</p>}
                                 </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-semibold text-slate-700 mb-1">
-                                    Initial Password *
-                                </label>
-                                <input
-                                    type="password"
-                                    value={data.password}
-                                    onChange={(e) => setData('password', e.target.value)}
-                                    placeholder="Minimum 8 characters"
-                                    className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
-                                    required
-                                    minLength={8}
-                                />
-                                {errors.password && <p className="text-xs text-rose-500 mt-1">{errors.password}</p>}
+                                <div>
+                                    <label className="block text-sm font-semibold text-slate-700 mb-1">
+                                        Initial Password *
+                                    </label>
+                                    <input
+                                        type="password"
+                                        value={data.password}
+                                        onChange={(e) => setData('password', e.target.value)}
+                                        placeholder="Minimum 8 characters"
+                                        className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
+                                        required
+                                        minLength={8}
+                                    />
+                                    {errors.password && <p className="text-xs text-rose-500 mt-1">{errors.password}</p>}
+                                </div>
                             </div>
 
                             <div className="flex justify-end space-x-3 pt-3 border-t border-slate-200">

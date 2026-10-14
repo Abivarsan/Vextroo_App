@@ -40,12 +40,13 @@ export default function Login({
 
             <form onSubmit={submit}>
                 <div>
-                    <InputLabel htmlFor="email" value="Email" />
+                    <InputLabel htmlFor="email" value="Email or Username" />
 
                     <TextInput
                         id="email"
-                        type="email"
+                        type="text"
                         name="email"
+                        placeholder="user@vextroo.com or username"
                         value={data.email}
                         className="mt-1 block w-full"
                         autoComplete="username"

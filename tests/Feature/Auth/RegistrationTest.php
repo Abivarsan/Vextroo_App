@@ -33,6 +33,7 @@ class RegistrationTest extends TestCase
 
         $response = $this->actingAs($admin)->post(route('users.store'), [
             'name' => 'Site Manager Kamal',
+            'username' => 'kamal.silva',
             'email' => 'kamal@vextroo.com',
             'phone' => '+94771234567',
             'password' => 'SecurePass123!',
@@ -41,6 +42,7 @@ class RegistrationTest extends TestCase
 
         $response->assertRedirect();
         $this->assertDatabaseHas('users', [
+            'username' => 'kamal.silva',
             'email' => 'kamal@vextroo.com',
             'role' => 'staff',
             'status' => 'active',
