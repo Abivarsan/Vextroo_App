@@ -22,6 +22,27 @@ export default function Index({ users }: Props) {
     const currentUser = usePage().props.auth.user;
     const [showCreateModal, setShowCreateModal] = useState(false);
     const [resettingUser, setResettingUser] = useState<UserItem | null>(null);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
+
+    const activeCount = users.filter((u) => u.status === 'active').length;
+    const inactiveCount = users.filter((u) => u.status === 'inactive').length;
+
+    const filteredUsers = users.filter((u) => {
+        const matchesStatus =
+            statusFilter === 'all' ||
+            u.status.toLowerCase() === statusFilter;
+
+        const query = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+            !query ||
+            u.name.toLowerCase().includes(query) ||
+            (u.username && u.username.toLowerCase().includes(query)) ||
+            u.email.toLowerCase().includes(query) ||
+            (u.phone && u.phone.toLowerCase().includes(query));
+
+        return matchesStatus && matchesQuery;
+    });
 
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
@@ -126,10 +147,86 @@ export default function Index({ users }: Props) {
                 </div>
             </div>
 
+            {/* Search & Status Filter Controls (USR-03 · P1) */}
+            <div className="bg-white border border-slate-200 rounded-xl p-4 mb-6 shadow-sm flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+                {/* Search Input */}
+                <div className="relative flex-1">
+                    <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </span>
+                    <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search users by name, @username, email, or phone..."
+                        className="w-full pl-9 pr-12 py-2 border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
+                    />
+                    {searchQuery && (
+                        <button
+                            type="button"
+                            onClick={() => setSearchQuery('')}
+                            className="absolute inset-y-0 right-0 pr-3 flex items-center text-xs font-semibold text-slate-400 hover:text-slate-600"
+                        >
+                            Clear
+                        </button>
+                    )}
+                </div>
+
+                {/* Status Filter Tabs (USR-03 · P1) */}
+                <div className="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200 text-xs font-semibold self-start md:self-auto">
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter('all')}
+                        className={`px-3 py-1.5 rounded-md transition-colors ${
+                            statusFilter === 'all'
+                                ? 'bg-white text-blue-700 shadow-sm font-bold'
+                                : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                    >
+                        All Users ({users.length})
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter('active')}
+                        className={`px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
+                            statusFilter === 'active'
+                                ? 'bg-white text-emerald-700 shadow-sm font-bold'
+                                : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                    >
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                        <span>Active ({activeCount})</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setStatusFilter('inactive')}
+                        className={`px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
+                            statusFilter === 'inactive'
+                                ? 'bg-white text-rose-700 shadow-sm font-bold'
+                                : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                    >
+                        <span className="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
+                        <span>Inactive ({inactiveCount})</span>
+                    </button>
+                </div>
+            </div>
+
             {/* Users Table */}
             <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
                 <div className="p-4 border-b border-slate-200 flex justify-between items-center">
-                    <h2 className="font-bold text-slate-900">Registered System Users ({users.length})</h2>
+                    <div className="flex items-center space-x-2">
+                        <h2 className="font-bold text-slate-900">
+                            Registered System Users ({filteredUsers.length}{filteredUsers.length !== users.length ? ` of ${users.length}` : ''})
+                        </h2>
+                        {(searchQuery || statusFilter !== 'all') && (
+                            <span className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200 font-semibold">
+                                Filtered
+                            </span>
+                        )}
+                    </div>
                     <span className="text-xs text-slate-500">RBAC Role-Based Access Control</span>
                 </div>
 
@@ -141,76 +238,100 @@ export default function Index({ users }: Props) {
                                 <th className="px-4 py-3 text-left">Contact Phone</th>
                                 <th className="px-4 py-3 text-center">System Role</th>
                                 <th className="px-4 py-3 text-center">Account Status</th>
+                                <th className="px-4 py-3 text-left">Created Date</th>
                                 <th className="px-4 py-3 text-left">Last Login</th>
                                 <th className="px-4 py-3 text-center">Actions</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                            {users.map((u) => (
-                                <tr key={u.id} className="hover:bg-slate-50 transition-colors">
-                                    <td className="px-4 py-3">
-                                        <div className="font-semibold text-slate-900 flex items-center space-x-2">
-                                            <span>{u.name}</span>
-                                            {u.id === currentUser.id && (
-                                                <span className="text-xs bg-blue-100 text-blue-800 font-bold px-1.5 py-0.2 rounded">
-                                                    You
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div className="flex items-center space-x-2 text-xs">
-                                            <span className="font-mono text-blue-600 font-semibold">@{u.username || '—'}</span>
-                                            <span className="text-slate-300">•</span>
-                                            <span className="text-slate-400 font-mono">{u.email}</span>
-                                        </div>
-                                    </td>
-                                    <td className="px-4 py-3 text-slate-600">{u.phone || '—'}</td>
-                                    <td className="px-4 py-3 text-center">
-                                        <span
-                                            className={`px-2.5 py-0.5 text-xs rounded-full font-bold uppercase tracking-wider ${
-                                                u.role === 'admin'
-                                                    ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
-                                            }`}
-                                        >
-                                            {u.role}
-                                        </span>
-                                    </td>
-                                    <td className="px-4 py-3 text-center">
-                                        <span
-                                            className={`px-2 py-0.5 text-xs rounded-full font-bold uppercase ${
-                                                u.status === 'active'
-                                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                                    : 'bg-rose-50 text-rose-700 border border-rose-200'
-                                            }`}
-                                        >
-                                            {u.status}
-                                        </span>
-                                    </td>
-                                    <td className="px-4 py-3 text-slate-500 text-xs">
-                                        {u.last_login_at || 'Never'}
-                                    </td>
-                                    <td className="px-4 py-3 text-center space-x-2">
-                                        <button
-                                            onClick={() => setResettingUser(u)}
-                                            className="text-xs text-blue-600 hover:text-blue-800 font-semibold"
-                                        >
-                                            Reset Password
-                                        </button>
-                                        {u.id !== currentUser.id && (
+                            {filteredUsers.length === 0 ? (
+                                <tr>
+                                    <td colSpan={7} className="px-4 py-12 text-center text-slate-500">
+                                        <p className="text-sm font-medium">No system users found matching your search or filter.</p>
+                                        {(searchQuery || statusFilter !== 'all') && (
                                             <button
-                                                onClick={() => handleToggleStatus(u)}
-                                                className={`text-xs font-semibold ${
-                                                    u.status === 'active'
-                                                        ? 'text-rose-600 hover:text-rose-800'
-                                                        : 'text-emerald-600 hover:text-emerald-800'
-                                                }`}
+                                                type="button"
+                                                onClick={() => {
+                                                    setSearchQuery('');
+                                                    setStatusFilter('all');
+                                                }}
+                                                className="mt-2 text-xs text-blue-600 hover:underline font-semibold"
                                             >
-                                                {u.status === 'active' ? 'Deactivate' : 'Activate'}
+                                                Reset all filters
                                             </button>
                                         )}
                                     </td>
                                 </tr>
-                            ))}
+                            ) : (
+                                filteredUsers.map((u) => (
+                                    <tr key={u.id} className="hover:bg-slate-50 transition-colors">
+                                        <td className="px-4 py-3">
+                                            <div className="font-semibold text-slate-900 flex items-center space-x-2">
+                                                <span>{u.name}</span>
+                                                {u.id === currentUser.id && (
+                                                    <span className="text-xs bg-blue-100 text-blue-800 font-bold px-1.5 py-0.2 rounded">
+                                                        You
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="flex items-center space-x-2 text-xs">
+                                                <span className="font-mono text-blue-600 font-semibold">@{u.username || '—'}</span>
+                                                <span className="text-slate-300">•</span>
+                                                <span className="text-slate-400 font-mono">{u.email}</span>
+                                            </div>
+                                        </td>
+                                        <td className="px-4 py-3 text-slate-600">{u.phone || '—'}</td>
+                                        <td className="px-4 py-3 text-center">
+                                            <span
+                                                className={`px-2.5 py-0.5 text-xs rounded-full font-bold uppercase tracking-wider ${
+                                                    u.role === 'admin'
+                                                        ? 'bg-purple-100 text-purple-800 border border-purple-200'
+                                                        : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                                }`}
+                                            >
+                                                {u.role}
+                                            </span>
+                                        </td>
+                                        <td className="px-4 py-3 text-center">
+                                            <span
+                                                className={`px-2 py-0.5 text-xs rounded-full font-bold uppercase ${
+                                                    u.status === 'active'
+                                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                                        : 'bg-rose-50 text-rose-700 border border-rose-200'
+                                                }`}
+                                            >
+                                                {u.status}
+                                            </span>
+                                        </td>
+                                        <td className="px-4 py-3 text-slate-600 text-xs font-mono">
+                                            {u.created_at ? u.created_at.split(' ')[0] : '—'}
+                                        </td>
+                                        <td className="px-4 py-3 text-slate-500 text-xs">
+                                            {u.last_login_at || 'Never'}
+                                        </td>
+                                        <td className="px-4 py-3 text-center space-x-2">
+                                            <button
+                                                onClick={() => setResettingUser(u)}
+                                                className="text-xs text-blue-600 hover:text-blue-800 font-semibold"
+                                            >
+                                                Reset Password
+                                            </button>
+                                            {u.id !== currentUser.id && (
+                                                <button
+                                                    onClick={() => handleToggleStatus(u)}
+                                                    className={`text-xs font-semibold ${
+                                                        u.status === 'active'
+                                                            ? 'text-rose-600 hover:text-rose-800'
+                                                            : 'text-emerald-600 hover:text-emerald-800'
+                                                    }`}
+                                                >
+                                                    {u.status === 'active' ? 'Deactivate' : 'Activate'}
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
                         </tbody>
                     </table>
                 </div>
