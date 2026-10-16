@@ -30,6 +30,6 @@ class ProjectBudget extends Model
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo(ExpenseCategory::class, 'category_id');
+        return $this->belongsTo(ExpenseCategory::class, 'category_id')->withTrashed();
     }
 }

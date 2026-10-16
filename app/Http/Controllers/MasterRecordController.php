@@ -10,6 +10,7 @@ use App\Models\Trade;
 use App\Models\Vendor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -45,6 +46,28 @@ class MasterRecordController extends Controller
         return back()->with('success', "Client {$client->name} registered.");
     }
 
+    public function toggleClientStatus(Client $client): RedirectResponse
+    {
+        $newStatus = $client->status === 'active' ? 'inactive' : 'active';
+        $client->update(['status' => $newStatus]);
+
+        AuditEvent::log('updated', 'Client', $client->id, null, ['status' => $newStatus]);
+
+        return back()->with('success', "Client {$client->name} marked as {$newStatus}.");
+    }
+
+    public function destroyClient(Client $client): RedirectResponse
+    {
+        $clientName = $client->name;
+        $beforeState = $client->toArray();
+
+        $client->delete();
+
+        AuditEvent::log('deleted', 'Client', $client->id, $beforeState, null);
+
+        return back()->with('success', "Client {$clientName} deleted successfully.");
+    }
+
     public function vendorsIndex(): Response
     {
         $vendors = Vendor::withCount('expenses')->latest()->paginate(20);
@@ -75,10 +98,40 @@ class MasterRecordController extends Controller
         return back()->with('success', "Vendor {$vendor->name} registered.");
     }
 
+    public function toggleVendorStatus(Vendor $vendor): RedirectResponse
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Unauthorized action. Only administrators can change vendor status.');
+        }
+
+        $newStatus = $vendor->status === 'active' ? 'inactive' : 'active';
+        $vendor->update(['status' => $newStatus]);
+
+        AuditEvent::log('updated', 'Vendor', $vendor->id, null, ['status' => $newStatus]);
+
+        return back()->with('success', "Vendor {$vendor->name} marked as {$newStatus}.");
+    }
+
+    public function destroyVendor(Vendor $vendor): RedirectResponse
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Unauthorized action. Only administrators can delete vendors.');
+        }
+
+        $vendorName = $vendor->name;
+        $beforeState = $vendor->toArray();
+
+        $vendor->delete();
+
+        AuditEvent::log('deleted', 'Vendor', $vendor->id, $beforeState, null);
+
+        return back()->with('success', "Vendor {$vendorName} deleted successfully.");
+    }
+
     public function categoriesAndTrades(): Response
     {
-        $categories = ExpenseCategory::all();
-        $trades = Trade::all();
+        $categories = ExpenseCategory::withCount(['allocations', 'budgets'])->get();
+        $trades = Trade::withCount('workers')->get();
         $settings = [
             'currency' => SystemSetting::get('currency', 'LKR'),
             'timezone' => SystemSetting::get('timezone', 'Asia/Colombo'),
@@ -100,8 +153,38 @@ class MasterRecordController extends Controller
             'description' => ['nullable', 'string'],
         ]);
 
-        ExpenseCategory::create($validated);
+        ExpenseCategory::create(array_merge($validated, ['status' => 'active']));
         return back()->with('success', 'Expense category created.');
+    }
+
+    public function toggleCategoryStatus(ExpenseCategory $category): RedirectResponse
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Unauthorized action. Only administrators can change category status.');
+        }
+
+        $newStatus = $category->status === 'active' ? 'inactive' : 'active';
+        $category->update(['status' => $newStatus]);
+
+        AuditEvent::log('updated', 'ExpenseCategory', $category->id, null, ['status' => $newStatus]);
+
+        return back()->with('success', "Expense category '{$category->name}' marked as {$newStatus}.");
+    }
+
+    public function destroyCategory(ExpenseCategory $category): RedirectResponse
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Unauthorized action. Only administrators can delete categories.');
+        }
+
+        $name = $category->name;
+        $beforeState = $category->toArray();
+
+        $category->delete();
+
+        AuditEvent::log('deleted', 'ExpenseCategory', $category->id, $beforeState, null);
+
+        return back()->with('success', "Expense category '{$name}' deleted successfully.");
     }
 
     public function storeTrade(Request $request): RedirectResponse
@@ -111,8 +194,38 @@ class MasterRecordController extends Controller
             'description' => ['nullable', 'string'],
         ]);
 
-        Trade::create($validated);
+        Trade::create(array_merge($validated, ['status' => 'active']));
         return back()->with('success', 'Trade created.');
+    }
+
+    public function toggleTradeStatus(Trade $trade): RedirectResponse
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Unauthorized action. Only administrators can change trade status.');
+        }
+
+        $newStatus = $trade->status === 'active' ? 'inactive' : 'active';
+        $trade->update(['status' => $newStatus]);
+
+        AuditEvent::log('updated', 'Trade', $trade->id, null, ['status' => $newStatus]);
+
+        return back()->with('success', "Trade '{$trade->name}' marked as {$newStatus}.");
+    }
+
+    public function destroyTrade(Trade $trade): RedirectResponse
+    {
+        if (!Auth::user()->isAdmin()) {
+            abort(403, 'Unauthorized action. Only administrators can delete trades.');
+        }
+
+        $name = $trade->name;
+        $beforeState = $trade->toArray();
+
+        $trade->delete();
+
+        AuditEvent::log('deleted', 'Trade', $trade->id, $beforeState, null);
+
+        return back()->with('success', "Trade '{$name}' deleted successfully.");
     }
 
     public function updateSettings(Request $request): RedirectResponse

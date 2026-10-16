@@ -95,24 +95,24 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
             header={
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <div className="flex items-center space-x-2 text-xs text-slate-500 mb-1">
-                            <span className="font-medium text-slate-700">Financial Intelligence</span>
+                        <div className="flex items-center space-x-2 text-xs text-[#8A8A8A] mb-1">
+                            <span className="font-medium text-[#E0E0E0]">Financial Intelligence</span>
                             <span>/</span>
                             <span>Standard Operational Reports</span>
                         </div>
-                        <h1 className="text-xl font-bold text-slate-900">{reportData.title || activeReportMeta.name}</h1>
-                        <p className="text-sm text-slate-500">{activeReportMeta.desc}</p>
+                        <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">{reportData.title || activeReportMeta.name}</h1>
+                        <p className="text-sm text-[#E0E0E0]">{activeReportMeta.desc}</p>
                     </div>
-                    <div className="flex space-x-2">
+                    <div className="flex items-center space-x-2">
                         <button
                             onClick={() => window.print()}
-                            className="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-semibold px-4 py-2 rounded-lg shadow-sm"
+                            className="bg-[#242424] hover:bg-[#2E2E2E] border border-[#383838] text-[#FFFFFF] text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-colors"
                         >
                             Print Report
                         </button>
                         <a
                             href={exportUrl}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm flex items-center space-x-1.5"
+                            className="bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-lg shadow-sm flex items-center space-x-1.5 transition-colors"
                             download
                         >
                             <span>Download CSV</span>
@@ -124,11 +124,12 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
         >
             <Head title={`Reports - ${reportCode}`} />
 
-            {/* Reports Navigation Bar / Dropdown */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4 mb-6 shadow-sm">
-                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">
-                    Select Standard Operational Report (R01 – R12)
-                </div>
+            <div className="space-y-6 animate-fade-in">
+                {/* Reports Navigation Bar / Dropdown */}
+                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-2xl p-4 sm:p-5 mb-6 shadow-lg">
+                    <div className="text-xs font-bold text-[#8A8A8A] uppercase tracking-wider mb-3">
+                        Select Standard Operational Report (R01 – R12)
+                    </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
                     {REPORT_CATALOGUE.map((rep) => (
                         <button
@@ -136,12 +137,12 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                             onClick={() => handleReportSelect(rep.code)}
                             className={`p-2.5 rounded-lg border text-left transition-all ${
                                 rep.code === reportCode
-                                    ? 'bg-blue-50 border-blue-500 text-blue-900 ring-2 ring-blue-500/20'
-                                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300'
+                                    ? 'bg-[#242424] border-[#DF0A14] text-[#FFFFFF] ring-2 ring-[#DF0A14]/30'
+                                    : 'bg-[#1F1F1F] border-[#2E2E2E] text-[#E0E0E0] hover:bg-[#242424] hover:border-[#383838]'
                             }`}
                         >
                             <div className="flex items-center justify-between">
-                                <span className={`text-xs font-bold font-mono ${rep.code === reportCode ? 'text-blue-600' : 'text-slate-500'}`}>
+                                <span className={`text-xs font-bold font-mono ${rep.code === reportCode ? 'text-[#DF0A14]' : 'text-[#8A8A8A]'}`}>
                                     {rep.code}
                                 </span>
                             </div>
@@ -152,19 +153,19 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
             </div>
 
             {/* Filter Controls Bar */}
-            <form onSubmit={handleApplyFilters} className="bg-white border border-slate-200 rounded-xl p-4 mb-6 shadow-sm flex flex-wrap gap-4 items-end">
+            <form onSubmit={handleApplyFilters} className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-4 mb-6 shadow-sm flex flex-wrap gap-4 items-end">
                 <div className="min-w-[200px] flex-1">
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label className="block text-xs font-semibold text-[#E0E0E0] mb-1">
                         Filter by Project (If applicable)
                     </label>
                     <select
                         value={selectedProject}
                         onChange={(e) => setSelectedProject(e.target.value)}
-                        className="w-full border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                     >
-                        <option value="">-- All Projects --</option>
+                        <option value="" className="bg-[#1E1E1E] text-[#8A8A8A]">-- All Projects --</option>
                         {projects.map((p) => (
-                            <option key={p.id} value={p.id}>
+                            <option key={p.id} value={p.id} className="bg-[#1E1E1E] text-[#FFFFFF]">
                                 {p.title} ({p.project_code})
                             </option>
                         ))}
@@ -172,33 +173,33 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                 </div>
 
                 <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label className="block text-xs font-semibold text-[#E0E0E0] mb-1">
                         Start Date
                     </label>
                     <input
                         type="date"
                         value={startDate}
                         onChange={(e) => setStartDate(e.target.value)}
-                        className="border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
+                        className="bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                     />
                 </div>
 
                 <div>
-                    <label className="block text-xs font-semibold text-slate-600 mb-1">
+                    <label className="block text-xs font-semibold text-[#E0E0E0] mb-1">
                         End Date
                     </label>
                     <input
                         type="date"
                         value={endDate}
                         onChange={(e) => setEndDate(e.target.value)}
-                        className="border-slate-300 rounded-lg text-sm focus:ring-blue-500 focus:border-blue-500"
+                        className="bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                     />
                 </div>
 
                 <div className="flex space-x-2">
                     <button
                         type="submit"
-                        className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-semibold shadow-sm"
+                        className="px-4 py-2 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-lg text-sm font-bold shadow-sm transition-colors"
                     >
                         Apply Filters
                     </button>
@@ -206,27 +207,27 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
             </form>
 
             {/* Report Data Table */}
-            <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+            <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
+                <div className="p-4 border-b border-[#2E2E2E] flex justify-between items-center bg-[#242424]">
                     <div className="flex items-center space-x-2">
-                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">
+                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#1E1E1E] text-[#DF0A14] border border-[#383838]">
                             {reportCode}
                         </span>
-                        <h2 className="font-bold text-slate-900">{reportData.title}</h2>
+                        <h2 className="font-bold text-[#FFFFFF]">{reportData.title}</h2>
                     </div>
-                    <span className="text-xs text-slate-500 font-medium">
+                    <span className="text-xs text-[#8A8A8A] font-medium">
                         {reportData.rows?.length || 0} Records generated
                     </span>
                 </div>
 
                 <div className="overflow-x-auto">
                     {(!reportData.columns || reportData.columns.length === 0 || !reportData.rows || reportData.rows.length === 0) ? (
-                        <div className="p-12 text-center text-slate-400">
+                        <div className="p-12 text-center text-[#8A8A8A]">
                             No records found for the selected filter parameters.
                         </div>
                     ) : (
-                        <table className="min-w-full divide-y divide-slate-200 text-sm">
-                            <thead className="bg-slate-50 text-slate-500 uppercase text-xs font-semibold">
+                        <table className="min-w-full divide-y divide-[#282828] text-sm">
+                            <thead className="bg-[#242424] text-[#E0E0E0] uppercase text-xs font-semibold">
                                 <tr>
                                     {reportData.columns.map((col) => (
                                         <th
@@ -254,9 +255,9 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                     ))}
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-[#282828]">
                                 {reportData.rows.map((row, idx) => (
-                                    <tr key={idx} className="hover:bg-slate-50 transition-colors">
+                                    <tr key={idx} className="hover:bg-[#242424]/60 transition-colors">
                                         {reportData.columns.map((col) => {
                                             const val = row[col.key];
                                             const isNumeric =
@@ -278,8 +279,8 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                                     key={col.key}
                                                     className={`px-4 py-3 whitespace-nowrap ${
                                                         isNumeric
-                                                            ? 'text-right font-medium text-slate-800'
-                                                            : 'text-left text-slate-700'
+                                                            ? 'text-right font-medium text-[#FFFFFF]'
+                                                            : 'text-left text-[#E0E0E0]'
                                                     }`}
                                                 >
                                                     {val !== null && val !== undefined ? String(val) : '—'}
@@ -292,6 +293,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                         </table>
                     )}
                 </div>
+            </div>
             </div>
         </AuthenticatedLayout>
     );

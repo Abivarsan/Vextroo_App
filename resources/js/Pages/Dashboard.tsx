@@ -1,5 +1,19 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import StatCard from '@/Components/StatCard';
 import { Head, Link } from '@inertiajs/react';
+import {
+    FolderKanban,
+    TrendingUp,
+    Receipt,
+    Wallet,
+    CalendarCheck,
+    AlertCircle,
+    ArrowUpRight,
+    Plus,
+    HardHat,
+    FileSpreadsheet,
+    Activity,
+} from 'lucide-react';
 
 interface Props {
     metrics: {
@@ -40,26 +54,53 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
         return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
+    const getProjectStatusBadge = (st: string) => {
+        const styles: Record<string, string> = {
+            Active: 'bg-emerald-950/70 text-emerald-400 border border-emerald-700/60 shadow-sm shadow-emerald-950/40',
+            Approved: 'bg-blue-950/70 text-blue-400 border border-blue-700/60 shadow-sm shadow-blue-950/40',
+            Quoted: 'bg-amber-950/70 text-amber-400 border border-amber-700/60 shadow-sm shadow-amber-950/40',
+            Draft: 'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]',
+            Completed: 'bg-purple-950/70 text-purple-400 border border-purple-700/60 shadow-sm shadow-purple-950/40',
+            Closed: 'bg-[#282828] text-[#8A8A8A] border border-[#3E3E3E]',
+            Cancelled: 'bg-red-950/70 text-[#FF4D4D] border border-red-800',
+            'On Hold': 'bg-amber-950/70 text-amber-300 border border-amber-800/50',
+        };
+        return styles[st] || 'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]';
+    };
+
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
                     <div>
-                        <h1 className="text-xl font-bold text-slate-900">Executive Operations Dashboard</h1>
-                        <p className="text-sm text-slate-500">Live project metrics, financial margins, and site activity.</p>
+                        <div className="flex items-center gap-2.5">
+                            <h1 className="text-xl sm:text-2xl font-black text-[#FFFFFF] tracking-tight">
+                                Executive Operations Dashboard
+                            </h1>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-950/80 text-emerald-400 border border-emerald-700/50 shadow-sm">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Live Sync
+                            </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#8A8A8A] mt-1">
+                            Live project telemetry, contractual revisions, site costs, and labour tracking.
+                        </p>
                     </div>
-                    <div className="flex space-x-3">
+
+                    <div className="flex items-center gap-2.5 flex-wrap">
                         <Link
                             href={route('projects.create')}
-                            className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm"
+                            className="inline-flex items-center gap-1.5 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-[#DF0A14]/20 transition-all transform active:scale-95"
                         >
-                            + New Project
+                            <Plus className="w-4 h-4" />
+                            New Project
                         </Link>
                         <Link
                             href={route('expenses.create')}
-                            className="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm"
+                            className="inline-flex items-center gap-1.5 bg-[#202020] hover:bg-[#2A2A2A] text-[#FFFFFF] border border-[#383838] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all transform active:scale-95"
                         >
-                            + Log Expense
+                            <Receipt className="w-4 h-4 text-[#8A8A8A]" />
+                            Log Expense
                         </Link>
                     </div>
                 </div>
@@ -67,95 +108,165 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
         >
             <Head title="Executive Dashboard" />
 
-            {/* KPI Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-                {/* Active Projects */}
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Active Projects</div>
-                    <div className="mt-2 flex items-baseline justify-between">
-                        <span className="text-3xl font-extrabold text-slate-900">{metrics.active_projects}</span>
-                        <span className="text-xs text-slate-500">of {metrics.total_projects} total</span>
-                    </div>
-                    <div className="mt-3 text-xs text-blue-600 font-medium">
-                        <Link href={route('projects.index')}>View active project roster &rarr;</Link>
-                    </div>
+            <div className="space-y-6 sm:space-y-8 animate-fade-in">
+                {/* Modern Financial & Operational KPI Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                    <StatCard
+                        title="Active Projects"
+                        value={metrics.active_projects}
+                        subtitle={`out of ${metrics.total_projects} registered sites`}
+                        icon={FolderKanban}
+                        variant="accent"
+                    />
+
+                    <StatCard
+                        title="Revised Contract (RCV)"
+                        value={formatCurrency(metrics.total_rcv)}
+                        subtitle="Base contract + variations"
+                        icon={TrendingUp}
+                        variant="default"
+                    />
+
+                    <StatCard
+                        title="Incurred Direct Cost"
+                        value={formatCurrency(metrics.total_direct_cost)}
+                        subtitle="Materials, wages & expenses"
+                        icon={Receipt}
+                        variant="amber"
+                    />
+
+                    <StatCard
+                        title="Indicative Gross Profit"
+                        value={formatCurrency(metrics.indicative_profit)}
+                        subtitle="Net contract margin"
+                        icon={Wallet}
+                        variant="success"
+                    />
                 </div>
 
-                {/* Revised Contract Value (RCV) */}
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Revised Contract (RCV)</div>
-                    <div className="mt-2 text-2xl font-extrabold text-blue-700 truncate">
-                        {formatCurrency(metrics.total_rcv)}
-                    </div>
-                    <div className="mt-3 text-xs text-slate-500">Base contract + approved variations</div>
-                </div>
-
-                {/* Direct Costs Incurred */}
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Incurred Direct Cost</div>
-                    <div className="mt-2 text-2xl font-extrabold text-slate-800 truncate">
-                        {formatCurrency(metrics.total_direct_cost)}
-                    </div>
-                    <div className="mt-3 text-xs text-slate-500">Posted materials + earned wages</div>
-                </div>
-
-                {/* Indicative Gross Profit */}
-                <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-                    <div className="text-xs uppercase font-bold text-slate-400 tracking-wider">Indicative Gross Profit</div>
-                    <div className="mt-2 text-2xl font-extrabold text-emerald-600 truncate">
-                        {formatCurrency(metrics.indicative_profit)}
-                    </div>
-                    <div className="mt-3 text-xs text-slate-500">RCV minus direct costs</div>
-                </div>
-            </div>
-
-            {/* Operational Status Badges */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-                <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl flex items-center justify-between">
-                    <div>
-                        <div className="text-xs font-bold text-blue-800 uppercase">Monthly Payroll Status</div>
-                        <div className="text-lg font-semibold text-blue-900 mt-1">
-                            Current Month: <span className="underline">{metrics.payroll_period_status}</span>
+                {/* Quick Action Navigation Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <Link
+                        href={route('projects.create')}
+                        className="group flex flex-col p-4 rounded-xl bg-gradient-to-br from-[#202020] to-[#181818] border border-[#2E2E2E] hover:border-[#DF0A14]/50 transition-all duration-200 card-interactive"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <div className="p-2.5 rounded-lg bg-[#DF0A14]/10 text-[#DF0A14] group-hover:scale-110 transition-transform">
+                                <Plus className="w-4 h-4" />
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 text-[#8A8A8A] group-hover:text-[#FFFFFF] transition-colors" />
                         </div>
-                    </div>
+                        <div className="text-sm font-bold text-[#FFFFFF]">New Project</div>
+                        <div className="text-xs text-[#8A8A8A] mt-0.5">Scope & initialize site</div>
+                    </Link>
+
+                    <Link
+                        href={route('expenses.create')}
+                        className="group flex flex-col p-4 rounded-xl bg-gradient-to-br from-[#202020] to-[#181818] border border-[#2E2E2E] hover:border-[#3E3E3E] transition-all duration-200 card-interactive"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <div className="p-2.5 rounded-lg bg-[#2A2A2A] text-[#E0E0E0] group-hover:scale-110 transition-transform">
+                                <Receipt className="w-4 h-4" />
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 text-[#8A8A8A] group-hover:text-[#FFFFFF] transition-colors" />
+                        </div>
+                        <div className="text-sm font-bold text-[#FFFFFF]">Log Expense</div>
+                        <div className="text-xs text-[#8A8A8A] mt-0.5">Voucher & allocations</div>
+                    </Link>
+
+                    <Link
+                        href={route('attendance.index')}
+                        className="group flex flex-col p-4 rounded-xl bg-gradient-to-br from-[#202020] to-[#181818] border border-[#2E2E2E] hover:border-[#3E3E3E] transition-all duration-200 card-interactive"
+                    >
+                        <div className="flex items-center justify-between mb-2">
+                            <div className="p-2.5 rounded-lg bg-[#2A2A2A] text-[#E0E0E0] group-hover:scale-110 transition-transform">
+                                <HardHat className="w-4 h-4" />
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 text-[#8A8A8A] group-hover:text-[#FFFFFF] transition-colors" />
+                        </div>
+                        <div className="text-sm font-bold text-[#FFFFFF]">Site Muster</div>
+                        <div className="text-xs text-[#8A8A8A] mt-0.5">Daily attendance log</div>
+                    </Link>
+
                     <Link
                         href={route('payroll.index')}
-                        className="bg-white text-blue-700 border border-blue-300 text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm hover:bg-blue-100"
+                        className="group flex flex-col p-4 rounded-xl bg-gradient-to-br from-[#202020] to-[#181818] border border-[#2E2E2E] hover:border-[#3E3E3E] transition-all duration-200 card-interactive"
                     >
-                        Payroll Center
+                        <div className="flex items-center justify-between mb-2">
+                            <div className="p-2.5 rounded-lg bg-[#2A2A2A] text-[#E0E0E0] group-hover:scale-110 transition-transform">
+                                <FileSpreadsheet className="w-4 h-4" />
+                            </div>
+                            <ArrowUpRight className="w-4 h-4 text-[#8A8A8A] group-hover:text-[#FFFFFF] transition-colors" />
+                        </div>
+                        <div className="text-sm font-bold text-[#FFFFFF]">Wage Engine</div>
+                        <div className="text-xs text-[#8A8A8A] mt-0.5">Execute payroll runs</div>
                     </Link>
                 </div>
 
-                <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-center justify-between">
-                    <div>
-                        <div className="text-xs font-bold text-amber-800 uppercase">Overdue Milestones & Tasks</div>
-                        <div className="text-lg font-semibold text-amber-900 mt-1">
-                            {metrics.overdue_tasks} site tasks overdue
+                {/* Operational Status Alerts */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#202020] to-[#161616] border border-[#2E2E2E] p-5 shadow-lg flex items-center justify-between card-interactive">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-800/40 text-emerald-400">
+                                <CalendarCheck className="w-6 h-6" />
+                            </div>
+                            <div>
+                                <div className="text-xs font-bold uppercase tracking-wider text-[#8A8A8A]">
+                                    Monthly Payroll Status
+                                </div>
+                                <div className="text-base sm:text-lg font-bold text-[#FFFFFF] mt-0.5">
+                                    Current Month:{' '}
+                                    <span className="text-[#DF0A14] font-black">
+                                        {metrics.payroll_period_status}
+                                    </span>
+                                </div>
+                            </div>
                         </div>
+                        <Link
+                            href={route('payroll.index')}
+                            className="bg-[#242424] hover:bg-[#2E2E2E] text-[#FFFFFF] border border-[#3E3E3E] text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition active:scale-95"
+                        >
+                            Payroll Center
+                        </Link>
                     </div>
-                    <Link
-                        href={route('projects.index')}
-                        className="bg-white text-amber-700 border border-amber-300 text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm hover:bg-amber-100"
-                    >
-                        Inspect Tasks
-                    </Link>
+
+                    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#202020] to-[#161616] border border-[#2E2E2E] p-5 shadow-lg flex items-center justify-between card-interactive">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 rounded-xl bg-red-950/60 border border-red-800/40 text-[#FF4D4D]">
+                                <AlertCircle className="w-6 h-6" />
+                            </div>
+                            <div>
+                                <div className="text-xs font-bold uppercase tracking-wider text-[#8A8A8A]">
+                                    Critical Overdue Milestones
+                                </div>
+                                <div className="text-base sm:text-lg font-bold text-[#FFFFFF] mt-0.5">
+                                    <span className="text-[#DF0A14] font-black">{metrics.overdue_tasks}</span> site tasks overdue
+                                </div>
+                            </div>
+                        </div>
+                        <Link
+                            href={route('projects.index')}
+                            className="bg-[#242424] hover:bg-[#2E2E2E] text-[#FFFFFF] border border-[#3E3E3E] text-xs font-bold px-4 py-2 rounded-lg shadow-sm transition active:scale-95"
+                        >
+                            Inspect Tasks
+                        </Link>
+                    </div>
                 </div>
-            </div>
 
             {/* Recent Active Projects & Expenses Tables */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Active Projects Table */}
-                <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-                    <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-base font-bold text-slate-800">Recent Projects</h2>
-                        <Link href={route('projects.index')} className="text-xs text-blue-600 hover:underline">
-                            View All
+                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-2xl p-5 shadow-lg">
+                    <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
+                        <h2 className="text-base font-bold text-[#FFFFFF]">Recent Projects</h2>
+                        <Link href={route('projects.index')} className="text-xs font-semibold text-[#DF0A14] hover:underline">
+                            View All &rarr;
                         </Link>
                     </div>
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-slate-200 text-sm">
+                        <table className="min-w-full divide-y divide-[#2E2E2E] text-sm">
                             <thead>
-                                <tr className="text-left text-xs font-semibold text-slate-400 uppercase">
+                                <tr className="text-left text-xs font-semibold text-[#E0E0E0] uppercase">
                                     <th className="pb-3">Code / Title</th>
                                     <th className="pb-3">Client</th>
                                     <th className="pb-3 text-right">RCV</th>
@@ -163,20 +274,20 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
                                     <th className="pb-3 text-center">Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-[#282828]">
                                 {recentProjects.map((p) => (
-                                    <tr key={p.id} className="hover:bg-slate-50 transition-colors">
-                                        <td className="py-3 font-medium text-slate-900">
-                                            <Link href={route('projects.show', p.id)} className="text-blue-600 hover:underline">
+                                    <tr key={p.id} className="hover:bg-[#242424] transition-colors">
+                                        <td className="py-3 font-medium text-[#FFFFFF]">
+                                            <Link href={route('projects.show', p.id)} className="text-[#DF0A14] font-bold hover:underline">
                                                 {p.project_code}
                                             </Link>
-                                            <div className="text-xs text-slate-500 truncate max-w-xs">{p.title}</div>
+                                            <div className="text-xs text-[#E0E0E0]/80 truncate max-w-xs">{p.title}</div>
                                         </td>
-                                        <td className="py-3 text-slate-600">{p.client_name ?? '—'}</td>
-                                        <td className="py-3 text-right font-medium text-slate-900">{formatCurrency(p.revised_contract_value)}</td>
-                                        <td className="py-3 text-right text-slate-700">{formatCurrency(p.direct_cost)}</td>
+                                        <td className="py-3 text-[#E0E0E0]">{p.client_name ?? '—'}</td>
+                                        <td className="py-3 text-right font-semibold text-[#FFFFFF]">{formatCurrency(p.revised_contract_value)}</td>
+                                        <td className="py-3 text-right text-[#E0E0E0]">{formatCurrency(p.direct_cost)}</td>
                                         <td className="py-3 text-center">
-                                            <span className="px-2 py-0.5 text-xs rounded font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                            <span className={`px-2 py-0.5 text-xs rounded-full font-semibold ${getProjectStatusBadge(p.status)}`}>
                                                 {p.status}
                                             </span>
                                         </td>
@@ -184,7 +295,7 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
                                 ))}
                                 {recentProjects.length === 0 && (
                                     <tr>
-                                        <td colSpan={5} className="py-6 text-center text-slate-400">No projects recorded yet.</td>
+                                        <td colSpan={5} className="py-6 text-center text-[#E0E0E0]/60">No projects recorded yet.</td>
                                     </tr>
                                 )}
                             </tbody>
@@ -193,17 +304,17 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
                 </div>
 
                 {/* Recent Expenses Table */}
-                <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-                    <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-base font-bold text-slate-800">Recent Incurred Expenses</h2>
-                        <Link href={route('expenses.index')} className="text-xs text-blue-600 hover:underline">
-                            View Register
+                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-2xl p-5 shadow-lg">
+                    <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
+                        <h2 className="text-base font-bold text-[#FFFFFF]">Recent Incurred Expenses</h2>
+                        <Link href={route('expenses.index')} className="text-xs font-semibold text-[#DF0A14] hover:underline">
+                            View Register &rarr;
                         </Link>
                     </div>
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-slate-200 text-sm">
+                        <table className="min-w-full divide-y divide-[#2E2E2E] text-sm">
                             <thead>
-                                <tr className="text-left text-xs font-semibold text-slate-400 uppercase">
+                                <tr className="text-left text-xs font-semibold text-[#E0E0E0] uppercase">
                                     <th className="pb-3">Code / Date</th>
                                     <th className="pb-3">Vendor</th>
                                     <th className="pb-3 text-right">Total</th>
@@ -211,31 +322,31 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
                                     <th className="pb-3 text-center">Payment</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-[#282828]">
                                 {recentExpenses.map((e) => (
-                                    <tr key={e.id} className="hover:bg-slate-50 transition-colors">
-                                        <td className="py-3 font-medium text-slate-900">
-                                            <Link href={route('expenses.show', e.id)} className="text-blue-600 hover:underline">
+                                    <tr key={e.id} className="hover:bg-[#242424] transition-colors">
+                                        <td className="py-3 font-medium text-[#FFFFFF]">
+                                            <Link href={route('expenses.show', e.id)} className="text-[#DF0A14] font-bold hover:underline">
                                                 {e.expense_code}
                                             </Link>
-                                            <div className="text-xs text-slate-500">{e.expense_date}</div>
+                                            <div className="text-xs text-[#E0E0E0]/80">{e.expense_date}</div>
                                         </td>
-                                        <td className="py-3 text-slate-600 truncate max-w-xs">{e.vendor_name}</td>
-                                        <td className="py-3 text-right font-medium text-slate-900">{formatCurrency(e.total_amount)}</td>
+                                        <td className="py-3 text-[#E0E0E0] truncate max-w-xs">{e.vendor_name}</td>
+                                        <td className="py-3 text-right font-semibold text-[#FFFFFF]">{formatCurrency(e.total_amount)}</td>
                                         <td className="py-3 text-center">
-                                            <span className={`px-2 py-0.5 text-xs rounded font-semibold ${
-                                                e.state === 'Posted' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                                                e.state === 'Voided' ? 'bg-red-50 text-red-700 border border-red-200' :
-                                                'bg-slate-100 text-slate-600 border border-slate-200'
+                                            <span className={`px-2 py-0.5 text-xs rounded-full font-semibold ${
+                                                e.state === 'Posted' ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-700/60' :
+                                                e.state === 'Voided' ? 'bg-red-950/70 text-[#FF4D4D] border border-red-800' :
+                                                'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]'
                                             }`}>
                                                 {e.state}
                                             </span>
                                         </td>
                                         <td className="py-3 text-center">
-                                            <span className={`px-2 py-0.5 text-xs rounded font-semibold ${
-                                                e.payment_status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                                                e.payment_status === 'Partially Paid' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                                                'bg-slate-100 text-slate-700 border border-slate-200'
+                                            <span className={`px-2 py-0.5 text-xs rounded-full font-semibold ${
+                                                e.payment_status === 'Paid' ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-700/60' :
+                                                e.payment_status === 'Partially Paid' ? 'bg-amber-950/70 text-amber-400 border border-amber-700/60' :
+                                                'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]'
                                             }`}>
                                                 {e.payment_status}
                                             </span>
@@ -244,13 +355,14 @@ export default function Dashboard({ metrics, recentProjects, recentExpenses }: P
                                 ))}
                                 {recentExpenses.length === 0 && (
                                     <tr>
-                                        <td colSpan={5} className="py-6 text-center text-slate-400">No expenses recorded yet.</td>
+                                        <td colSpan={5} className="py-6 text-center text-[#E0E0E0]/60">No expenses recorded yet.</td>
                                     </tr>
                                 )}
                             </tbody>
                         </table>
                     </div>
                 </div>
+            </div>
             </div>
         </AuthenticatedLayout>
     );

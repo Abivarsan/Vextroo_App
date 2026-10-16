@@ -29,7 +29,7 @@ class Worker extends Model
 
     public function trade(): BelongsTo
     {
-        return $this->belongsTo(Trade::class);
+        return $this->belongsTo(Trade::class)->withTrashed();
     }
 
     public function wageRates(): HasMany
