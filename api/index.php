@@ -1,6 +1,17 @@
 <?php
 
-// Prepare required temporary directories for serverless execution in AWS Lambda / Vercel
+// 1. Force all runtime cache & storage paths to writable /tmp
+putenv('APP_CONFIG_CACHE=/tmp/config.php');
+putenv('APP_EVENTS_CACHE=/tmp/events.php');
+putenv('APP_PACKAGES_CACHE=/tmp/packages.php');
+putenv('APP_ROUTES_CACHE=/tmp/routes.php');
+putenv('APP_SERVICES_CACHE=/tmp/services.php');
+putenv('VIEW_COMPILED_PATH=/tmp/views');
+putenv('APP_STORAGE=/tmp/storage');
+$_ENV['APP_STORAGE'] = '/tmp/storage';
+$_ENV['VIEW_COMPILED_PATH'] = '/tmp/views';
+
+// 2. Prepare required temporary directories
 $directories = [
     '/tmp/storage/framework/views',
     '/tmp/storage/framework/cache/data',
@@ -8,6 +19,7 @@ $directories = [
     '/tmp/storage/app/public',
     '/tmp/storage/logs',
     '/tmp/views',
+    '/tmp/cache',
 ];
 
 foreach ($directories as $dir) {
@@ -16,5 +28,15 @@ foreach ($directories as $dir) {
     }
 }
 
-// Forward execution to Laravel's public entrypoint
-require __DIR__ . '/../public/index.php';
+// 3. Forward execution with diagnostic error reporting
+try {
+    require __DIR__ . '/../public/index.php';
+} catch (\Throwable $e) {
+    http_response_code(500);
+    header('Content-Type: text/plain');
+    echo "=== Vextroo Serverless Boot Error ===\n\n";
+    echo "Message: " . $e->getMessage() . "\n";
+    echo "File: " . $e->getFile() . ":" . $e->getLine() . "\n\n";
+    echo "Stack Trace:\n" . $e->getTraceAsString() . "\n";
+    error_log("BOOT_ERROR: " . $e->getMessage() . " in " . $e->getFile() . ":" . $e->getLine());
+}
