@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency, getLondonTodayDate } from '@/utils/formatters';
 
 interface EarningItem {
     id: number;
@@ -60,16 +61,12 @@ export default function Show({ period, earnings, settlements }: Props) {
 
     const payoutForm = useForm({
         worker_id: '',
-        payment_date: new Date().toISOString().split('T')[0],
+        payment_date: getLondonTodayDate(),
         amount: '',
         method: 'Cash',
         reference: '',
         notes: '',
     });
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const handleLock = () => {
         if (confirm(`Lock payroll period ${period.period_name}? Once locked, past records cannot be recalculated.`)) {
@@ -81,7 +78,7 @@ export default function Show({ period, earnings, settlements }: Props) {
         setSelectedWorker(earning);
         payoutForm.setData({
             worker_id: String(earning.worker_id),
-            payment_date: new Date().toISOString().split('T')[0],
+            payment_date: getLondonTodayDate(),
             amount: earning.outstanding_due > 0 ? String(earning.outstanding_due) : '',
             method: 'Cash',
             reference: '',
@@ -256,7 +253,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                 <th className="py-2.5 px-3 text-left">Worker</th>
                                 <th className="py-2.5 px-3 text-left">Method</th>
                                 <th className="py-2.5 px-3 text-left">Reference</th>
-                                <th className="py-2.5 px-3 text-right">Disbursed (LKR)</th>
+                                <th className="py-2.5 px-3 text-right">Disbursed (£)</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#282828]">
@@ -294,7 +291,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1">Disbursed Amount (LKR) *</label>
+                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1">Disbursed Amount (£) *</label>
                                 <input
                                     type="number"
                                     step="0.01"

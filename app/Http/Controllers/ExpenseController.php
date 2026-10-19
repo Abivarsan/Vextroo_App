@@ -256,7 +256,7 @@ class ExpenseController extends Controller
 
         $outstanding = $expense->outstanding_balance;
         if ($validated['amount'] > $outstanding) {
-            return back()->with('error', "Payment amount exceeds outstanding expense balance of LKR {$outstanding}.");
+            return back()->with('error', "Payment amount exceeds outstanding expense balance of £{$outstanding}.");
         }
 
         $settlement = $expense->settlements()->create([
@@ -271,6 +271,6 @@ class ExpenseController extends Controller
 
         AuditEvent::log('paid', 'ExpenseSettlement', $settlement->id, null, $settlement->toArray());
 
-        return back()->with('success', "Payment settlement of LKR {$settlement->amount} recorded.");
+        return back()->with('success', "Payment settlement of £{$settlement->amount} recorded.");
     }
 }

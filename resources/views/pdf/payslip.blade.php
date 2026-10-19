@@ -45,7 +45,7 @@
             <td><strong>Trade:</strong></td>
             <td>{{ $worker->trade?->name ?? 'General' }}</td>
             <td><strong>Rate Model:</strong></td>
-            <td>{{ $earning->rate_type }} (LKR {{ number_format((float)$earning->rate_applied, 2) }})</td>
+            <td>{{ $earning->rate_type }} (£ {{ number_format((float)$earning->rate_applied, 2) }})</td>
         </tr>
         <tr>
             <td><strong>Payable Units:</strong></td>
@@ -60,7 +60,7 @@
         <thead>
             <tr>
                 <th>Description</th>
-                <th class="text-right">Amount (LKR)</th>
+                <th class="text-right">Amount (£)</th>
             </tr>
         </thead>
         <tbody>
@@ -74,7 +74,7 @@
             </tr>
             <tr class="total-row">
                 <td><strong>Gross Earnings</strong></td>
-                <td class="text-right"><strong>LKR {{ number_format((float)$earning->gross_earning, 2) }}</strong></td>
+                <td class="text-right"><strong>£ {{ number_format((float)$earning->gross_earning, 2) }}</strong></td>
             </tr>
             <tr>
                 <td>Less: Salary Advances Deducted</td>
@@ -82,7 +82,7 @@
             </tr>
             <tr class="total-row highlight">
                 <td><strong>Net Payable</strong></td>
-                <td class="text-right"><strong>LKR {{ number_format((float)$earning->net_payable, 2) }}</strong></td>
+                <td class="text-right"><strong>£ {{ number_format((float)$earning->net_payable, 2) }}</strong></td>
             </tr>
             <tr>
                 <td>Payouts Settled</td>
@@ -90,7 +90,7 @@
             </tr>
             <tr class="total-row">
                 <td><strong>Balance Due to Worker</strong></td>
-                <td class="text-right"><strong>LKR {{ number_format($earning->outstanding_due, 2) }}</strong></td>
+                <td class="text-right"><strong>£ {{ number_format($earning->outstanding_due, 2) }}</strong></td>
             </tr>
         </tbody>
     </table>
@@ -101,7 +101,7 @@
             <tr>
                 <th>Project Code</th>
                 <th>Project Name</th>
-                <th class="text-right">Allocated Labour Cost (LKR)</th>
+                <th class="text-right">Allocated Labour Cost (£)</th>
             </tr>
         </thead>
         <tbody>

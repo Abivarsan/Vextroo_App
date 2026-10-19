@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency, getLondonTodayDate, getLondonOffsetDate } from '@/utils/formatters';
 
 interface InvoiceItem {
     id: number;
@@ -43,15 +44,11 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
     const { data, setData, post, processing, errors, reset } = useForm({
         project_id: projects[0]?.id ? String(projects[0].id) : '',
         invoice_number: suggestedNumber || '',
-        issue_date: new Date().toISOString().split('T')[0],
-        due_date: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        issue_date: getLondonTodayDate(),
+        due_date: getLondonOffsetDate(30),
         amount: '',
         notes: '',
     });
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -133,9 +130,9 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                 <th className="px-4 py-3 text-left">Project & Client</th>
                                 <th className="px-4 py-3 text-left">Issue Date</th>
                                 <th className="px-4 py-3 text-left">Due Date</th>
-                                <th className="px-4 py-3 text-right">Invoiced (LKR)</th>
-                                <th className="px-4 py-3 text-right">Paid (LKR)</th>
-                                <th className="px-4 py-3 text-right">Balance Due (LKR)</th>
+                                <th className="px-4 py-3 text-right">Invoiced (£)</th>
+                                <th className="px-4 py-3 text-right">Paid (£)</th>
+                                <th className="px-4 py-3 text-right">Balance Due (£)</th>
                                 <th className="px-4 py-3 text-center">Status</th>
                             </tr>
                         </thead>
@@ -266,7 +263,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                 </div>
                                 <div>
                                     <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
-                                        Billing Amount (LKR) *
+                                        Billing Amount (£) *
                                     </label>
                                     <input
                                         type="number"
@@ -274,7 +271,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                         min="0.01"
                                         value={data.amount}
                                         onChange={(e) => setData('amount', e.target.value)}
-                                        placeholder="e.g. 500000.00"
+                                        placeholder="e.g. 5000.00"
                                         className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />

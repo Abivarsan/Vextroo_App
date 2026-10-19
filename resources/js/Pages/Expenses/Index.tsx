@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency } from '@/utils/formatters';
 import { Receipt, Plus, Search, SlidersHorizontal, ArrowRight, Building2, CreditCard } from 'lucide-react';
 
 interface ExpenseItem {
@@ -46,10 +47,6 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
             vendor_id: vendorId || undefined,
             project_id: projectId || undefined,
         }, { preserveState: true });
-    };
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
     return (

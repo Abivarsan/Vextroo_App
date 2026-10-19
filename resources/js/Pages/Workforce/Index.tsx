@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency, getLondonTodayDate } from '@/utils/formatters';
 import { HardHat, Plus, CalendarCheck, Phone, DollarSign, X } from 'lucide-react';
 
 interface WorkerItem {
@@ -40,16 +41,12 @@ export default function Index({ workers, trades, suggestedCode, filters }: Props
         name: '',
         contact: '',
         trade_id: trades[0]?.id ? String(trades[0].id) : '',
-        join_date: new Date().toISOString().split('T')[0],
+        join_date: getLondonTodayDate(),
         rate_type: 'Daily',
         rate_amount: '',
         payment_details: '',
         notes: '',
     });
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const handleCreateWorker = (e: React.FormEvent) => {
         e.preventDefault();
@@ -323,18 +320,18 @@ export default function Index({ workers, trades, suggestedCode, filters }: Props
                                             onChange={(e) => workerForm.setData('rate_type', e.target.value)}
                                             className="w-full bg-[#161616] border border-[#383838] text-[#FFFFFF] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
                                         >
-                                            <option value="Daily">Daily Rate (e.g. 6,000 / day)</option>
-                                            <option value="Hourly">Hourly Rate (e.g. 750 / hr)</option>
-                                            <option value="Monthly">Monthly Salary (e.g. 90,000 / mo)</option>
+                                            <option value="Daily">Daily Rate (e.g. 150 / day)</option>
+                                            <option value="Hourly">Hourly Rate (e.g. 20 / hr)</option>
+                                            <option value="Monthly">Monthly Salary (e.g. 3,000 / mo)</option>
                                         </select>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-[#8A8A8A] mb-1">Rate Amount (LKR) *</label>
+                                        <label className="block text-xs font-semibold text-[#8A8A8A] mb-1">Rate Amount (£) *</label>
                                         <input
                                             type="number"
                                             step="0.01"
                                             min="0"
-                                            placeholder="Rate in LKR"
+                                            placeholder="Rate in £"
                                             value={workerForm.data.rate_amount}
                                             onChange={(e) => workerForm.setData('rate_amount', e.target.value)}
                                             className="w-full bg-[#161616] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"

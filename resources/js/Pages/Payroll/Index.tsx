@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency } from '@/utils/formatters';
 import { FileSpreadsheet, Play, ArrowRight, Lock, Wallet, X, Calendar } from 'lucide-react';
 
 interface PeriodItem {
@@ -31,10 +32,6 @@ export default function Index({ periods, defaultMonth, defaultYear }: Props) {
         month: defaultMonth,
         year: defaultYear,
     });
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const handleCalculate = (e: React.FormEvent) => {
         e.preventDefault();

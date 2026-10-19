@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import StatCard from '@/Components/StatCard';
 import { Head, Link } from '@inertiajs/react';
+import { formatCurrency } from '@/utils/formatters';
 import {
     FolderKanban,
     TrendingUp,
@@ -50,9 +51,6 @@ interface Props {
 }
 
 export default function Dashboard({ metrics, recentProjects, recentExpenses }: Props) {
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const getProjectStatusBadge = (st: string) => {
         const styles: Record<string, string> = {

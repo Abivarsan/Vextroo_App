@@ -94,8 +94,8 @@ class DatabaseSeeder extends Seeder
         }
 
         // 5. Default System Settings
-        SystemSetting::set('currency', 'LKR');
-        SystemSetting::set('timezone', 'Asia/Colombo');
+        SystemSetting::set('currency', 'GBP');
+        SystemSetting::set('timezone', 'Europe/London');
         SystemSetting::set('standard_hours_per_day', 8.0);
         SystemSetting::set('overtime_multiplier', 1.5);
 

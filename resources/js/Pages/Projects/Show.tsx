@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency, getLondonTodayDate } from '@/utils/formatters';
 
 export interface TaskItem {
     id: number;
@@ -76,7 +77,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
         description: '',
         variation_amount: '',
         state: 'Draft',
-        decision_date: new Date().toISOString().split('T')[0],
+        decision_date: getLondonTodayDate(),
     });
 
     const budgetForm = useForm({
@@ -105,10 +106,6 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
         status: 'Pending',
         progress_percent: 0,
     });
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const handleUpdateStatus = (e: React.FormEvent) => {
         e.preventDefault();
@@ -507,7 +504,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 <input
                                     type="number"
                                     step="0.01"
-                                    placeholder="Amount (LKR)"
+                                    placeholder="Amount (£)"
                                     value={variationForm.data.variation_amount}
                                     onChange={(e) => variationForm.setData('variation_amount', e.target.value)}
                                     className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
@@ -565,7 +562,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 <input
                                     type="number"
                                     step="0.01"
-                                    placeholder="Budget Amount (LKR)"
+                                    placeholder="Budget Amount (£)"
                                     value={budgetForm.data.budget_amount}
                                     onChange={(e) => budgetForm.setData('budget_amount', e.target.value)}
                                     className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"

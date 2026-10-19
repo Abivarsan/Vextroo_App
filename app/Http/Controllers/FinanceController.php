@@ -135,7 +135,7 @@ class FinanceController extends Controller
 
         AuditEvent::log('created', 'ClientReceipt', $receipt->id, null, $receipt->toArray());
 
-        return back()->with('success', "Client receipt of LKR {$receipt->amount} recorded.");
+        return back()->with('success', "Client receipt of £{$receipt->amount} recorded.");
     }
 
     public function voidReceipt(Request $request, ClientReceipt $receipt): RedirectResponse

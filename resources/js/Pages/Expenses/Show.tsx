@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency, getLondonTodayDate } from '@/utils/formatters';
 
 interface Props {
     expense: {
@@ -59,16 +60,12 @@ export default function Show({ expense }: Props) {
     });
 
     const settleForm = useForm({
-        payment_date: new Date().toISOString().split('T')[0],
+        payment_date: getLondonTodayDate(),
         amount: expense.outstanding_balance > 0 ? String(expense.outstanding_balance) : '',
         method: 'Cash',
         reference: '',
         notes: '',
     });
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
 
     const handlePost = () => {
         if (confirm(`Post expense ${expense.expense_code} to incurred costs?`)) {
@@ -345,7 +342,7 @@ export default function Show({ expense }: Props) {
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Amount (LKR) *</label>
+                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Amount (£) *</label>
                                 <input
                                     type="number"
                                     step="0.01"

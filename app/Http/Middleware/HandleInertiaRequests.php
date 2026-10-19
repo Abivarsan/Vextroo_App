@@ -39,6 +39,12 @@ class HandleInertiaRequests extends Middleware
                 'error' => fn () => $request->session()->get('error'),
                 'info' => fn () => $request->session()->get('info'),
             ],
+            'localization' => [
+                'currency' => 'GBP',
+                'currency_symbol' => '£',
+                'timezone' => config('app.timezone', 'Europe/London'),
+                'locale' => config('app.locale', 'en_GB'),
+            ],
         ];
     }
 }

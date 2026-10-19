@@ -199,7 +199,7 @@ export default function Settings({ categories, trades, settings }: Props) {
                                     disabled
                                     className="w-full bg-[#242424] border border-[#383838] rounded-lg text-sm text-[#8A8A8A] cursor-not-allowed font-mono"
                                 />
-                                <span className="text-xs text-[#8A8A8A] mt-1 block">Fixed to Sri Lankan Rupee (LKR) per FRS</span>
+                                <span className="text-xs text-[#8A8A8A] mt-1 block">British Pound Sterling (GBP, £)</span>
                             </div>
 
                             <div>
@@ -212,7 +212,7 @@ export default function Settings({ categories, trades, settings }: Props) {
                                     disabled
                                     className="w-full bg-[#242424] border border-[#383838] rounded-lg text-sm text-[#8A8A8A] cursor-not-allowed font-mono"
                                 />
-                                <span className="text-xs text-[#8A8A8A] mt-1 block">Asia/Colombo (UTC+05:30) per D15</span>
+                                <span className="text-xs text-[#8A8A8A] mt-1 block">Europe/London (GMT/BST - Automatic Daylight Saving Time)</span>
                             </div>
                         </div>
 

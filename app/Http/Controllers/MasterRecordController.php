@@ -133,8 +133,8 @@ class MasterRecordController extends Controller
         $categories = ExpenseCategory::withCount(['allocations', 'budgets'])->get();
         $trades = Trade::withCount('workers')->get();
         $settings = [
-            'currency' => SystemSetting::get('currency', 'LKR'),
-            'timezone' => SystemSetting::get('timezone', 'Asia/Colombo'),
+            'currency' => SystemSetting::get('currency', 'GBP'),
+            'timezone' => SystemSetting::get('timezone', 'Europe/London'),
             'standard_hours_per_day' => (float)SystemSetting::get('standard_hours_per_day', 8.0),
             'overtime_multiplier' => (float)SystemSetting::get('overtime_multiplier', 1.5),
         ];

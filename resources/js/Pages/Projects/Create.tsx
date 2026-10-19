@@ -1,5 +1,6 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { getLondonTodayDate } from '@/utils/formatters';
 
 interface Props {
     clients: Array<{ id: number; name: string; client_code: string }>;
@@ -14,7 +15,7 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
         title: '',
         category: 'Renovation',
         site_address: '',
-        planned_start_date: new Date().toISOString().split('T')[0],
+        planned_start_date: getLondonTodayDate(),
         planned_end_date: '',
         contract_amount: '',
         status: 'Draft',
@@ -108,14 +109,14 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Contract Amount (LKR) *</label>
+                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Contract Amount (£) *</label>
                             <input
                                 type="number"
                                 step="0.01"
                                 min="0"
                                 value={data.contract_amount}
                                 onChange={(e) => setData('contract_amount', e.target.value)}
-                                placeholder="e.g. 5000000.00"
+                                placeholder="e.g. 50000.00"
                                 className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14] font-semibold"
                                 required
                             />

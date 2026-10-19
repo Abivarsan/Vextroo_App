@@ -185,7 +185,7 @@ class PayrollController extends Controller
 
         AuditEvent::log('created', 'WageAdvance', $advance->id, null, $advance->toArray());
 
-        return back()->with('success', "Wage advance of LKR {$advance->amount} recorded.");
+        return back()->with('success', "Wage advance of £{$advance->amount} recorded.");
     }
 
     public function storeSettlement(Request $request, PayrollPeriod $period): RedirectResponse
@@ -221,7 +221,7 @@ class PayrollController extends Controller
 
         AuditEvent::log('paid', 'WageSettlement', $settlement->id, null, $settlement->toArray());
 
-        return back()->with('success', "Wage payout of LKR {$settlement->amount} recorded.");
+        return back()->with('success', "Wage payout of £{$settlement->amount} recorded.");
     }
 
     public function payslip(PayrollEarning $earning)

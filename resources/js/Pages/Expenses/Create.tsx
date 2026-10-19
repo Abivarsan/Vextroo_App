@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { formatCurrency, getLondonTodayDate } from '@/utils/formatters';
 
 interface Props {
     vendors: Array<{ id: number; name: string }>;
@@ -32,7 +33,7 @@ export default function Create({ vendors, projects, categories, suggestedCode }:
 
     const { data, setData, post, processing, errors } = useForm({
         expense_code: suggestedCode,
-        expense_date: new Date().toISOString().split('T')[0],
+        expense_date: getLondonTodayDate(),
         vendor_id: '',
         vendor_name_adhoc: '',
         state: 'Posted',
@@ -81,10 +82,6 @@ export default function Create({ vendors, projects, categories, suggestedCode }:
 
     const calculateTotal = () => {
         return calculateSubtotal() + (parseFloat(data.tax_amount) || 0);
-    };
-
-    const formatCurrency = (val: number) => {
-        return 'LKR ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -198,7 +195,7 @@ export default function Create({ vendors, projects, categories, suggestedCode }:
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Tax Amount (LKR)</label>
+                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Tax Amount (£)</label>
                             <input
                                 type="number"
                                 step="0.01"
