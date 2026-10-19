@@ -3,7 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+        @if (app()->environment('production') || str_starts_with((string) config('app.url'), 'https://') || request()->isSecure())
+            <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+        @endif
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 

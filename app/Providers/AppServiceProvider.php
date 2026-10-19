@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Vite::prefetch(concurrency: 3);
 
-        if ($this->app->environment('production') || env('APP_ENV') === 'production' || str_starts_with((string) env('APP_URL'), 'https://')) {
+        if ($this->app->environment('production') || config('app.env') === 'production' || str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
         }
     }
