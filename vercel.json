@@ -2,6 +2,7 @@
   "version": 2,
   "framework": null,
   "outputDirectory": "public",
+  "regions": ["lhr1"],
   "functions": {
     "api/index.php": {
       "runtime": "vercel-php@0.7.3",
@@ -22,6 +23,12 @@
     },
     {
       "src": "/(.*)",
+      "headers": {
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+      },
       "dest": "/api/index.php"
     }
   ],

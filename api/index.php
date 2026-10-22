@@ -28,7 +28,13 @@ foreach ($directories as $dir) {
     }
 }
 
-// 3. Forward execution with diagnostic error reporting
+// 3. Strip information disclosure headers & set baseline security headers
+header_remove('X-Powered-By');
+header('X-Frame-Options: SAMEORIGIN');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+// 4. Forward execution with diagnostic error reporting
 try {
     require __DIR__ . '/../public/index.php';
 } catch (\Throwable $e) {
