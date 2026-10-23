@@ -34,12 +34,12 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
             header={
                 <div className="flex justify-between items-center">
                     <div>
-                        <h1 className="text-xl font-bold text-[#FFFFFF]">Create New Project</h1>
-                        <p className="text-sm text-[#E0E0E0]">Initialize a construction, renovation, or fitting contract.</p>
+                        <h1 className="text-xl font-bold text-[#161616]">Create New Project</h1>
+                        <p className="text-sm text-[#666666]">Initialize a construction, renovation, or fitting contract.</p>
                     </div>
                     <Link
                         href={route('projects.index')}
-                        className="text-sm font-semibold text-[#E0E0E0] hover:text-[#FFFFFF] transition"
+                        className="text-sm font-semibold text-[#666666] hover:text-[#161616] transition"
                     >
                         &larr; Back to Directory
                     </Link>
@@ -48,28 +48,28 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
         >
             <Head title="Create Project" />
 
-            <div className="max-w-4xl mx-auto bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-8 shadow-sm">
+            <div className="max-w-4xl mx-auto bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-8 shadow-sm">
                 <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Basic Info */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Project Code *</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Project Code *</label>
                             <input
                                 type="text"
                                 value={data.project_code}
                                 onChange={(e) => setData('project_code', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm font-mono focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 required
                             />
                             {errors.project_code && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.project_code}</p>}
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Client *</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Client *</label>
                             <select
                                 value={data.client_id}
                                 onChange={(e) => setData('client_id', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 required
                             >
                                 <option value="">Select a Client</option>
@@ -81,24 +81,24 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                         </div>
 
                         <div className="md:col-span-2">
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Project Title *</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Project Title *</label>
                             <input
                                 type="text"
                                 value={data.title}
                                 onChange={(e) => setData('title', e.target.value)}
                                 placeholder="e.g. 3-Storey Villa Interior Fitout & Electrical"
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 required
                             />
                             {errors.title && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.title}</p>}
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Job Category</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Job Category</label>
                             <select
                                 value={data.category}
                                 onChange={(e) => setData('category', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             >
                                 <option value="Renovation">Renovation</option>
                                 <option value="Construction">Construction</option>
@@ -109,7 +109,7 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Contract Amount (£) *</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Contract Amount (£) *</label>
                             <input
                                 type="number"
                                 step="0.01"
@@ -117,38 +117,38 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                                 value={data.contract_amount}
                                 onChange={(e) => setData('contract_amount', e.target.value)}
                                 placeholder="e.g. 50000.00"
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14] font-semibold"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14] font-semibold"
                                 required
                             />
                             {errors.contract_amount && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.contract_amount}</p>}
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Planned Start Date</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Planned Start Date</label>
                             <input
                                 type="date"
                                 value={data.planned_start_date}
                                 onChange={(e) => setData('planned_start_date', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Planned Completion Date</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Planned Completion Date</label>
                             <input
                                 type="date"
                                 value={data.planned_end_date}
                                 onChange={(e) => setData('planned_end_date', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Initial Status</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Initial Status</label>
                             <select
                                 value={data.status}
                                 onChange={(e) => setData('status', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             >
                                 <option value="Draft">Draft</option>
                                 <option value="Quoted">Quoted</option>
@@ -158,11 +158,11 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Priority</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Priority</label>
                             <select
                                 value={data.priority}
                                 onChange={(e) => setData('priority', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             >
                                 <option value="Low">Low</option>
                                 <option value="Medium">Medium</option>
@@ -171,50 +171,50 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                         </div>
 
                         <div className="md:col-span-2">
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Site Address</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Site Address</label>
                             <input
                                 type="text"
                                 value={data.site_address}
                                 onChange={(e) => setData('site_address', e.target.value)}
                                 placeholder="Site location, street, city"
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             />
                         </div>
 
                         <div className="md:col-span-2">
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Internal Project Supervisor / Contact</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Internal Project Supervisor / Contact</label>
                             <input
                                 type="text"
                                 value={data.internal_contact}
                                 onChange={(e) => setData('internal_contact', e.target.value)}
                                 placeholder="Assigned site manager or engineer"
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             />
                         </div>
 
                         <div className="md:col-span-2">
-                            <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Description / Scope of Work</label>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Description / Scope of Work</label>
                             <textarea
                                 rows={3}
                                 value={data.description}
                                 onChange={(e) => setData('description', e.target.value)}
                                 placeholder="Key deliverables, contractual scope, specifications..."
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                             ></textarea>
                         </div>
                     </div>
 
-                    <div className="pt-4 border-t border-[#2E2E2E] flex justify-end space-x-3">
+                    <div className="pt-4 border-t border-[#E5E5E5] flex justify-end space-x-3">
                         <Link
                             href={route('projects.index')}
-                            className="px-5 py-2.5 rounded-lg border border-[#3E3E3E] bg-[#242424] text-sm font-semibold text-[#E0E0E0] hover:bg-[#2E2E2E] hover:text-[#FFFFFF] transition"
+                            className="px-5 py-2.5 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition shadow-sm"
                         >
                             Cancel
                         </Link>
                         <button
                             type="submit"
                             disabled={processing}
-                            className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] px-6 py-2.5 rounded-lg text-sm font-bold shadow-md transition disabled:opacity-50"
+                            className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] px-6 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-[#DF0A14]/20 transition disabled:opacity-50"
                         >
                             {processing ? 'Creating...' : 'Create Project'}
                         </button>

@@ -53,7 +53,7 @@ const Trigger = ({ children }: PropsWithChildren) => {
 const Content = ({
     align = 'right',
     width = '48',
-    contentClasses = 'py-1 bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl',
+    contentClasses = 'py-1 bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-xl',
     children,
 }: PropsWithChildren<{
     align?: 'left' | 'right';
@@ -114,7 +114,7 @@ const DropdownLink = ({
         <Link
             {...props}
             className={
-                'block w-full px-4 py-2 text-start text-sm leading-5 text-[#E0E0E0] transition duration-150 ease-in-out hover:bg-[#282828] hover:text-[#FFFFFF] focus:bg-[#282828] focus:text-[#FFFFFF] focus:outline-none ' +
+                'block w-full px-4 py-2 text-start text-sm font-medium leading-5 text-[#161616] transition duration-150 ease-in-out hover:bg-[#F5F5F5] hover:text-[#DF0A14] focus:bg-[#F5F5F5] focus:outline-none ' +
                 className
             }
         >

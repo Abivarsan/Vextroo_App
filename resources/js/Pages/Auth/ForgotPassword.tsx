@@ -20,14 +20,14 @@ export default function ForgotPassword({ status }: { status?: string }) {
         <GuestLayout>
             <Head title="Forgot Password" />
 
-            <div className="mb-4 text-sm text-[#E0E0E0]">
+            <div className="mb-4 text-sm text-[#666666]">
                 Forgot your password? No problem. Just let us know your email
                 address and we will email you a password reset link that will
                 allow you to choose a new one.
             </div>
 
             {status && (
-                <div className="mb-4 rounded-lg border border-emerald-800 bg-emerald-950/60 p-3 text-sm font-medium text-emerald-400">
+                <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-700">
                     {status}
                 </div>
             )}

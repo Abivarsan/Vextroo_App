@@ -95,18 +95,18 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
             header={
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <div className="flex items-center space-x-2 text-xs text-[#8A8A8A] mb-1">
-                            <span className="font-medium text-[#E0E0E0]">Financial Intelligence</span>
+                        <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
+                            <span className="font-medium text-[#161616]">Financial Intelligence</span>
                             <span>/</span>
                             <span>Standard Operational Reports</span>
                         </div>
-                        <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">{reportData.title || activeReportMeta.name}</h1>
-                        <p className="text-sm text-[#E0E0E0]">{activeReportMeta.desc}</p>
+                        <h1 className="text-xl font-bold text-[#161616] tracking-tight">{reportData.title || activeReportMeta.name}</h1>
+                        <p className="text-sm text-[#666666]">{activeReportMeta.desc}</p>
                     </div>
                     <div className="flex items-center space-x-2">
                         <button
                             onClick={() => window.print()}
-                            className="bg-[#242424] hover:bg-[#2E2E2E] border border-[#383838] text-[#FFFFFF] text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-colors"
+                            className="bg-[#FFFFFF] hover:bg-[#F5F5F5] border border-[#D1D1D1] text-[#161616] text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-colors"
                         >
                             Print Report
                         </button>
@@ -126,174 +126,174 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
 
             <div className="space-y-6 animate-fade-in">
                 {/* Reports Navigation Bar / Dropdown */}
-                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-2xl p-4 sm:p-5 mb-6 shadow-lg">
-                    <div className="text-xs font-bold text-[#8A8A8A] uppercase tracking-wider mb-3">
+                <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-4 sm:p-5 shadow-sm">
+                    <div className="text-xs font-bold text-[#666666] uppercase tracking-wider mb-3">
                         Select Standard Operational Report (R01 – R12)
                     </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-                    {REPORT_CATALOGUE.map((rep) => (
-                        <button
-                            key={rep.code}
-                            onClick={() => handleReportSelect(rep.code)}
-                            className={`p-2.5 rounded-lg border text-left transition-all ${
-                                rep.code === reportCode
-                                    ? 'bg-[#242424] border-[#DF0A14] text-[#FFFFFF] ring-2 ring-[#DF0A14]/30'
-                                    : 'bg-[#1F1F1F] border-[#2E2E2E] text-[#E0E0E0] hover:bg-[#242424] hover:border-[#383838]'
-                            }`}
-                        >
-                            <div className="flex items-center justify-between">
-                                <span className={`text-xs font-bold font-mono ${rep.code === reportCode ? 'text-[#DF0A14]' : 'text-[#8A8A8A]'}`}>
-                                    {rep.code}
-                                </span>
-                            </div>
-                            <div className="font-semibold text-xs mt-1 truncate">{rep.name}</div>
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {/* Filter Controls Bar */}
-            <form onSubmit={handleApplyFilters} className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-4 mb-6 shadow-sm flex flex-wrap gap-4 items-end">
-                <div className="min-w-[200px] flex-1">
-                    <label className="block text-xs font-semibold text-[#E0E0E0] mb-1">
-                        Filter by Project (If applicable)
-                    </label>
-                    <select
-                        value={selectedProject}
-                        onChange={(e) => setSelectedProject(e.target.value)}
-                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
-                    >
-                        <option value="" className="bg-[#1E1E1E] text-[#8A8A8A]">-- All Projects --</option>
-                        {projects.map((p) => (
-                            <option key={p.id} value={p.id} className="bg-[#1E1E1E] text-[#FFFFFF]">
-                                {p.title} ({p.project_code})
-                            </option>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+                        {REPORT_CATALOGUE.map((rep) => (
+                            <button
+                                key={rep.code}
+                                onClick={() => handleReportSelect(rep.code)}
+                                className={`p-2.5 rounded-lg border text-left transition-all ${
+                                    rep.code === reportCode
+                                        ? 'bg-red-50/70 border-[#DF0A14] text-[#161616] ring-2 ring-[#DF0A14]/20'
+                                        : 'bg-[#FFFFFF] border-[#D1D1D1] text-[#161616] hover:bg-[#F5F5F5]'
+                                }`}
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span className={`text-xs font-bold font-mono ${rep.code === reportCode ? 'text-[#DF0A14]' : 'text-[#666666]'}`}>
+                                        {rep.code}
+                                    </span>
+                                </div>
+                                <div className="font-semibold text-xs mt-1 truncate">{rep.name}</div>
+                            </button>
                         ))}
-                    </select>
-                </div>
-
-                <div>
-                    <label className="block text-xs font-semibold text-[#E0E0E0] mb-1">
-                        Start Date
-                    </label>
-                    <input
-                        type="date"
-                        value={startDate}
-                        onChange={(e) => setStartDate(e.target.value)}
-                        className="bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
-                    />
-                </div>
-
-                <div>
-                    <label className="block text-xs font-semibold text-[#E0E0E0] mb-1">
-                        End Date
-                    </label>
-                    <input
-                        type="date"
-                        value={endDate}
-                        onChange={(e) => setEndDate(e.target.value)}
-                        className="bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
-                    />
-                </div>
-
-                <div className="flex space-x-2">
-                    <button
-                        type="submit"
-                        className="px-4 py-2 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-lg text-sm font-bold shadow-sm transition-colors"
-                    >
-                        Apply Filters
-                    </button>
-                </div>
-            </form>
-
-            {/* Report Data Table */}
-            <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-[#2E2E2E] flex justify-between items-center bg-[#242424]">
-                    <div className="flex items-center space-x-2">
-                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#1E1E1E] text-[#DF0A14] border border-[#383838]">
-                            {reportCode}
-                        </span>
-                        <h2 className="font-bold text-[#FFFFFF]">{reportData.title}</h2>
                     </div>
-                    <span className="text-xs text-[#8A8A8A] font-medium">
-                        {reportData.rows?.length || 0} Records generated
-                    </span>
                 </div>
 
-                <div className="overflow-x-auto">
-                    {(!reportData.columns || reportData.columns.length === 0 || !reportData.rows || reportData.rows.length === 0) ? (
-                        <div className="p-12 text-center text-[#8A8A8A]">
-                            No records found for the selected filter parameters.
+                {/* Filter Controls Bar */}
+                <form onSubmit={handleApplyFilters} className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl p-4 shadow-sm flex flex-wrap gap-4 items-end">
+                    <div className="min-w-[200px] flex-1">
+                        <label className="block text-xs font-semibold text-[#161616] mb-1">
+                            Filter by Project (If applicable)
+                        </label>
+                        <select
+                            value={selectedProject}
+                            onChange={(e) => setSelectedProject(e.target.value)}
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                        >
+                            <option value="" className="text-[#888888]">-- All Projects --</option>
+                            {projects.map((p) => (
+                                <option key={p.id} value={p.id} className="text-[#161616]">
+                                    {p.title} ({p.project_code})
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="block text-xs font-semibold text-[#161616] mb-1">
+                            Start Date
+                        </label>
+                        <input
+                            type="date"
+                            value={startDate}
+                            onChange={(e) => setStartDate(e.target.value)}
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-xs font-semibold text-[#161616] mb-1">
+                            End Date
+                        </label>
+                        <input
+                            type="date"
+                            value={endDate}
+                            onChange={(e) => setEndDate(e.target.value)}
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                        />
+                    </div>
+
+                    <div className="flex space-x-2">
+                        <button
+                            type="submit"
+                            className="px-4 py-2 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-lg text-sm font-bold shadow-sm transition-colors"
+                        >
+                            Apply Filters
+                        </button>
+                    </div>
+                </form>
+
+                {/* Report Data Table */}
+                <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
+                    <div className="p-4 border-b border-[#D1D1D1] flex justify-between items-center bg-[#FAFAFA]">
+                        <div className="flex items-center space-x-2">
+                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F5F5F5] text-[#DF0A14] border border-[#D1D1D1]">
+                                {reportCode}
+                            </span>
+                            <h2 className="font-bold text-[#161616]">{reportData.title}</h2>
                         </div>
-                    ) : (
-                        <table className="min-w-full divide-y divide-[#282828] text-sm">
-                            <thead className="bg-[#242424] text-[#E0E0E0] uppercase text-xs font-semibold">
-                                <tr>
-                                    {reportData.columns.map((col) => (
-                                        <th
-                                            key={col.key}
-                                            className={`px-4 py-3 ${
-                                                col.key.includes('cost') ||
-                                                col.key.includes('amount') ||
-                                                col.key.includes('rcv') ||
-                                                col.key.includes('margin') ||
-                                                col.key.includes('profit') ||
-                                                col.key.includes('gross') ||
-                                                col.key.includes('net') ||
-                                                col.key.includes('total') ||
-                                                col.key.includes('variance') ||
-                                                col.key.includes('receipts') ||
-                                                col.key.includes('paid') ||
-                                                col.key.includes('balance') ||
-                                                col.key.includes('value')
-                                                    ? 'text-right'
-                                                    : 'text-left'
-                                            }`}
-                                        >
-                                            {col.label}
-                                        </th>
-                                    ))}
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[#282828]">
-                                {reportData.rows.map((row, idx) => (
-                                    <tr key={idx} className="hover:bg-[#242424]/60 transition-colors">
-                                        {reportData.columns.map((col) => {
-                                            const val = row[col.key];
-                                            const isNumeric =
-                                                col.key.includes('cost') ||
-                                                col.key.includes('amount') ||
-                                                col.key.includes('rcv') ||
-                                                col.key.includes('profit') ||
-                                                col.key.includes('gross') ||
-                                                col.key.includes('net') ||
-                                                col.key.includes('total') ||
-                                                col.key.includes('variance') ||
-                                                col.key.includes('receipts') ||
-                                                col.key.includes('paid') ||
-                                                col.key.includes('balance') ||
-                                                col.key.includes('value');
+                        <span className="text-xs text-[#666666] font-medium">
+                            {reportData.rows?.length || 0} Records generated
+                        </span>
+                    </div>
 
-                                            return (
-                                                <td
-                                                    key={col.key}
-                                                    className={`px-4 py-3 whitespace-nowrap ${
-                                                        isNumeric
-                                                            ? 'text-right font-medium text-[#FFFFFF]'
-                                                            : 'text-left text-[#E0E0E0]'
-                                                    }`}
-                                                >
-                                                    {val !== null && val !== undefined ? String(val) : '—'}
-                                                </td>
-                                            );
-                                        })}
+                    <div className="overflow-x-auto">
+                        {(!reportData.columns || reportData.columns.length === 0 || !reportData.rows || reportData.rows.length === 0) ? (
+                            <div className="p-12 text-center text-[#888888]">
+                                No records found for the selected filter parameters.
+                            </div>
+                        ) : (
+                            <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
+                                <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
+                                    <tr>
+                                        {reportData.columns.map((col) => (
+                                            <th
+                                                key={col.key}
+                                                className={`px-4 py-3 ${
+                                                    col.key.includes('cost') ||
+                                                    col.key.includes('amount') ||
+                                                    col.key.includes('rcv') ||
+                                                    col.key.includes('margin') ||
+                                                    col.key.includes('profit') ||
+                                                    col.key.includes('gross') ||
+                                                    col.key.includes('net') ||
+                                                    col.key.includes('total') ||
+                                                    col.key.includes('variance') ||
+                                                    col.key.includes('receipts') ||
+                                                    col.key.includes('paid') ||
+                                                    col.key.includes('balance') ||
+                                                    col.key.includes('value')
+                                                        ? 'text-right'
+                                                        : 'text-left'
+                                                }`}
+                                            >
+                                                {col.label}
+                                            </th>
+                                        ))}
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    )}
+                                </thead>
+                                <tbody className="divide-y divide-[#EBEBEB]">
+                                    {reportData.rows.map((row, idx) => (
+                                        <tr key={idx} className="hover:bg-[#F9F9F9] transition-colors">
+                                            {reportData.columns.map((col) => {
+                                                const val = row[col.key];
+                                                const isNumeric =
+                                                    col.key.includes('cost') ||
+                                                    col.key.includes('amount') ||
+                                                    col.key.includes('rcv') ||
+                                                    col.key.includes('profit') ||
+                                                    col.key.includes('gross') ||
+                                                    col.key.includes('net') ||
+                                                    col.key.includes('total') ||
+                                                    col.key.includes('variance') ||
+                                                    col.key.includes('receipts') ||
+                                                    col.key.includes('paid') ||
+                                                    col.key.includes('balance') ||
+                                                    col.key.includes('value');
+
+                                                return (
+                                                    <td
+                                                        key={col.key}
+                                                        className={`px-4 py-3 whitespace-nowrap ${
+                                                            isNumeric
+                                                                ? 'text-right font-medium text-[#161616]'
+                                                                : 'text-left text-[#161616]'
+                                                        }`}
+                                                    >
+                                                        {val !== null && val !== undefined ? String(val) : '—'}
+                                                    </td>
+                                                );
+                                            })}
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        )}
+                    </div>
                 </div>
-            </div>
             </div>
         </AuthenticatedLayout>
     );

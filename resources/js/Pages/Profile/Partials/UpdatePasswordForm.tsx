@@ -51,11 +51,11 @@ export default function UpdatePasswordForm({
     return (
         <section className={className}>
             <header>
-                <h2 className="text-lg font-bold text-[#FFFFFF]">
+                <h2 className="text-lg font-bold text-[#161616]">
                     Update Password
                 </h2>
 
-                <p className="mt-1 text-sm text-[#E0E0E0]">
+                <p className="mt-1 text-sm text-[#666666]">
                     Ensure your account is using a long, random password to stay secure.
                 </p>
             </header>
@@ -134,7 +134,7 @@ export default function UpdatePasswordForm({
                         leave="transition ease-in-out"
                         leaveTo="opacity-0"
                     >
-                        <p className="text-sm font-semibold text-emerald-400">
+                        <p className="text-sm font-semibold text-emerald-700">
                             Saved successfully.
                         </p>
                     </Transition>

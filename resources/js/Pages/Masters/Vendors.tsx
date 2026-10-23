@@ -77,18 +77,18 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
             header={
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <div className="flex items-center space-x-2 text-xs text-[#8A8A8A] mb-1">
-                            <span className="font-medium text-[#E0E0E0]">Master Data</span>
+                        <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
+                            <span className="font-medium text-[#161616]">Master Data</span>
                             <span>/</span>
                             <span>Suppliers & Subcontractors</span>
                         </div>
-                        <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">Vendor Directory</h1>
-                        <p className="text-sm text-[#E0E0E0]">Manage material suppliers, machinery rental firms, and subcontracting partners.</p>
+                        <h1 className="text-xl font-bold text-[#161616] tracking-tight">Vendor Directory</h1>
+                        <p className="text-sm text-[#666666]">Manage material suppliers, machinery rental firms, and subcontracting partners.</p>
                     </div>
                     <div className="flex items-center space-x-2">
                         <Link
                             href={route('masters.clients')}
-                            className="bg-[#242424] hover:bg-[#2E2E2E] text-[#FFFFFF] text-sm font-semibold px-4 py-2 rounded-lg border border-[#383838] transition-colors"
+                            className="bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] text-sm font-semibold px-4 py-2 rounded-lg border border-[#D1D1D1] transition-colors shadow-sm"
                         >
                             &larr; Client Directory
                         </Link>
@@ -105,15 +105,15 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
             <Head title="Vendor Directory" />
 
             {/* Vendor Directory Table */}
-            <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
-                    <h2 className="font-bold text-[#FFFFFF]">Registered Vendors ({vendors.total})</h2>
-                    <span className="text-xs text-[#8A8A8A]">Master Procurement Records</span>
+            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
+                <div className="p-4 border-b border-[#D1D1D1] bg-[#FAFAFA] flex justify-between items-center">
+                    <h2 className="font-bold text-[#161616]">Registered Vendors ({vendors.total})</h2>
+                    <span className="text-xs text-[#666666]">Master Procurement Records</span>
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-[#282828] text-sm">
-                        <thead className="bg-[#242424] text-[#E0E0E0] uppercase text-xs font-semibold">
+                    <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
+                        <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
                                 <th className="px-4 py-3 text-left">Vendor Code</th>
                                 <th className="px-4 py-3 text-left">Vendor Name</th>
@@ -125,42 +125,42 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                                 {isAdmin && <th className="px-4 py-3 text-center">Actions</th>}
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#282828]">
+                        <tbody className="divide-y divide-[#EBEBEB]">
                             {vendors.data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={isAdmin ? 8 : 7} className="px-4 py-8 text-center text-[#8A8A8A]">
+                                    <td colSpan={isAdmin ? 8 : 7} className="px-4 py-8 text-center text-[#888888]">
                                         No vendors found. Click "+ Register Vendor" to add your first supplier or subcontractor.
                                     </td>
                                 </tr>
                             ) : (
                                 vendors.data.map((v) => (
-                                    <tr key={v.id} className="hover:bg-[#242424]/60 transition-colors">
+                                    <tr key={v.id} className="hover:bg-[#F9F9F9] transition-colors">
                                         <td className="px-4 py-3 font-mono font-bold text-[#DF0A14] whitespace-nowrap">
                                             {v.vendor_code}
                                         </td>
                                         <td className="px-4 py-3">
-                                            <div className="font-semibold text-[#FFFFFF]">{v.name}</div>
+                                            <div className="font-semibold text-[#161616]">{v.name}</div>
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <span
                                                 className={`px-2.5 py-0.5 text-xs rounded-full font-bold uppercase tracking-wider border ${
                                                     v.type === 'subcontractor'
-                                                        ? 'bg-purple-950/70 text-purple-400 border-purple-700/60'
-                                                        : 'bg-emerald-950/70 text-emerald-400 border border-emerald-700/60'
+                                                        ? 'bg-purple-50 text-purple-700 border-purple-200'
+                                                        : 'bg-blue-50 text-blue-700 border-blue-200'
                                                 }`}
                                             >
                                                 {v.type}
                                             </span>
                                         </td>
-                                        <td className="px-4 py-3 text-[#E0E0E0]">
+                                        <td className="px-4 py-3 text-[#161616]">
                                             <div>{v.phone || '—'}</div>
-                                            {v.email && <div className="text-xs text-[#8A8A8A]">{v.email}</div>}
+                                            {v.email && <div className="text-xs text-[#666666]">{v.email}</div>}
                                         </td>
-                                        <td className="px-4 py-3 text-[#E0E0E0] text-xs font-mono whitespace-nowrap">
+                                        <td className="px-4 py-3 text-[#666666] text-xs font-mono whitespace-nowrap">
                                             {v.bank_reference || '—'}
                                         </td>
                                         <td className="px-4 py-3 text-center">
-                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#242424] text-[#FFFFFF] border border-[#383838]">
+                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1]">
                                                 {v.expenses_count} Bills
                                             </span>
                                         </td>
@@ -168,8 +168,8 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                                             <span
                                                 className={`px-2 py-0.5 text-xs rounded-full font-bold uppercase border ${
                                                     v.status === 'active'
-                                                        ? 'bg-emerald-950/70 text-emerald-400 border-emerald-700/60'
-                                                        : 'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]'
+                                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                        : 'bg-[#F5F5F5] text-[#666666] border border-[#D1D1D1]'
                                                 }`}
                                             >
                                                 {v.status}
@@ -182,8 +182,8 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                                                     onClick={() => handleToggleStatus(v)}
                                                     className={`text-xs font-semibold px-2.5 py-1 rounded transition-colors ${
                                                         v.status === 'active'
-                                                            ? 'text-amber-400 bg-amber-950/40 hover:bg-amber-950/70 border border-amber-800'
-                                                            : 'text-emerald-400 bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-800'
+                                                            ? 'text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+                                                            : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
                                                     }`}
                                                 >
                                                     {v.status === 'active' ? 'Deactivate' : 'Activate'}
@@ -191,7 +191,7 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDelete(v)}
-                                                    className="text-xs font-semibold px-2.5 py-1 rounded text-[#FF4D4D] bg-red-950/40 hover:bg-red-950/70 border border-red-800 transition-colors"
+                                                    className="text-xs font-semibold px-2.5 py-1 rounded text-[#DF0A14] bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
                                                 >
                                                     Delete
                                                 </button>
@@ -206,7 +206,7 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
 
                 {/* Pagination */}
                 {vendors.links && vendors.links.length > 3 && (
-                    <div className="p-4 border-t border-[#2E2E2E] flex justify-center space-x-1">
+                    <div className="p-4 border-t border-[#D1D1D1] flex justify-center space-x-1">
                         {vendors.links.map((link, idx) => (
                             <Link
                                 key={idx}
@@ -215,8 +215,8 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                                     link.active
                                         ? 'bg-[#DF0A14] text-[#FFFFFF] font-bold'
                                         : link.url
-                                        ? 'bg-[#242424] text-[#E0E0E0] hover:bg-[#2E2E2E] border border-[#383838]'
-                                        : 'text-[#8A8A8A] pointer-events-none'
+                                        ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1]'
+                                        : 'text-[#888888] pointer-events-none'
                                 }`}
                                 dangerouslySetInnerHTML={{ __html: link.label }}
                             />
@@ -227,13 +227,13 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
 
             {/* Modal: Register Vendor */}
             {showModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl w-full max-w-lg p-6">
-                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
-                            <h3 className="text-lg font-bold text-[#FFFFFF]">Register Supplier / Subcontractor</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-lg p-6">
+                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#D1D1D1]">
+                            <h3 className="text-lg font-bold text-[#161616]">Register Supplier / Subcontractor</h3>
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="text-[#8A8A8A] hover:text-[#FFFFFF] text-xl font-bold transition-colors"
+                                className="text-[#888888] hover:text-[#161616] text-xl font-bold transition-colors"
                             >
                                 &times;
                             </button>
@@ -242,95 +242,96 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Vendor Code *
                                     </label>
                                     <input
                                         type="text"
                                         value={data.vendor_code}
                                         onChange={(e) => setData('vendor_code', e.target.value)}
-                                        className="w-full font-mono bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    {errors.vendor_code && <p className="text-xs text-[#FF4D4D] mt-1">{errors.vendor_code}</p>}
+                                    {errors.vendor_code && <p className="text-xs text-[#DF0A14] mt-1">{errors.vendor_code}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Vendor Type *
                                     </label>
                                     <select
                                         value={data.type}
                                         onChange={(e) => setData('type', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     >
-                                        <option value="supplier" className="bg-[#1E1E1E] text-[#FFFFFF]">Material Supplier</option>
-                                        <option value="subcontractor" className="bg-[#1E1E1E] text-[#FFFFFF]">Specialist Subcontractor</option>
+                                        <option value="supplier">Material Supplier</option>
+                                        <option value="subcontractor">Specialist Subcontractor</option>
                                     </select>
-                                    {errors.type && <p className="text-xs text-[#FF4D4D] mt-1">{errors.type}</p>}
+                                    {errors.type && <p className="text-xs text-[#DF0A14] mt-1">{errors.type}</p>}
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Vendor / Business Name *
                                 </label>
                                 <input
                                     type="text"
                                     value={data.name}
                                     onChange={(e) => setData('name', e.target.value)}
-                                    placeholder="e.g. Tokyo Supermix Cement Ltd"
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    placeholder="e.g. London ReadyMix Concrete Ltd"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
-                                />
-                                {errors.name && <p className="text-xs text-[#FF4D4D] mt-1">{errors.name}</p>}
+                                >
+                                </input>
+                                {errors.name && <p className="text-xs text-[#DF0A14] mt-1">{errors.name}</p>}
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Contact Phone
                                     </label>
                                     <input
                                         type="text"
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
-                                        placeholder="e.g. +94 11 234 5678"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        placeholder="e.g. +44 20 7123 4567"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
-                                    {errors.phone && <p className="text-xs text-[#FF4D4D] mt-1">{errors.phone}</p>}
+                                    {errors.phone && <p className="text-xs text-[#DF0A14] mt-1">{errors.phone}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Email Address
                                     </label>
                                     <input
                                         type="email"
                                         value={data.email}
                                         onChange={(e) => setData('email', e.target.value)}
-                                        placeholder="e.g. accounts@supplier.lk"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        placeholder="e.g. accounts@londonreadymix.co.uk"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
-                                    {errors.email && <p className="text-xs text-[#FF4D4D] mt-1">{errors.email}</p>}
+                                    {errors.email && <p className="text-xs text-[#DF0A14] mt-1">{errors.email}</p>}
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Bank Account Reference (For Settlements)
                                 </label>
                                 <input
                                     type="text"
                                     value={data.bank_reference}
                                     onChange={(e) => setData('bank_reference', e.target.value)}
-                                    placeholder="e.g. Commercial Bank - 1002345678 (Kollupitiya)"
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    placeholder="e.g. Barclays Bank - Sort 20-00-00 Acc 12345678"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
-                                {errors.bank_reference && <p className="text-xs text-[#FF4D4D] mt-1">{errors.bank_reference}</p>}
+                                {errors.bank_reference && <p className="text-xs text-[#DF0A14] mt-1">{errors.bank_reference}</p>}
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Notes
                                 </label>
                                 <textarea
@@ -338,16 +339,16 @@ export default function Vendors({ vendors, suggestedCode }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. 30 days credit facility granted."
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
-                                {errors.notes && <p className="text-xs text-[#FF4D4D] mt-1">{errors.notes}</p>}
+                                {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#D1D1D1]">
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="px-4 py-2 border border-[#383838] text-[#E0E0E0] rounded-lg text-sm font-semibold hover:bg-[#242424] transition-colors"
+                                    className="px-4 py-2 border border-[#D1D1D1] text-[#161616] rounded-lg text-sm font-semibold hover:bg-[#F5F5F5] transition-colors"
                                 >
                                     Cancel
                                 </button>

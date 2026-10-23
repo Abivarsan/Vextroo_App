@@ -3,49 +3,40 @@
 @tailwind utilities;
 
 :root {
-    --vextroo-bg: #161616;
+    --vextroo-bg: #E0E0E0;
+    --vextroo-card: #FFFFFF;
+    --vextroo-text: #161616;
     --vextroo-white: #FFFFFF;
     --vextroo-red: #DF0A14;
-    --vextroo-tagline: #E0E0E0;
+    --vextroo-tagline: #555555;
 }
 
 body {
     background-color: var(--vextroo-bg);
-    color: var(--vextroo-white);
+    color: var(--vextroo-text);
     min-height: 100vh;
     overflow-x: hidden;
 }
 
 /* Ambient Subtle Radial Glow Effect */
 .bg-ambient-radial {
-    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(223, 10, 20, 0.12), rgba(22, 22, 22, 0));
+    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(223, 10, 20, 0.06), rgba(224, 224, 224, 0));
 }
 
-/* Custom modern dark scrollbar */
+/* Custom modern scrollbar */
 ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #161616;
+    background: #E0E0E0;
 }
 ::-webkit-scrollbar-thumb {
-    background: #2E2E2E;
+    background: #B0B0B0;
     border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
     background: #DF0A14;
-}
-
-/* Dark autofill override */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-textarea:-webkit-autofill,
-select:-webkit-autofill {
-    -webkit-text-fill-color: #FFFFFF;
-    -webkit-box-shadow: 0 0 0px 1000px #1F1F1F inset;
-    transition: background-color 5000s ease-in-out 0s;
 }
 
 /* Interactive Card Hover Elevate */
@@ -55,7 +46,7 @@ select:-webkit-autofill {
 .card-interactive:hover {
     transform: translateY(-2px);
     border-color: rgba(223, 10, 20, 0.4);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
 }
 
 /* Touch Friendly Mobile Targets */

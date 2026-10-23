@@ -52,11 +52,11 @@ export default function DeleteUserForm({
     return (
         <section className={`space-y-6 ${className}`}>
             <header>
-                <h2 className="text-lg font-bold text-[#FFFFFF]">
+                <h2 className="text-lg font-bold text-[#161616]">
                     Delete Account
                 </h2>
 
-                <p className="mt-1 text-sm text-[#E0E0E0]">
+                <p className="mt-1 text-sm text-[#666666]">
                     Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.
                 </p>
             </header>
@@ -67,11 +67,11 @@ export default function DeleteUserForm({
 
             <Modal show={confirmingUserDeletion} onClose={closeModal}>
                 <form onSubmit={deleteUser} className="p-6">
-                    <h2 className="text-lg font-bold text-[#FFFFFF]">
+                    <h2 className="text-lg font-bold text-[#161616]">
                         Are you sure you want to delete your account?
                     </h2>
 
-                    <p className="mt-2 text-sm text-[#E0E0E0]">
+                    <p className="mt-2 text-sm text-[#666666]">
                         Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.
                     </p>
 

@@ -48,7 +48,7 @@ export default function Modal({
                     leaveFrom="opacity-100"
                     leaveTo="opacity-0"
                 >
-                    <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" />
+                    <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
                 </TransitionChild>
 
                 <TransitionChild
@@ -60,7 +60,7 @@ export default function Modal({
                     leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 >
                     <DialogPanel
-                        className={`mb-6 transform overflow-hidden rounded-2xl border border-[#2E2E2E] bg-[#1E1E1E] text-[#FFFFFF] shadow-2xl transition-all sm:mx-auto sm:w-full w-full max-sm:my-auto ${maxWidthClass}`}
+                        className={`mb-6 transform overflow-hidden rounded-2xl border border-[#D1D1D1] bg-[#FFFFFF] text-[#161616] shadow-2xl transition-all sm:mx-auto sm:w-full w-full max-sm:my-auto ${maxWidthClass}`}
                     >
                         {children}
                     </DialogPanel>

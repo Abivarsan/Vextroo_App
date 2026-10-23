@@ -74,18 +74,18 @@ export default function Clients({ clients, suggestedCode }: Props) {
             header={
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <div className="flex items-center space-x-2 text-xs text-[#8A8A8A] mb-1">
-                            <span className="font-medium text-[#E0E0E0]">Master Data</span>
+                        <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
+                            <span className="font-medium text-[#161616]">Master Data</span>
                             <span>/</span>
                             <span>Clients & Employers</span>
                         </div>
-                        <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">Client Directory</h1>
-                        <p className="text-sm text-[#E0E0E0]">Manage client organizations, billing addresses, and linked construction projects.</p>
+                        <h1 className="text-xl font-bold text-[#161616] tracking-tight">Client Directory</h1>
+                        <p className="text-sm text-[#666666]">Manage client organizations, billing addresses, and linked construction projects.</p>
                     </div>
                     <div className="flex items-center space-x-2">
                         <Link
                             href={route('masters.vendors')}
-                            className="bg-[#242424] hover:bg-[#2E2E2E] text-[#FFFFFF] text-sm font-semibold px-4 py-2 rounded-lg border border-[#383838] transition-colors"
+                            className="bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] text-sm font-semibold px-4 py-2 rounded-lg border border-[#D1D1D1] transition-colors shadow-sm"
                         >
                             Vendor Directory &rarr;
                         </Link>
@@ -102,15 +102,15 @@ export default function Clients({ clients, suggestedCode }: Props) {
             <Head title="Client Directory" />
 
             {/* Client Directory Table */}
-            <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
-                    <h2 className="font-bold text-[#FFFFFF]">Registered Clients ({clients.total})</h2>
-                    <span className="text-xs text-[#8A8A8A]">Master Record Management</span>
+            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
+                <div className="p-4 border-b border-[#D1D1D1] bg-[#FAFAFA] flex justify-between items-center">
+                    <h2 className="font-bold text-[#161616]">Registered Clients ({clients.total})</h2>
+                    <span className="text-xs text-[#666666]">Master Record Management</span>
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-[#282828] text-sm">
-                        <thead className="bg-[#242424] text-[#E0E0E0] uppercase text-xs font-semibold">
+                    <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
+                        <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
                                 <th className="px-4 py-3 text-left">Client Code</th>
                                 <th className="px-4 py-3 text-left">Client Name & Organization</th>
@@ -121,34 +121,34 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                 <th className="px-4 py-3 text-center">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#282828]">
+                        <tbody className="divide-y divide-[#EBEBEB]">
                             {clients.data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className="px-4 py-8 text-center text-[#8A8A8A]">
+                                    <td colSpan={7} className="px-4 py-8 text-center text-[#888888]">
                                         No clients found. Click "+ Register Client" to add your first client.
                                     </td>
                                 </tr>
                             ) : (
                                 clients.data.map((c) => (
-                                    <tr key={c.id} className="hover:bg-[#242424]/60 transition-colors">
+                                    <tr key={c.id} className="hover:bg-[#F9F9F9] transition-colors">
                                         <td className="px-4 py-3 font-mono font-bold text-[#DF0A14] whitespace-nowrap">
                                             {c.client_code}
                                         </td>
                                         <td className="px-4 py-3">
-                                            <div className="font-semibold text-[#FFFFFF]">{c.name}</div>
+                                            <div className="font-semibold text-[#161616]">{c.name}</div>
                                             {c.organization && (
-                                                <div className="text-xs text-[#8A8A8A]">{c.organization}</div>
+                                                <div className="text-xs text-[#666666]">{c.organization}</div>
                                             )}
                                         </td>
-                                        <td className="px-4 py-3 text-[#E0E0E0]">
+                                        <td className="px-4 py-3 text-[#161616]">
                                             <div>{c.phone || '—'}</div>
-                                            {c.email && <div className="text-xs text-[#8A8A8A]">{c.email}</div>}
+                                            {c.email && <div className="text-xs text-[#666666]">{c.email}</div>}
                                         </td>
-                                        <td className="px-4 py-3 text-[#E0E0E0] text-xs max-w-xs truncate">
+                                        <td className="px-4 py-3 text-[#666666] text-xs max-w-xs truncate">
                                             {c.billing_address || '—'}
                                         </td>
                                         <td className="px-4 py-3 text-center">
-                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#242424] text-[#FFFFFF] border border-[#383838]">
+                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1]">
                                                 {c.projects_count} Projects
                                             </span>
                                         </td>
@@ -156,8 +156,8 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                             <span
                                                 className={`px-2 py-0.5 text-xs rounded-full font-bold uppercase border ${
                                                     c.status === 'active'
-                                                        ? 'bg-emerald-950/70 text-emerald-400 border-emerald-700/60'
-                                                        : 'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]'
+                                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                        : 'bg-[#F5F5F5] text-[#666666] border border-[#D1D1D1]'
                                                 }`}
                                             >
                                                 {c.status}
@@ -169,8 +169,8 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                                 onClick={() => handleToggleStatus(c)}
                                                 className={`text-xs font-semibold px-2.5 py-1 rounded transition-colors ${
                                                     c.status === 'active'
-                                                        ? 'text-amber-400 bg-amber-950/40 hover:bg-amber-950/70 border border-amber-800'
-                                                        : 'text-emerald-400 bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-800'
+                                                        ? 'text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+                                                        : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
                                                 }`}
                                             >
                                                 {c.status === 'active' ? 'Deactivate' : 'Activate'}
@@ -178,7 +178,7 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                             <button
                                                 type="button"
                                                 onClick={() => handleDelete(c)}
-                                                className="text-xs font-semibold px-2.5 py-1 rounded text-[#FF4D4D] bg-red-950/40 hover:bg-red-950/70 border border-red-800 transition-colors"
+                                                className="text-xs font-semibold px-2.5 py-1 rounded text-[#DF0A14] bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
                                             >
                                                 Delete
                                             </button>
@@ -192,7 +192,7 @@ export default function Clients({ clients, suggestedCode }: Props) {
 
                 {/* Pagination */}
                 {clients.links && clients.links.length > 3 && (
-                    <div className="p-4 border-t border-[#2E2E2E] flex justify-center space-x-1">
+                    <div className="p-4 border-t border-[#D1D1D1] flex justify-center space-x-1">
                         {clients.links.map((link, idx) => (
                             <Link
                                 key={idx}
@@ -201,8 +201,8 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                     link.active
                                         ? 'bg-[#DF0A14] text-[#FFFFFF] font-bold'
                                         : link.url
-                                        ? 'bg-[#242424] text-[#E0E0E0] hover:bg-[#2E2E2E] border border-[#383838]'
-                                        : 'text-[#8A8A8A] pointer-events-none'
+                                        ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1]'
+                                        : 'text-[#888888] pointer-events-none'
                                 }`}
                                 dangerouslySetInnerHTML={{ __html: link.label }}
                             />
@@ -213,13 +213,13 @@ export default function Clients({ clients, suggestedCode }: Props) {
 
             {/* Modal: Register Client */}
             {showModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl w-full max-w-lg p-6">
-                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
-                            <h3 className="text-lg font-bold text-[#FFFFFF]">Register New Client</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-lg p-6">
+                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#D1D1D1]">
+                            <h3 className="text-lg font-bold text-[#161616]">Register New Client</h3>
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="text-[#8A8A8A] hover:text-[#FFFFFF] text-xl font-bold transition-colors"
+                                className="text-[#888888] hover:text-[#161616] text-xl font-bold transition-colors"
                             >
                                 &times;
                             </button>
@@ -228,20 +228,20 @@ export default function Clients({ clients, suggestedCode }: Props) {
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Client Code *
                                     </label>
                                     <input
                                         type="text"
                                         value={data.client_code}
                                         onChange={(e) => setData('client_code', e.target.value)}
-                                        className="w-full font-mono bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    {errors.client_code && <p className="text-xs text-[#FF4D4D] mt-1">{errors.client_code}</p>}
+                                    {errors.client_code && <p className="text-xs text-[#DF0A14] mt-1">{errors.client_code}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Contact Person / Name *
                                     </label>
                                     <input
@@ -249,15 +249,15 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                         value={data.name}
                                         onChange={(e) => setData('name', e.target.value)}
                                         placeholder="e.g. John Perera"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    {errors.name && <p className="text-xs text-[#FF4D4D] mt-1">{errors.name}</p>}
+                                    {errors.name && <p className="text-xs text-[#DF0A14] mt-1">{errors.name}</p>}
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Company / Organization Name
                                 </label>
                                 <input
@@ -265,56 +265,56 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                     value={data.organization}
                                     onChange={(e) => setData('organization', e.target.value)}
                                     placeholder="e.g. Prime Residencies PLC"
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
-                                {errors.organization && <p className="text-xs text-[#FF4D4D] mt-1">{errors.organization}</p>}
+                                {errors.organization && <p className="text-xs text-[#DF0A14] mt-1">{errors.organization}</p>}
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Phone Number
                                     </label>
                                     <input
                                         type="text"
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
-                                        placeholder="e.g. +94 77 123 4567"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        placeholder="e.g. +44 20 7946 0991"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
-                                    {errors.phone && <p className="text-xs text-[#FF4D4D] mt-1">{errors.phone}</p>}
+                                    {errors.phone && <p className="text-xs text-[#DF0A14] mt-1">{errors.phone}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Email Address
                                     </label>
                                     <input
                                         type="email"
                                         value={data.email}
                                         onChange={(e) => setData('email', e.target.value)}
-                                        placeholder="e.g. billing@prime.lk"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        placeholder="e.g. billing@prime.co.uk"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
-                                    {errors.email && <p className="text-xs text-[#FF4D4D] mt-1">{errors.email}</p>}
+                                    {errors.email && <p className="text-xs text-[#DF0A14] mt-1">{errors.email}</p>}
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Billing / Official Address
                                 </label>
                                 <textarea
                                     rows={2}
                                     value={data.billing_address}
                                     onChange={(e) => setData('billing_address', e.target.value)}
-                                    placeholder="e.g. No. 45, Galle Road, Colombo 03"
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    placeholder="e.g. 10 Downing Street, London SW1A 2AA"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
-                                {errors.billing_address && <p className="text-xs text-[#FF4D4D] mt-1">{errors.billing_address}</p>}
+                                {errors.billing_address && <p className="text-xs text-[#DF0A14] mt-1">{errors.billing_address}</p>}
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Notes & Instructions
                                 </label>
                                 <textarea
@@ -322,16 +322,16 @@ export default function Clients({ clients, suggestedCode }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. Preferred billing schedule, special contract terms..."
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
-                                {errors.notes && <p className="text-xs text-[#FF4D4D] mt-1">{errors.notes}</p>}
+                                {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#D1D1D1]">
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="px-4 py-2 border border-[#383838] text-[#E0E0E0] rounded-lg text-sm font-semibold hover:bg-[#242424] transition-colors"
+                                    className="px-4 py-2 border border-[#D1D1D1] text-[#161616] rounded-lg text-sm font-semibold hover:bg-[#F5F5F5] transition-colors"
                                 >
                                     Cancel
                                 </button>

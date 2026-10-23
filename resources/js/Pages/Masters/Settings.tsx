@@ -121,13 +121,13 @@ export default function Settings({ categories, trades, settings }: Props) {
         <AuthenticatedLayout
             header={
                 <div>
-                    <div className="flex items-center space-x-2 text-xs text-[#8A8A8A] mb-1">
-                        <span className="font-medium text-[#E0E0E0]">Configuration</span>
+                    <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
+                        <span className="font-medium text-[#161616]">Configuration</span>
                         <span>/</span>
                         <span>Master Parameters</span>
                     </div>
-                    <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">System & Operational Settings</h1>
-                    <p className="text-sm text-[#E0E0E0]">Configure global workday standards, overtime multipliers, expense categories, and workforce trades.</p>
+                    <h1 className="text-xl font-bold text-[#161616] tracking-tight">System & Operational Settings</h1>
+                    <p className="text-sm text-[#666666]">Configure global workday standards, overtime multipliers, expense categories, and workforce trades.</p>
                 </div>
             }
         >
@@ -135,14 +135,14 @@ export default function Settings({ categories, trades, settings }: Props) {
 
             <div className="space-y-6 animate-fade-in">
                 {/* 1. Global Operational Rules Card */}
-                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
-                    <h2 className="text-base font-bold text-[#FFFFFF] mb-1">Operational & Labor Baseline (D01, D07, D12)</h2>
-                    <p className="text-xs text-[#E0E0E0] mb-6">These parameters govern daily attendance duration thresholds and overtime wage rate calculations across all project sites.</p>
+                <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl p-6 shadow-sm">
+                    <h2 className="text-base font-bold text-[#161616] mb-1">Operational & Labor Baseline (D01, D07, D12)</h2>
+                    <p className="text-xs text-[#666666] mb-6">These parameters govern daily attendance duration thresholds and overtime wage rate calculations across all project sites.</p>
 
                     <form onSubmit={handleUpdateSettings} className="space-y-4 max-w-2xl">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Base Standard Hours / Day
                                 </label>
                                 <div className="flex items-center">
@@ -153,19 +153,19 @@ export default function Settings({ categories, trades, settings }: Props) {
                                         max="24"
                                         value={opForm.data.standard_hours_per_day}
                                         onChange={(e) => opForm.setData('standard_hours_per_day', parseFloat(e.target.value) || 0)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    <span className="ml-2 text-sm text-[#8A8A8A] font-medium">hrs</span>
+                                    <span className="ml-2 text-sm text-[#666666] font-medium">hrs</span>
                                 </div>
-                                <span className="text-xs text-[#8A8A8A] mt-1 block">Default: 8.0 hours standard working day</span>
+                                <span className="text-xs text-[#666666] mt-1 block">Default: 8.0 hours standard working day</span>
                                 {opForm.errors.standard_hours_per_day && (
-                                    <p className="text-xs text-[#FF4D4D] mt-1">{opForm.errors.standard_hours_per_day}</p>
+                                    <p className="text-xs text-[#DF0A14] mt-1">{opForm.errors.standard_hours_per_day}</p>
                                 )}
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Overtime Pay Multiplier
                                 </label>
                                 <div className="flex items-center">
@@ -176,43 +176,43 @@ export default function Settings({ categories, trades, settings }: Props) {
                                         max="5"
                                         value={opForm.data.overtime_multiplier}
                                         onChange={(e) => opForm.setData('overtime_multiplier', parseFloat(e.target.value) || 0)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    <span className="ml-2 text-sm text-[#8A8A8A] font-medium">&times;</span>
+                                    <span className="ml-2 text-sm text-[#666666] font-medium">&times;</span>
                                 </div>
-                                <span className="text-xs text-[#8A8A8A] mt-1 block">Formula: Overtime Wage = Base Hourly Rate &times; {opForm.data.overtime_multiplier}</span>
+                                <span className="text-xs text-[#666666] mt-1 block">Formula: Overtime Wage = Base Hourly Rate &times; {opForm.data.overtime_multiplier}</span>
                                 {opForm.errors.overtime_multiplier && (
-                                    <p className="text-xs text-[#FF4D4D] mt-1">{opForm.errors.overtime_multiplier}</p>
+                                    <p className="text-xs text-[#DF0A14] mt-1">{opForm.errors.overtime_multiplier}</p>
                                 )}
                             </div>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Reporting Currency
                                 </label>
                                 <input
                                     type="text"
                                     value={settings.currency}
                                     disabled
-                                    className="w-full bg-[#242424] border border-[#383838] rounded-lg text-sm text-[#8A8A8A] cursor-not-allowed font-mono"
+                                    className="w-full bg-[#F5F5F5] border border-[#D1D1D1] rounded-lg text-sm text-[#666666] cursor-not-allowed font-mono"
                                 />
-                                <span className="text-xs text-[#8A8A8A] mt-1 block">British Pound Sterling (GBP, £)</span>
+                                <span className="text-xs text-[#666666] mt-1 block">British Pound Sterling (GBP, £)</span>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     System Timezone
                                 </label>
                                 <input
                                     type="text"
                                     value={settings.timezone}
                                     disabled
-                                    className="w-full bg-[#242424] border border-[#383838] rounded-lg text-sm text-[#8A8A8A] cursor-not-allowed font-mono"
+                                    className="w-full bg-[#F5F5F5] border border-[#D1D1D1] rounded-lg text-sm text-[#666666] cursor-not-allowed font-mono"
                                 />
-                                <span className="text-xs text-[#8A8A8A] mt-1 block">Europe/London (GMT/BST - Automatic Daylight Saving Time)</span>
+                                <span className="text-xs text-[#666666] mt-1 block">Europe/London (GMT/BST - Automatic Daylight Saving Time)</span>
                             </div>
                         </div>
 
@@ -231,11 +231,11 @@ export default function Settings({ categories, trades, settings }: Props) {
                 {/* 2. Expense Categories & Trades Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Expense Categories */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
-                        <div className="p-4 border-b border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
+                        <div className="p-4 border-b border-[#D1D1D1] bg-[#FAFAFA] flex justify-between items-center">
                             <div>
-                                <h3 className="font-bold text-[#FFFFFF]">Cost & Expense Categories</h3>
-                                <p className="text-xs text-[#8A8A8A]">Categories used for invoice itemization & cost allocation</p>
+                                <h3 className="font-bold text-[#161616]">Cost & Expense Categories</h3>
+                                <p className="text-xs text-[#666666]">Categories used for invoice itemization & cost allocation</p>
                             </div>
                             {isAdmin && (
                                 <button
@@ -246,18 +246,18 @@ export default function Settings({ categories, trades, settings }: Props) {
                                 </button>
                             )}
                         </div>
-                        <div className="divide-y divide-[#282828] max-h-96 overflow-y-auto">
+                        <div className="divide-y divide-[#EBEBEB] max-h-96 overflow-y-auto">
                             {categories.map((c) => (
-                                <div key={c.id} className="p-3 hover:bg-[#242424]/60 flex justify-between items-center transition-colors">
+                                <div key={c.id} className="p-3 hover:bg-[#F9F9F9] flex justify-between items-center transition-colors">
                                     <div>
-                                        <div className="font-semibold text-sm text-[#FFFFFF]">{c.name}</div>
-                                        {c.description && <div className="text-xs text-[#8A8A8A]">{c.description}</div>}
+                                        <div className="font-semibold text-sm text-[#161616]">{c.name}</div>
+                                        {c.description && <div className="text-xs text-[#666666]">{c.description}</div>}
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <span className={`text-xs px-2 py-0.5 rounded font-bold uppercase border ${
                                             c.status === 'active'
-                                                ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-700/60'
-                                                : 'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]'
+                                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                                : 'bg-[#F5F5F5] text-[#666666] border border-[#D1D1D1]'
                                         }`}>
                                             {c.status === 'active' ? 'Active' : 'Inactive'}
                                         </span>
@@ -267,15 +267,15 @@ export default function Settings({ categories, trades, settings }: Props) {
                                                     onClick={() => handleToggleCategoryStatus(c)}
                                                     className={`px-2.5 py-1 text-xs font-semibold rounded-md border transition-colors ${
                                                         c.status === 'active'
-                                                            ? 'border-amber-800 bg-amber-950/40 text-amber-400 hover:bg-amber-950/70'
-                                                            : 'border-emerald-800 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-950/70'
+                                                            ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                                                            : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                                                     }`}
                                                 >
                                                     {c.status === 'active' ? 'Deactivate' : 'Activate'}
                                                 </button>
                                                 <button
                                                     onClick={() => handleDeleteCategory(c)}
-                                                    className="px-2.5 py-1 text-xs font-semibold rounded-md border border-red-800 bg-red-950/40 text-[#FF4D4D] hover:bg-red-950/70 transition-colors"
+                                                    className="px-2.5 py-1 text-xs font-semibold rounded-md border border-red-200 bg-red-50 text-[#DF0A14] hover:bg-red-100 transition-colors"
                                                 >
                                                     Delete
                                                 </button>
@@ -288,11 +288,11 @@ export default function Settings({ categories, trades, settings }: Props) {
                     </div>
 
                     {/* Trades */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
-                        <div className="p-4 border-b border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
+                        <div className="p-4 border-b border-[#D1D1D1] bg-[#FAFAFA] flex justify-between items-center">
                             <div>
-                                <h3 className="font-bold text-[#FFFFFF]">Workforce Trades & Classifications</h3>
-                                <p className="text-xs text-[#8A8A8A]">Skill sets assigned to field labor and salary tiers</p>
+                                <h3 className="font-bold text-[#161616]">Workforce Trades & Classifications</h3>
+                                <p className="text-xs text-[#666666]">Skill sets assigned to field labor and salary tiers</p>
                             </div>
                             {isAdmin && (
                                 <button
@@ -303,18 +303,18 @@ export default function Settings({ categories, trades, settings }: Props) {
                                 </button>
                             )}
                         </div>
-                        <div className="divide-y divide-[#282828] max-h-96 overflow-y-auto">
+                        <div className="divide-y divide-[#EBEBEB] max-h-96 overflow-y-auto">
                             {trades.map((t) => (
-                                <div key={t.id} className="p-3 hover:bg-[#242424]/60 flex justify-between items-center transition-colors">
+                                <div key={t.id} className="p-3 hover:bg-[#F9F9F9] flex justify-between items-center transition-colors">
                                     <div>
-                                        <div className="font-semibold text-sm text-[#FFFFFF]">{t.name}</div>
-                                        {t.description && <div className="text-xs text-[#8A8A8A]">{t.description}</div>}
+                                        <div className="font-semibold text-sm text-[#161616]">{t.name}</div>
+                                        {t.description && <div className="text-xs text-[#666666]">{t.description}</div>}
                                     </div>
                                     <div className="flex items-center space-x-2">
                                         <span className={`text-xs px-2 py-0.5 rounded font-bold uppercase border ${
                                             t.status === 'active'
-                                                ? 'bg-emerald-950/70 text-emerald-400 border border-emerald-700/60'
-                                                : 'bg-[#282828] text-[#E0E0E0] border border-[#3E3E3E]'
+                                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                                : 'bg-[#F5F5F5] text-[#666666] border border-[#D1D1D1]'
                                         }`}>
                                             {t.status === 'active' ? 'Active' : 'Inactive'}
                                         </span>
@@ -324,15 +324,15 @@ export default function Settings({ categories, trades, settings }: Props) {
                                                     onClick={() => handleToggleTradeStatus(t)}
                                                     className={`px-2.5 py-1 text-xs font-semibold rounded-md border transition-colors ${
                                                         t.status === 'active'
-                                                            ? 'border-amber-800 bg-amber-950/40 text-amber-400 hover:bg-amber-950/70'
-                                                            : 'border-emerald-800 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-950/70'
+                                                            ? 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'
+                                                            : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                                                     }`}
                                                 >
                                                     {t.status === 'active' ? 'Deactivate' : 'Activate'}
                                                 </button>
                                                 <button
                                                     onClick={() => handleDeleteTrade(t)}
-                                                    className="px-2.5 py-1 text-xs font-semibold rounded-md border border-red-800 bg-red-950/40 text-[#FF4D4D] hover:bg-red-950/70 transition-colors"
+                                                    className="px-2.5 py-1 text-xs font-semibold rounded-md border border-red-200 bg-red-50 text-[#DF0A14] hover:bg-red-100 transition-colors"
                                                 >
                                                     Delete
                                                 </button>
@@ -348,20 +348,20 @@ export default function Settings({ categories, trades, settings }: Props) {
 
             {/* Modal: Add Category */}
             {showCatModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl w-full max-w-md p-6">
-                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
-                            <h3 className="text-lg font-bold text-[#FFFFFF]">Add Expense Category</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-md p-6">
+                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#D1D1D1]">
+                            <h3 className="text-lg font-bold text-[#161616]">Add Expense Category</h3>
                             <button
                                 onClick={() => setShowCatModal(false)}
-                                className="text-[#8A8A8A] hover:text-[#FFFFFF] text-xl font-bold transition-colors"
+                                className="text-[#888888] hover:text-[#161616] text-xl font-bold transition-colors"
                             >
                                 &times;
                             </button>
                         </div>
                         <form onSubmit={handleStoreCategory} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Category Name *
                                 </label>
                                 <input
@@ -369,13 +369,13 @@ export default function Settings({ categories, trades, settings }: Props) {
                                     value={catForm.data.name}
                                     onChange={(e) => catForm.setData('name', e.target.value)}
                                     placeholder="e.g. Scaffolding & Formwork"
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 />
-                                {catForm.errors.name && <p className="text-xs text-[#FF4D4D] mt-1">{catForm.errors.name}</p>}
+                                {catForm.errors.name && <p className="text-xs text-[#DF0A14] mt-1">{catForm.errors.name}</p>}
                             </div>
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Description
                                 </label>
                                 <textarea
@@ -383,14 +383,14 @@ export default function Settings({ categories, trades, settings }: Props) {
                                     value={catForm.data.description}
                                     onChange={(e) => catForm.setData('description', e.target.value)}
                                     placeholder="Brief explanation of costs mapped here..."
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
                             </div>
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#D1D1D1]">
                                 <button
                                     type="button"
                                     onClick={() => setShowCatModal(false)}
-                                    className="px-4 py-2 border border-[#383838] text-[#E0E0E0] rounded-lg text-sm font-semibold hover:bg-[#242424] transition-colors"
+                                    className="px-4 py-2 border border-[#D1D1D1] text-[#161616] rounded-lg text-sm font-semibold hover:bg-[#F5F5F5] transition-colors"
                                 >
                                     Cancel
                                 </button>
@@ -409,20 +409,20 @@ export default function Settings({ categories, trades, settings }: Props) {
 
             {/* Modal: Add Trade */}
             {showTradeModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl w-full max-w-md p-6">
-                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
-                            <h3 className="text-lg font-bold text-[#FFFFFF]">Add Workforce Trade</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-md p-6">
+                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#D1D1D1]">
+                            <h3 className="text-lg font-bold text-[#161616]">Add Workforce Trade</h3>
                             <button
                                 onClick={() => setShowTradeModal(false)}
-                                className="text-[#8A8A8A] hover:text-[#FFFFFF] text-xl font-bold transition-colors"
+                                className="text-[#888888] hover:text-[#161616] text-xl font-bold transition-colors"
                             >
                                 &times;
                             </button>
                         </div>
                         <form onSubmit={handleStoreTrade} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Trade Name *
                                 </label>
                                 <input
@@ -430,13 +430,13 @@ export default function Settings({ categories, trades, settings }: Props) {
                                     value={tradeForm.data.name}
                                     onChange={(e) => tradeForm.setData('name', e.target.value)}
                                     placeholder="e.g. Scaffolder / Tile Mason"
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 />
-                                {tradeForm.errors.name && <p className="text-xs text-[#FF4D4D] mt-1">{tradeForm.errors.name}</p>}
+                                {tradeForm.errors.name && <p className="text-xs text-[#DF0A14] mt-1">{tradeForm.errors.name}</p>}
                             </div>
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Description
                                 </label>
                                 <textarea
@@ -444,14 +444,14 @@ export default function Settings({ categories, trades, settings }: Props) {
                                     value={tradeForm.data.description}
                                     onChange={(e) => tradeForm.setData('description', e.target.value)}
                                     placeholder="Skill duties, tools utilized..."
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
                             </div>
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#D1D1D1]">
                                 <button
                                     type="button"
                                     onClick={() => setShowTradeModal(false)}
-                                    className="px-4 py-2 border border-[#383838] text-[#E0E0E0] rounded-lg text-sm font-semibold hover:bg-[#242424] transition-colors"
+                                    className="px-4 py-2 border border-[#D1D1D1] text-[#161616] rounded-lg text-sm font-semibold hover:bg-[#F5F5F5] transition-colors"
                                 >
                                     Cancel
                                 </button>

@@ -98,24 +98,24 @@ export default function Receipts({ receipts, projects }: Props) {
             header={
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <div className="flex items-center space-x-2 text-xs text-[#8A8A8A] mb-1">
-                            <Link href={route('finance.invoices')} className="hover:text-[#FFFFFF] transition-colors">Client Finance</Link>
+                        <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
+                            <Link href={route('finance.invoices')} className="hover:text-[#161616] transition-colors">Client Finance</Link>
                             <span>/</span>
-                            <span className="text-[#E0E0E0]">Client Receipts</span>
+                            <span className="text-[#161616]">Client Receipts</span>
                         </div>
-                        <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">Client Cash & Bank Receipts</h1>
-                        <p className="text-sm text-[#E0E0E0]">Record customer settlements against invoices or unallocated project advances.</p>
+                        <h1 className="text-xl sm:text-2xl font-black text-[#161616] tracking-tight">Client Cash &amp; Bank Receipts</h1>
+                        <p className="text-xs sm:text-sm text-[#666666] mt-1">Record customer settlements against invoices or unallocated project advances.</p>
                     </div>
                     <div className="flex items-center space-x-2">
                         <Link
                             href={route('finance.invoices')}
-                            className="bg-[#242424] hover:bg-[#2E2E2E] text-[#FFFFFF] text-sm font-semibold px-4 py-2 rounded-lg border border-[#383838] transition-colors"
+                            className="bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-[#D1D1D1] shadow-sm transition-colors"
                         >
                             &larr; View Invoices
                         </Link>
                         <button
                             onClick={() => setShowModal(true)}
-                            className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-sm font-bold px-4 py-2 rounded-lg shadow-sm transition-colors"
+                            className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md shadow-[#DF0A14]/20 transition-colors"
                         >
                             + Record Client Payment
                         </button>
@@ -127,33 +127,33 @@ export default function Receipts({ receipts, projects }: Props) {
 
             {/* Quick KPI Overview */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div className="bg-[#1E1E1E] p-5 rounded-xl border border-[#2E2E2E] shadow-sm">
-                    <div className="text-xs font-semibold text-[#8A8A8A] uppercase tracking-wider">Posted Collections (Page)</div>
-                    <div className="text-2xl font-bold text-emerald-400 mt-2">{formatCurrency(totalCollected)}</div>
-                    <div className="text-xs text-[#8A8A8A] mt-1">Confirmed bank & cash inflows</div>
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-emerald-200 shadow-sm bg-emerald-50/40">
+                    <div className="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Posted Collections (Page)</div>
+                    <div className="text-2xl font-black text-emerald-700 mt-2">{formatCurrency(totalCollected)}</div>
+                    <div className="text-xs text-[#888888] mt-1">Confirmed bank &amp; cash inflows</div>
                 </div>
-                <div className="bg-[#1E1E1E] p-5 rounded-xl border border-[#2E2E2E] shadow-sm">
-                    <div className="text-xs font-semibold text-[#8A8A8A] uppercase tracking-wider">Total Receipts (Page)</div>
-                    <div className="text-2xl font-bold text-[#FFFFFF] mt-2">{receipts.data.length} Transactions</div>
-                    <div className="text-xs text-[#8A8A8A] mt-1">{receipts.total} historical vouchers</div>
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#D1D1D1] shadow-sm">
+                    <div className="text-xs font-semibold text-[#666666] uppercase tracking-wider">Total Receipts (Page)</div>
+                    <div className="text-2xl font-black text-[#161616] mt-2">{receipts.data.length} Transactions</div>
+                    <div className="text-xs text-[#888888] mt-1">{receipts.total} historical vouchers</div>
                 </div>
-                <div className="bg-[#1E1E1E] p-5 rounded-xl border border-[#2E2E2E] shadow-sm">
-                    <div className="text-xs font-semibold text-[#8A8A8A] uppercase tracking-wider">Projects Receiving Funds</div>
-                    <div className="text-2xl font-bold text-[#FFFFFF] mt-2">{projects.length} Active Projects</div>
-                    <div className="text-xs text-[#8A8A8A] mt-1">Ready for payment allocation</div>
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl border border-[#D1D1D1] shadow-sm">
+                    <div className="text-xs font-semibold text-[#666666] uppercase tracking-wider">Projects Receiving Funds</div>
+                    <div className="text-2xl font-black text-[#161616] mt-2">{projects.length} Active Projects</div>
+                    <div className="text-xs text-[#888888] mt-1">Ready for payment allocation</div>
                 </div>
             </div>
 
             {/* Receipts Table */}
-            <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
-                    <h2 className="font-bold text-[#FFFFFF]">Client Payments Journal</h2>
-                    <span className="text-xs text-[#8A8A8A]">Immutable ledger (Reversible only via Void)</span>
+            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-sm overflow-hidden">
+                <div className="p-4 border-b border-[#D1D1D1] bg-[#F5F5F5] flex justify-between items-center">
+                    <h2 className="font-bold text-[#161616]">Client Payments Journal</h2>
+                    <span className="text-xs text-[#666666]">Immutable ledger (Reversible only via Void)</span>
                 </div>
 
                 <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-[#282828] text-sm">
-                        <thead className="bg-[#242424] text-[#E0E0E0] uppercase text-xs font-semibold">
+                    <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
+                        <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
                                 <th className="px-4 py-3 text-left">Date</th>
                                 <th className="px-4 py-3 text-left">Project</th>
@@ -165,50 +165,50 @@ export default function Receipts({ receipts, projects }: Props) {
                                 <th className="px-4 py-3 text-center">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#282828]">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                             {receipts.data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="px-4 py-8 text-center text-[#8A8A8A]">
+                                    <td colSpan={8} className="px-4 py-8 text-center text-[#888888]">
                                         No client receipts recorded yet. Click "+ Record Client Payment" to add one.
                                     </td>
                                 </tr>
                             ) : (
                                 receipts.data.map((r) => (
-                                    <tr key={r.id} className="hover:bg-[#242424]/60 transition-colors">
-                                        <td className="px-4 py-3 font-semibold text-[#FFFFFF] whitespace-nowrap">
+                                    <tr key={r.id} className="hover:bg-[#F9F9F9] transition-colors">
+                                        <td className="px-4 py-3 font-semibold text-[#161616] whitespace-nowrap">
                                             {r.receipt_date}
                                         </td>
                                         <td className="px-4 py-3">
-                                            <div className="font-semibold text-[#FFFFFF]">{r.project_title}</div>
-                                            <div className="text-xs font-mono text-[#8A8A8A]">{r.project_code}</div>
+                                            <div className="font-semibold text-[#161616]">{r.project_title}</div>
+                                            <div className="text-xs font-mono text-[#666666]">{r.project_code}</div>
                                         </td>
-                                        <td className="px-4 py-3 text-[#E0E0E0] whitespace-nowrap">{r.client_name || '—'}</td>
+                                        <td className="px-4 py-3 text-[#161616] whitespace-nowrap">{r.client_name || '—'}</td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             {r.invoice_number ? (
-                                                <span className="font-mono text-xs px-2 py-1 bg-[#242424] rounded text-[#FFFFFF] font-bold border border-[#383838]">
+                                                <span className="font-mono text-xs px-2 py-1 bg-[#F5F5F5] rounded text-[#161616] font-bold border border-[#D1D1D1]">
                                                     {r.invoice_number}
                                                 </span>
                                             ) : (
-                                                <span className="text-xs text-[#8A8A8A] italic">Unallocated Advance</span>
+                                                <span className="text-xs text-[#888888] italic">Unallocated Advance</span>
                                             )}
                                         </td>
-                                        <td className="px-4 py-3 text-right font-bold text-emerald-400 whitespace-nowrap">
+                                        <td className="px-4 py-3 text-right font-bold text-emerald-700 whitespace-nowrap">
                                             {formatCurrency(r.amount)}
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
-                                            <div className="capitalize text-[#FFFFFF] font-medium">
+                                            <div className="capitalize text-[#161616] font-medium">
                                                 {r.method.replace('_', ' ')}
                                             </div>
                                             {r.reference && (
-                                                <div className="text-xs text-[#8A8A8A] font-mono">Ref: {r.reference}</div>
+                                                <div className="text-xs text-[#666666] font-mono">Ref: {r.reference}</div>
                                             )}
                                         </td>
                                         <td className="px-4 py-3 text-center whitespace-nowrap">
                                             <span
                                                 className={`px-2.5 py-0.5 text-xs rounded-full font-bold uppercase tracking-wider border ${
                                                     r.state === 'posted'
-                                                        ? 'bg-emerald-950/70 text-emerald-400 border-emerald-700/60'
-                                                        : 'bg-red-950/70 text-[#FF4D4D] border border-red-800 line-through'
+                                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                        : 'bg-red-50 text-[#DF0A14] border-red-200 line-through'
                                                 }`}
                                             >
                                                 {r.state}
@@ -218,12 +218,12 @@ export default function Receipts({ receipts, projects }: Props) {
                                             {r.state === 'posted' ? (
                                                 <button
                                                     onClick={() => setVoidingReceiptId(r.id)}
-                                                    className="text-xs text-[#FF4D4D] hover:text-red-400 font-semibold transition-colors"
+                                                    className="text-xs text-[#DF0A14] hover:text-[#B80810] font-semibold transition-colors"
                                                 >
                                                     Void Receipt
                                                 </button>
                                             ) : (
-                                                <span className="text-xs text-[#8A8A8A]">Voided</span>
+                                                <span className="text-xs text-[#888888]">Voided</span>
                                             )}
                                         </td>
                                     </tr>
@@ -235,17 +235,17 @@ export default function Receipts({ receipts, projects }: Props) {
 
                 {/* Pagination */}
                 {receipts.links && receipts.links.length > 3 && (
-                    <div className="p-4 border-t border-[#2E2E2E] flex justify-center space-x-1">
+                    <div className="p-4 border-t border-[#D1D1D1] flex justify-center space-x-1 bg-[#F9F9F9]">
                         {receipts.links.map((link, idx) => (
                             <Link
                                 key={idx}
                                 href={link.url || '#'}
-                                className={`px-3 py-1 text-sm rounded ${
+                                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                                     link.active
-                                        ? 'bg-[#DF0A14] text-[#FFFFFF] font-bold'
+                                        ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm'
                                         : link.url
-                                        ? 'bg-[#242424] text-[#E0E0E0] hover:bg-[#2E2E2E] border border-[#383838]'
-                                        : 'text-[#8A8A8A] pointer-events-none'
+                                        ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#E5E5E5] border border-[#D1D1D1]'
+                                        : 'text-[#888888] pointer-events-none'
                                 }`}
                                 dangerouslySetInnerHTML={{ __html: link.label }}
                             />
@@ -256,13 +256,13 @@ export default function Receipts({ receipts, projects }: Props) {
 
             {/* Modal: Record Client Receipt */}
             {showModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl w-full max-w-lg p-6">
-                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2E2E2E]">
-                            <h3 className="text-lg font-bold text-[#FFFFFF]">Record Client Payment Receipt</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl w-full max-w-lg p-6 text-[#161616]">
+                        <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#E5E5E5]">
+                            <h3 className="text-lg font-bold text-[#161616]">Record Client Payment Receipt</h3>
                             <button
                                 onClick={() => setShowModal(false)}
-                                className="text-[#8A8A8A] hover:text-[#FFFFFF] text-xl font-bold transition-colors"
+                                className="text-[#666666] hover:text-[#161616] text-xl font-bold transition-colors"
                             >
                                 &times;
                             </button>
@@ -270,7 +270,7 @@ export default function Receipts({ receipts, projects }: Props) {
 
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Project *
                                 </label>
                                 <select
@@ -279,54 +279,54 @@ export default function Receipts({ receipts, projects }: Props) {
                                         setData('project_id', e.target.value);
                                         setData('invoice_id', '');
                                     }}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 >
-                                    <option value="" className="bg-[#1E1E1E] text-[#8A8A8A]">-- Choose Project --</option>
+                                    <option value="" className="text-[#888888]">-- Choose Project --</option>
                                     {projects.map((p) => (
-                                        <option key={p.id} value={p.id} className="bg-[#1E1E1E] text-[#FFFFFF]">
+                                        <option key={p.id} value={p.id} className="text-[#161616]">
                                             {p.title} ({p.project_code})
                                         </option>
                                     ))}
                                 </select>
-                                {errors.project_id && <p className="text-xs text-[#FF4D4D] mt-1">{errors.project_id}</p>}
+                                {errors.project_id && <p className="text-xs text-[#DF0A14] mt-1">{errors.project_id}</p>}
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Apply to Client Invoice (Optional)
                                 </label>
                                 <select
                                     value={data.invoice_id}
                                     onChange={(e) => setData('invoice_id', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 >
-                                    <option value="" className="bg-[#1E1E1E] text-[#8A8A8A]">-- None (Direct / Unallocated Project Advance) --</option>
+                                    <option value="" className="text-[#888888]">-- None (Direct / Unallocated Project Advance) --</option>
                                     {availableInvoices.map((inv) => (
-                                         <option key={inv.id} value={inv.id} className="bg-[#1E1E1E] text-[#FFFFFF]">
+                                         <option key={inv.id} value={inv.id} className="text-[#161616]">
                                              {inv.invoice_number} — {formatCurrency(Number(inv.amount))} ({inv.status})
                                          </option>
                                     ))}
                                 </select>
-                                {errors.invoice_id && <p className="text-xs text-[#FF4D4D] mt-1">{errors.invoice_id}</p>}
+                                {errors.invoice_id && <p className="text-xs text-[#DF0A14] mt-1">{errors.invoice_id}</p>}
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Receipt Date *
                                     </label>
                                     <input
                                         type="date"
                                         value={data.receipt_date}
                                         onChange={(e) => setData('receipt_date', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    {errors.receipt_date && <p className="text-xs text-[#FF4D4D] mt-1">{errors.receipt_date}</p>}
+                                    {errors.receipt_date && <p className="text-xs text-[#DF0A14] mt-1">{errors.receipt_date}</p>}
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Amount Received (£) *
                                     </label>
                                     <input
@@ -336,31 +336,31 @@ export default function Receipts({ receipts, projects }: Props) {
                                         value={data.amount}
                                         onChange={(e) => setData('amount', e.target.value)}
                                         placeholder="e.g. 2500.00"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     />
-                                    {errors.amount && <p className="text-xs text-[#FF4D4D] mt-1">{errors.amount}</p>}
+                                    {errors.amount && <p className="text-xs text-[#DF0A14] mt-1">{errors.amount}</p>}
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Payment Method *
                                     </label>
                                     <select
                                         value={data.method}
                                         onChange={(e) => setData('method', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                         required
                                     >
-                                        <option value="Bank Transfer" className="bg-[#1E1E1E] text-[#FFFFFF]">Bank Transfer (SLIPS/CEFT)</option>
-                                        <option value="Cheque" className="bg-[#1E1E1E] text-[#FFFFFF]">Cheque</option>
-                                        <option value="Cash" className="bg-[#1E1E1E] text-[#FFFFFF]">Cash</option>
+                                        <option value="Bank Transfer">Bank Transfer (SLIPS/CEFT)</option>
+                                        <option value="Cheque">Cheque</option>
+                                        <option value="Cash">Cash</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                    <label className="block text-sm font-semibold text-[#161616] mb-1">
                                         Tx / Cheque Reference
                                     </label>
                                     <input
@@ -368,14 +368,14 @@ export default function Receipts({ receipts, projects }: Props) {
                                         value={data.reference}
                                         onChange={(e) => setData('reference', e.target.value)}
                                         placeholder="e.g. TRF-99210 or CHQ-00123"
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
-                                    {errors.reference && <p className="text-xs text-[#FF4D4D] mt-1">{errors.reference}</p>}
+                                    {errors.reference && <p className="text-xs text-[#DF0A14] mt-1">{errors.reference}</p>}
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Notes
                                 </label>
                                 <textarea
@@ -383,23 +383,23 @@ export default function Receipts({ receipts, projects }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. Settled in full against milestone certificate #1."
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 />
-                                {errors.notes && <p className="text-xs text-[#FF4D4D] mt-1">{errors.notes}</p>}
+                                {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#E5E5E5]">
                                 <button
                                     type="button"
                                     onClick={() => setShowModal(false)}
-                                    className="px-4 py-2 border border-[#383838] text-[#E0E0E0] rounded-lg text-sm font-semibold hover:bg-[#242424] transition-colors"
+                                    className="px-4 py-2 border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-semibold hover:bg-[#F5F5F5] transition-colors"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={processing}
-                                    className="px-5 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg text-sm font-bold shadow-sm transition-colors disabled:opacity-50"
+                                    className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-md shadow-emerald-600/20 transition-colors disabled:opacity-50"
                                 >
                                     {processing ? 'Recording...' : 'Record Payment Receipt'}
                                 </button>
@@ -411,16 +411,16 @@ export default function Receipts({ receipts, projects }: Props) {
 
             {/* Modal: Void Receipt */}
             {voidingReceiptId && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl shadow-2xl w-full max-w-md p-6">
-                        <h3 className="text-lg font-bold text-[#FFFFFF] mb-2">Void Client Receipt</h3>
-                        <p className="text-xs text-[#E0E0E0] mb-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl w-full max-w-md p-6 text-[#161616]">
+                        <h3 className="text-lg font-bold text-[#161616] mb-2">Void Client Receipt</h3>
+                        <p className="text-xs text-[#666666] mb-4">
                             Per FRS audit regulations, posted receipts cannot be deleted. Voiding will reverse invoice payment credits and log an immutable audit event.
                         </p>
 
                         <form onSubmit={handleVoid} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-semibold text-[#E0E0E0] mb-1">
+                                <label className="block text-sm font-semibold text-[#161616] mb-1">
                                     Reason for Voiding *
                                 </label>
                                 <textarea
@@ -428,26 +428,26 @@ export default function Receipts({ receipts, projects }: Props) {
                                     value={voidForm.data.void_reason}
                                     onChange={(e) => voidForm.setData('void_reason', e.target.value)}
                                     placeholder="e.g. Cheque bounced / Payment credited to wrong client."
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] rounded-lg text-sm text-[#FFFFFF] placeholder:text-neutral-500 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 />
                                 {voidForm.errors.void_reason && (
-                                    <p className="text-xs text-[#FF4D4D] mt-1">{voidForm.errors.void_reason}</p>
+                                    <p className="text-xs text-[#DF0A14] mt-1">{voidForm.errors.void_reason}</p>
                                 )}
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#E5E5E5]">
                                 <button
                                     type="button"
                                     onClick={() => setVoidingReceiptId(null)}
-                                    className="px-4 py-2 border border-[#383838] text-[#E0E0E0] rounded-lg text-sm font-semibold hover:bg-[#242424] transition-colors"
+                                    className="px-4 py-2 border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-semibold hover:bg-[#F5F5F5] transition-colors"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={voidForm.processing}
-                                    className="px-5 py-2 bg-[#DF0A14] hover:bg-[#B80810] text-white rounded-lg text-sm font-bold shadow-sm transition-colors disabled:opacity-50"
+                                    className="px-5 py-2 bg-[#DF0A14] hover:bg-[#B80810] text-white rounded-xl text-sm font-bold shadow-md shadow-[#DF0A14]/20 transition-colors disabled:opacity-50"
                                 >
                                     {voidForm.processing ? 'Voiding...' : 'Confirm Void'}
                                 </button>

@@ -106,7 +106,7 @@ export default function Register() {
                 <div className="mt-4 flex items-center justify-end">
                     <Link
                         href={route('login')}
-                        className="rounded-md text-sm text-[#E0E0E0] underline hover:text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#DF0A14]"
+                        className="rounded-md text-sm text-[#666666] underline hover:text-[#DF0A14] focus:outline-none focus:ring-2 focus:ring-[#DF0A14]"
                     >
                         Already registered?
                     </Link>

@@ -23,7 +23,7 @@ export default function ConfirmPassword() {
         <GuestLayout>
             <Head title="Confirm Password" />
 
-            <div className="mb-4 text-sm text-[#E0E0E0]">
+            <div className="mb-4 text-sm text-[#666666]">
                 This is a secure area of the application. Please confirm your
                 password before continuing.
             </div>

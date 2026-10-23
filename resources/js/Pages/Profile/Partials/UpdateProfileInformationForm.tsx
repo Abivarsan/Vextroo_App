@@ -32,11 +32,11 @@ export default function UpdateProfileInformation({
     return (
         <section className={className}>
             <header>
-                <h2 className="text-lg font-bold text-[#FFFFFF]">
+                <h2 className="text-lg font-bold text-[#161616]">
                     Profile Information
                 </h2>
 
-                <p className="mt-1 text-sm text-[#E0E0E0]">
+                <p className="mt-1 text-sm text-[#666666]">
                     Update your account's display name and primary contact email address.
                 </p>
             </header>
@@ -76,20 +76,20 @@ export default function UpdateProfileInformation({
 
                 {mustVerifyEmail && user.email_verified_at === null && (
                     <div>
-                        <p className="mt-2 text-sm text-[#E0E0E0]">
+                        <p className="mt-2 text-sm text-[#666666]">
                             Your email address is unverified.{' '}
                             <Link
                                 href={route('verification.send')}
                                 method="post"
                                 as="button"
-                                className="rounded-md text-sm text-[#DF0A14] hover:text-[#FF4D4D] underline focus:outline-none focus:ring-2 focus:ring-[#DF0A14]"
+                                className="rounded-md text-sm text-[#DF0A14] hover:text-[#B80810] underline focus:outline-none focus:ring-2 focus:ring-[#DF0A14]"
                             >
                                 Click here to re-send the verification email.
                             </Link>
                         </p>
 
                         {status === 'verification-link-sent' && (
-                            <div className="mt-2 text-sm font-semibold text-emerald-400">
+                            <div className="mt-2 text-sm font-semibold text-emerald-700">
                                 A new verification link has been sent to your email address.
                             </div>
                         )}
@@ -106,7 +106,7 @@ export default function UpdateProfileInformation({
                         leave="transition ease-in-out"
                         leaveTo="opacity-0"
                     >
-                        <p className="text-sm font-semibold text-emerald-400">
+                        <p className="text-sm font-semibold text-emerald-700">
                             Saved successfully.
                         </p>
                     </Transition>

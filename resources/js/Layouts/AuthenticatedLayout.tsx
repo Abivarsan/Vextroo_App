@@ -43,15 +43,15 @@ export default function Authenticated({
     }, [showingMobileDrawer]);
 
     return (
-        <div className="min-h-screen bg-[#161616] text-[#FFFFFF] relative selection:bg-[#DF0A14] selection:text-[#FFFFFF]">
+        <div className="min-h-screen bg-[#E0E0E0] text-[#161616] relative selection:bg-[#DF0A14] selection:text-[#FFFFFF]">
             {/* Global Ambient Glow */}
-            <div className="pointer-events-none fixed inset-0 z-0 bg-ambient-radial opacity-70" />
+            <div className="pointer-events-none fixed inset-0 z-0 bg-ambient-radial opacity-30" />
 
             {/* Global Flash Toast Notifications */}
             <ToastNotification />
 
             {/* Top Navigation Bar */}
-            <nav className="sticky top-0 z-30 border-b border-[#2E2E2E] bg-[#161616]/85 backdrop-blur-md shadow-lg shadow-black/20">
+            <nav className="sticky top-0 z-30 border-b border-[#2A2A2A] bg-[#161616] shadow-md">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-16 items-center justify-between">
                         <div className="flex items-center space-x-6">
@@ -153,17 +153,17 @@ export default function Authenticated({
 
             {/* Mobile Off-Canvas Drawer Panel */}
             <div
-                className={`fixed inset-y-0 left-0 z-50 w-full max-w-xs bg-[#1E1E1E] border-r border-[#2E2E2E] shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-out lg:hidden ${
+                className={`fixed inset-y-0 left-0 z-50 w-full max-w-xs bg-[#FFFFFF] border-r border-[#D1D1D1] shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-out lg:hidden ${
                     showingMobileDrawer ? 'translate-x-0' : '-translate-x-full'
                 }`}
             >
                 {/* Drawer Header */}
-                <div className="p-4 border-b border-[#2E2E2E] flex items-center justify-between bg-[#161616]">
-                    <ApplicationLogo variant="compact" />
+                <div className="p-4 border-b border-[#D1D1D1] flex items-center justify-between bg-[#FFFFFF]">
+                    <ApplicationLogo variant="compact" theme="light" />
                     <button
                         type="button"
                         onClick={() => setShowingMobileDrawer(false)}
-                        className="p-2 rounded-lg text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-[#242424] transition-colors"
+                        className="p-2 rounded-lg text-[#666666] hover:text-[#161616] hover:bg-[#F0F0F0] transition-colors"
                         aria-label="Close mobile navigation menu"
                     >
                         <X className="w-5 h-5" />
@@ -174,7 +174,7 @@ export default function Authenticated({
                 <div className="flex-1 overflow-y-auto p-4 space-y-6">
                     {/* Operations Group */}
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8A8A] px-3 mb-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#666666] px-3 mb-2">
                             Operations
                         </div>
                         <div className="space-y-1">
@@ -207,7 +207,7 @@ export default function Authenticated({
 
                     {/* Labor & Wages Group */}
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8A8A] px-3 mb-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#666666] px-3 mb-2">
                             Workforce &amp; Payroll
                         </div>
                         <div className="space-y-1">
@@ -248,7 +248,7 @@ export default function Authenticated({
 
                     {/* Commercial & Accounting Group */}
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8A8A] px-3 mb-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#666666] px-3 mb-2">
                             Finance &amp; Reporting
                         </div>
                         <div className="space-y-1">
@@ -281,7 +281,7 @@ export default function Authenticated({
 
                     {/* Administration Group */}
                     <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8A8A] px-3 mb-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#666666] px-3 mb-2">
                             Administration
                         </div>
                         <div className="space-y-1">
@@ -308,22 +308,22 @@ export default function Authenticated({
                 </div>
 
                 {/* Drawer Footer User Bar */}
-                <div className="p-4 border-t border-[#2E2E2E] bg-[#161616]">
+                <div className="p-4 border-t border-[#D1D1D1] bg-[#F8F8F8]">
                     <div className="flex items-center justify-between mb-3">
                         <div className="truncate mr-2">
-                            <div className="text-sm font-bold text-[#FFFFFF] truncate">{user.name}</div>
-                            <div className="text-xs text-[#8A8A8A] truncate">{user.email}</div>
+                            <div className="text-sm font-bold text-[#161616] truncate">{user.name}</div>
+                            <div className="text-xs text-[#666666] truncate">{user.email}</div>
                         </div>
-                        <span className="rounded bg-[#242424] border border-[#2E2E2E] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#DF0A14]">
+                        <span className="rounded bg-[#FFFFFF] border border-[#D1D1D1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#DF0A14]">
                             {user.role}
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#2E2E2E]/60">
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#D1D1D1]">
                         <Link
                             href={route('profile.edit')}
                             onClick={() => setShowingMobileDrawer(false)}
-                            className="flex items-center justify-center px-3 py-2 rounded-lg bg-[#242424] text-xs font-semibold text-[#FFFFFF] hover:bg-[#2E2E2E] transition-colors"
+                            className="flex items-center justify-center px-3 py-2 rounded-lg bg-[#FFFFFF] border border-[#D1D1D1] text-xs font-semibold text-[#161616] hover:bg-[#F0F0F0] transition-colors"
                         >
                             <User className="w-3.5 h-3.5 mr-1.5" />
                             Profile
@@ -332,7 +332,7 @@ export default function Authenticated({
                             href={route('logout')}
                             method="post"
                             as="button"
-                            className="flex items-center justify-center px-3 py-2 rounded-lg bg-red-950/40 text-xs font-semibold text-[#FF4D4D] border border-red-800/40 hover:bg-red-900/60 transition-colors"
+                            className="flex items-center justify-center px-3 py-2 rounded-lg bg-red-50 text-xs font-semibold text-[#DF0A14] border border-red-200 hover:bg-red-100 transition-colors"
                         >
                             <LogOut className="w-3.5 h-3.5 mr-1.5" />
                             Sign Out
@@ -343,7 +343,7 @@ export default function Authenticated({
 
             {/* Optional Page Header */}
             {header && (
-                <header className="relative z-10 border-b border-[#2E2E2E] bg-[#1A1A1A]/90 backdrop-blur-sm shadow-inner animate-fade-in">
+                <header className="relative z-10 border-b border-[#D1D1D1] bg-[#FFFFFF] shadow-sm animate-fade-in">
                     <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
                         {header}
                     </div>

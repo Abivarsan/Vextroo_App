@@ -188,33 +188,47 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
         return true;
     });
 
+    const getProjectStatusBadge = (st: string) => {
+        const styles: Record<string, string> = {
+            Active: 'bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm',
+            Approved: 'bg-blue-50 text-blue-700 border border-blue-200 shadow-sm',
+            Quoted: 'bg-amber-50 text-amber-700 border border-amber-200 shadow-sm',
+            Draft: 'bg-[#F5F5F5] text-[#555555] border border-[#D1D1D1]',
+            Completed: 'bg-purple-50 text-purple-700 border border-purple-200 shadow-sm',
+            Closed: 'bg-[#F5F5F5] text-[#888888] border border-[#D1D1D1]',
+            Cancelled: 'bg-red-50 text-[#DF0A14] border border-red-200',
+            'On Hold': 'bg-amber-50 text-amber-800 border border-amber-200',
+        };
+        return styles[st] || 'bg-[#F5F5F5] text-[#555555] border border-[#D1D1D1]';
+    };
+
     return (
         <AuthenticatedLayout
             header={
                 <div className="flex flex-wrap justify-between items-center gap-4">
                     <div>
                         <div className="flex items-center space-x-3">
-                            <span className="font-mono text-sm px-2.5 py-1 rounded bg-[#DF0A14]/15 text-[#DF0A14] border border-[#DF0A14]/30 font-bold">
+                            <span className="font-mono text-sm px-2.5 py-1 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
                                 {project.project_code}
                             </span>
-                            <h1 className="text-xl font-extrabold text-[#FFFFFF]">{project.title}</h1>
-                            <span className="text-xs px-2.5 py-0.5 rounded-full border font-semibold bg-emerald-950/70 text-emerald-400 border-emerald-700/60">
+                            <h1 className="text-xl font-extrabold text-[#161616]">{project.title}</h1>
+                            <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${getProjectStatusBadge(project.status)}`}>
                                 {project.status}
                             </span>
                         </div>
-                        <p className="text-xs text-[#E0E0E0] mt-1">Client: <span className="font-semibold text-[#FFFFFF]">{project.client?.name}</span> • Site: {project.site_address || 'Unspecified'}</p>
+                        <p className="text-xs text-[#666666] mt-1">Client: <span className="font-semibold text-[#161616]">{project.client?.name}</span> • Site: {project.site_address || 'Unspecified'}</p>
                     </div>
 
                     <div className="flex items-center space-x-2">
                         <Link
                             href={route('expenses.create')}
-                            className="bg-[#242424] hover:bg-[#2E2E2E] text-[#FFFFFF] border border-[#3E3E3E] text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition"
+                            className="bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition"
                         >
                             + Allocate Expense
                         </Link>
                         <Link
                             href={route('attendance.index', { project_id: project.id })}
-                            className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition"
+                            className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-xs font-bold px-3 py-2 rounded-xl shadow-md shadow-[#DF0A14]/20 transition"
                         >
                             Log Attendance
                         </Link>
@@ -226,46 +240,46 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
 
             {/* Quick Financial Summary Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
-                <div className="rounded-xl bg-gradient-to-b from-[#202020] to-[#181818] p-3.5 border border-[#2E2E2E] shadow-md card-interactive text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8A8A]">Revised Contract (RCV)</div>
-                    <div className="text-base sm:text-lg font-black text-[#FFFFFF] mt-1 tabular-nums truncate">
+                <div className="rounded-2xl bg-[#FFFFFF] p-3.5 border border-[#D1D1D1] shadow-sm text-left">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Revised Contract (RCV)</div>
+                    <div className="text-base sm:text-lg font-black text-[#161616] mt-1 tabular-nums truncate">
                         {formatCurrency(project.revised_contract_value)}
                     </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-b from-[#202020] to-[#181818] p-3.5 border border-[#2E2E2E] shadow-md card-interactive text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8A8A]">Materials & Costs</div>
-                    <div className="text-base sm:text-lg font-bold text-[#E0E0E0] mt-1 tabular-nums truncate">
+                <div className="rounded-2xl bg-[#FFFFFF] p-3.5 border border-[#D1D1D1] shadow-sm text-left">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Materials &amp; Costs</div>
+                    <div className="text-base sm:text-lg font-bold text-[#161616] mt-1 tabular-nums truncate">
                         {formatCurrency(project.non_labour_incurred_cost)}
                     </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-b from-[#202020] to-[#181818] p-3.5 border border-[#2E2E2E] shadow-md card-interactive text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8A8A]">Labour Wages</div>
-                    <div className="text-base sm:text-lg font-bold text-[#E0E0E0] mt-1 tabular-nums truncate">
+                <div className="rounded-2xl bg-[#FFFFFF] p-3.5 border border-[#D1D1D1] shadow-sm text-left">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Labour Wages</div>
+                    <div className="text-base sm:text-lg font-bold text-[#161616] mt-1 tabular-nums truncate">
                         {formatCurrency(project.earned_labour_cost)}
                     </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-b from-[#202020] to-[#181818] p-3.5 border border-[#2E2E2E] shadow-md card-interactive text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8A8A]">Total Direct Cost</div>
-                    <div className="text-base sm:text-lg font-black text-[#FFFFFF] mt-1 tabular-nums truncate">
+                <div className="rounded-2xl bg-[#FFFFFF] p-3.5 border border-[#D1D1D1] shadow-sm text-left">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">Total Direct Cost</div>
+                    <div className="text-base sm:text-lg font-black text-[#161616] mt-1 tabular-nums truncate">
                         {formatCurrency(project.direct_cost)}
                     </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-b from-[#202020] to-[#181818] p-3.5 border border-emerald-800/40 shadow-md card-interactive text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Gross Margin</div>
-                    <div className="text-base sm:text-lg font-black text-emerald-400 mt-1 tabular-nums truncate">
+                <div className="rounded-2xl bg-emerald-50/50 p-3.5 border border-emerald-200 shadow-sm text-left">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Gross Margin</div>
+                    <div className="text-base sm:text-lg font-black text-emerald-700 mt-1 tabular-nums truncate">
                         {formatCurrency(project.indicative_profit)}
                     </div>
                 </div>
-                <div className="rounded-xl bg-gradient-to-b from-[#202020] to-[#181818] p-3.5 border border-amber-800/40 shadow-md card-interactive text-left">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-amber-500">Client Balance Due</div>
-                    <div className="text-base sm:text-lg font-black text-amber-400 mt-1 tabular-nums truncate">
+                <div className="rounded-2xl bg-amber-50/50 p-3.5 border border-amber-200 shadow-sm text-left">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-amber-700">Client Balance Due</div>
+                    <div className="text-base sm:text-lg font-black text-amber-700 mt-1 tabular-nums truncate">
                         {formatCurrency(project.contract_balance)}
                     </div>
                 </div>
             </div>
 
             {/* 360° Navigation Tabs - Responsive Horizontal Scroll with Indicators */}
-            <div className="border-b border-[#2E2E2E] mb-6 overflow-x-auto scrollbar-none flex space-x-1 sm:space-x-2 pb-1">
+            <div className="border-b border-[#D1D1D1] mb-6 overflow-x-auto scrollbar-none flex space-x-1 sm:space-x-2 pb-1">
                 {[
                     { key: 'overview', label: 'Overview & Status' },
                     { key: 'financials', label: 'Financial Statement' },
@@ -279,8 +293,8 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                         onClick={() => setActiveTab(tab.key as any)}
                         className={`whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all duration-200 ${
                             activeTab === tab.key
-                                ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-md shadow-[#DF0A14]/25'
-                                : 'text-[#8A8A8A] hover:text-[#FFFFFF] hover:bg-[#222222]'
+                                ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm shadow-[#DF0A14]/25'
+                                : 'text-[#666666] hover:text-[#161616] hover:bg-[#F0F0F0]'
                         }`}
                     >
                         {tab.label}
@@ -291,16 +305,16 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
             {/* Tab 1: Overview & Progress */}
             {activeTab === 'overview' && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in">
-                    <div className="lg:col-span-2 bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
-                        <h2 className="text-base font-bold text-[#FFFFFF] mb-4">Project Parameters & Progress</h2>
+                    <div className="lg:col-span-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
+                        <h2 className="text-base font-bold text-[#161616] mb-4">Project Parameters &amp; Progress</h2>
                         <form onSubmit={handleUpdateStatus} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Status</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Status</label>
                                     <select
                                         value={statusForm.data.status}
                                         onChange={(e) => statusForm.setData('status', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     >
                                         <option value="Draft">Draft</option>
                                         <option value="Quoted">Quoted</option>
@@ -314,7 +328,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Completion Progress ({statusForm.data.progress_percent}%)</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Completion Progress ({statusForm.data.progress_percent}%)</label>
                                     <input
                                         type="range"
                                         min="0"
@@ -326,52 +340,52 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Planned Start</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Planned Start</label>
                                     <input
                                         type="date"
                                         value={statusForm.data.planned_start_date}
                                         onChange={(e) => statusForm.setData('planned_start_date', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Planned Completion</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Planned Completion</label>
                                     <input
                                         type="date"
                                         value={statusForm.data.planned_end_date}
                                         onChange={(e) => statusForm.setData('planned_end_date', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Site Supervisor / Contact</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Site Supervisor / Contact</label>
                                     <input
                                         type="text"
                                         value={statusForm.data.internal_contact}
                                         onChange={(e) => statusForm.setData('internal_contact', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Site Address</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Site Address</label>
                                     <input
                                         type="text"
                                         value={statusForm.data.site_address}
                                         onChange={(e) => statusForm.setData('site_address', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     />
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">Project Description</label>
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Project Description</label>
                                     <textarea
                                         rows={3}
                                         value={statusForm.data.description}
                                         onChange={(e) => statusForm.setData('description', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     ></textarea>
                                 </div>
                             </div>
@@ -379,24 +393,24 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                             <button
                                 type="submit"
                                 disabled={statusForm.processing}
-                                className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] px-5 py-2 rounded-lg text-sm font-bold shadow-md transition"
+                                className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] px-5 py-2 rounded-xl text-sm font-bold shadow-md shadow-[#DF0A14]/20 transition"
                             >
                                 Save Changes
                             </button>
                         </form>
                     </div>
 
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm space-y-6">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm space-y-6">
                         <div>
-                            <h3 className="text-sm font-bold uppercase text-[#E0E0E0] mb-3 tracking-wider">Client Contact</h3>
-                            <div className="text-base font-bold text-[#FFFFFF]">{project.client?.name}</div>
-                            <div className="text-sm text-[#E0E0E0] mt-1">Phone: {project.client?.phone || '—'}</div>
-                            <div className="text-sm text-[#E0E0E0]">Email: {project.client?.email || '—'}</div>
+                            <h3 className="text-sm font-bold uppercase text-[#666666] mb-3 tracking-wider">Client Contact</h3>
+                            <div className="text-base font-bold text-[#161616]">{project.client?.name}</div>
+                            <div className="text-sm text-[#666666] mt-1">Phone: {project.client?.phone || '—'}</div>
+                            <div className="text-sm text-[#666666]">Email: {project.client?.email || '—'}</div>
                         </div>
 
-                        <div className="pt-4 border-t border-[#2E2E2E]">
-                            <h3 className="text-sm font-bold uppercase text-[#E0E0E0] mb-3 tracking-wider">Priority</h3>
-                            <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#242424] text-[#FFFFFF] border border-[#3E3E3E]">
+                        <div className="pt-4 border-t border-[#E5E5E5]">
+                            <h3 className="text-sm font-bold uppercase text-[#666666] mb-3 tracking-wider">Priority</h3>
+                            <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1]">
                                 {project.priority} Priority
                             </span>
                         </div>
@@ -406,53 +420,53 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
 
             {/* Tab 2: Financial Statement */}
             {activeTab === 'financials' && (
-                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm max-w-4xl animate-fade-in">
-                    <h2 className="text-base font-bold text-[#FFFFFF] mb-4">Project Financial Statement (Formula Definition)</h2>
-                    <table className="min-w-full divide-y divide-[#2E2E2E] text-sm">
-                        <tbody className="divide-y divide-[#282828]">
+                <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm max-w-4xl animate-fade-in">
+                    <h2 className="text-base font-bold text-[#161616] mb-4">Project Financial Statement (Formula Definition)</h2>
+                    <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                             <tr>
-                                <td className="py-3 text-[#E0E0E0] font-medium">Original Approved Contract Amount</td>
-                                <td className="py-3 text-right font-bold text-[#FFFFFF]">{formatCurrency(project.contract_amount)}</td>
+                                <td className="py-3 text-[#666666] font-medium">Original Approved Contract Amount</td>
+                                <td className="py-3 text-right font-bold text-[#161616]">{formatCurrency(project.contract_amount)}</td>
                             </tr>
                             <tr>
-                                <td className="py-3 text-[#E0E0E0]">Approved Variations (Change Orders)</td>
+                                <td className="py-3 text-[#666666]">Approved Variations (Change Orders)</td>
                                 <td className="py-3 text-right font-medium text-[#DF0A14]">
                                     + {formatCurrency(project.variations.filter(v => v.state === 'Approved').reduce((acc, v) => acc + Number(v.variation_amount), 0))}
                                 </td>
                             </tr>
-                            <tr className="bg-[#242424] font-bold">
-                                <td className="py-3 px-3 text-[#FFFFFF]">Revised Contract Value (RCV)</td>
-                                <td className="py-3 px-3 text-right text-[#FFFFFF]">{formatCurrency(project.revised_contract_value)}</td>
+                            <tr className="bg-[#F5F5F5] font-bold">
+                                <td className="py-3 px-3 text-[#161616]">Revised Contract Value (RCV)</td>
+                                <td className="py-3 px-3 text-right text-[#161616]">{formatCurrency(project.revised_contract_value)}</td>
                             </tr>
                             <tr>
-                                <td className="py-3 text-[#E0E0E0] pl-4">• Posted Non-Labour Direct Expenses (Materials/Equipment)</td>
-                                <td className="py-3 text-right text-[#E0E0E0]">{formatCurrency(project.non_labour_incurred_cost)}</td>
+                                <td className="py-3 text-[#666666] pl-4">• Posted Non-Labour Direct Expenses (Materials/Equipment)</td>
+                                <td className="py-3 text-right text-[#666666]">{formatCurrency(project.non_labour_incurred_cost)}</td>
                             </tr>
                             <tr>
-                                <td className="py-3 text-[#E0E0E0] pl-4">• Earned Internal Labour Wages (Recognized Work Logs)</td>
-                                <td className="py-3 text-right text-[#E0E0E0]">{formatCurrency(project.earned_labour_cost)}</td>
+                                <td className="py-3 text-[#666666] pl-4">• Earned Internal Labour Wages (Recognized Work Logs)</td>
+                                <td className="py-3 text-right text-[#666666]">{formatCurrency(project.earned_labour_cost)}</td>
                             </tr>
-                            <tr className="bg-[#282828] font-bold">
-                                <td className="py-3 px-3 text-[#FFFFFF]">Total Project Direct Cost (Incurred)</td>
-                                <td className="py-3 px-3 text-right text-[#FFFFFF]">{formatCurrency(project.direct_cost)}</td>
+                            <tr className="bg-[#F5F5F5] font-bold">
+                                <td className="py-3 px-3 text-[#161616]">Total Project Direct Cost (Incurred)</td>
+                                <td className="py-3 px-3 text-right text-[#161616]">{formatCurrency(project.direct_cost)}</td>
                             </tr>
-                            <tr className="bg-emerald-950/60 font-bold text-base">
-                                <td className="py-3 px-3 text-emerald-400">Indicative Gross Profit (RCV - Direct Cost)</td>
-                                <td className="py-3 px-3 text-right text-emerald-400">{formatCurrency(project.indicative_profit)}</td>
+                            <tr className="bg-emerald-50 font-bold text-base">
+                                <td className="py-3 px-3 text-emerald-800">Indicative Gross Profit (RCV - Direct Cost)</td>
+                                <td className="py-3 px-3 text-right text-emerald-800">{formatCurrency(project.indicative_profit)}</td>
                             </tr>
                             <tr>
-                                <td className="py-3 text-[#E0E0E0] font-medium">Indicative Gross Margin %</td>
-                                <td className="py-3 text-right font-bold text-emerald-400">
+                                <td className="py-3 text-[#666666] font-medium">Indicative Gross Margin %</td>
+                                <td className="py-3 text-right font-bold text-emerald-800">
                                     {project.margin_percent !== null ? `${project.margin_percent}%` : 'N/A'}
                                 </td>
                             </tr>
-                            <tr className="border-t-2 border-[#3E3E3E]">
-                                <td className="py-3 text-[#E0E0E0] font-medium">Cash Received from Client (Confirmed Receipts)</td>
-                                <td className="py-3 text-right font-bold text-[#FFFFFF]">{formatCurrency(project.total_receipts)}</td>
+                            <tr className="border-t-2 border-[#D1D1D1]">
+                                <td className="py-3 text-[#666666] font-medium">Cash Received from Client (Confirmed Receipts)</td>
+                                <td className="py-3 text-right font-bold text-[#161616]">{formatCurrency(project.total_receipts)}</td>
                             </tr>
-                            <tr className="bg-amber-950/60 font-bold">
-                                <td className="py-3 px-3 text-amber-400">Client Contract Balance Remaining Due</td>
-                                <td className="py-3 px-3 text-right text-amber-400">{formatCurrency(project.contract_balance)}</td>
+                            <tr className="bg-amber-50 font-bold">
+                                <td className="py-3 px-3 text-amber-800">Client Contract Balance Remaining Due</td>
+                                <td className="py-3 px-3 text-right text-amber-800">{formatCurrency(project.contract_balance)}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -463,21 +477,21 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
             {activeTab === 'variations' && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
                     {/* Variations */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
-                        <h2 className="text-base font-bold text-[#FFFFFF] mb-4">Change Orders & Variations</h2>
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
+                        <h2 className="text-base font-bold text-[#161616] mb-4">Change Orders &amp; Variations</h2>
                         <div className="space-y-3 mb-6">
                             {project.variations.map((v) => (
-                                <div key={v.id} className="p-3 rounded-lg border border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
+                                <div key={v.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
                                     <div>
                                         <div className="text-xs font-mono font-bold text-[#DF0A14]">{v.variation_code}</div>
-                                        <div className="text-sm font-semibold text-[#FFFFFF]">{v.description}</div>
-                                        <div className="text-xs text-[#8A8A8A]">{v.decision_date}</div>
+                                        <div className="text-sm font-semibold text-[#161616]">{v.description}</div>
+                                        <div className="text-xs text-[#666666]">{v.decision_date}</div>
                                     </div>
                                     <div className="text-right">
-                                        <div className="text-sm font-bold text-[#FFFFFF]">{formatCurrency(v.variation_amount)}</div>
+                                        <div className="text-sm font-bold text-[#161616]">{formatCurrency(v.variation_amount)}</div>
                                         <span className={`text-xs px-2 py-0.5 rounded font-bold border ${
-                                            v.state === 'Approved' ? 'bg-emerald-950/70 text-emerald-400 border-emerald-700/60' :
-                                            v.state === 'Rejected' ? 'bg-red-950/70 text-[#FF4D4D] border-red-800' : 'bg-[#282828] text-[#E0E0E0] border-[#3E3E3E]'
+                                            v.state === 'Approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                                            v.state === 'Rejected' ? 'bg-red-50 text-[#DF0A14] border-red-200' : 'bg-[#F5F5F5] text-[#555555] border-[#D1D1D1]'
                                         }`}>
                                             {v.state}
                                         </span>
@@ -485,19 +499,19 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 </div>
                             ))}
                             {project.variations.length === 0 && (
-                                <p className="text-sm text-[#8A8A8A]">No variation orders recorded.</p>
+                                <p className="text-sm text-[#888888]">No variation orders recorded.</p>
                             )}
                         </div>
 
                         {/* Add Variation Form */}
-                        <form onSubmit={handleAddVariation} className="border-t border-[#2E2E2E] pt-4 space-y-3">
-                            <h3 className="text-xs font-bold uppercase text-[#E0E0E0] tracking-wider">Record New Variation</h3>
+                        <form onSubmit={handleAddVariation} className="border-t border-[#E5E5E5] pt-4 space-y-3">
+                            <h3 className="text-xs font-bold uppercase text-[#161616] tracking-wider">Record New Variation</h3>
                             <input
                                 type="text"
                                 placeholder="Description of variation / scope change"
                                 value={variationForm.data.description}
                                 onChange={(e) => variationForm.setData('description', e.target.value)}
-                                className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 required
                             />
                             <div className="grid grid-cols-2 gap-3">
@@ -507,13 +521,13 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     placeholder="Amount (£)"
                                     value={variationForm.data.variation_amount}
                                     onChange={(e) => variationForm.setData('variation_amount', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 />
                                 <select
                                     value={variationForm.data.state}
                                     onChange={(e) => variationForm.setData('state', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                 >
                                     <option value="Draft">Draft</option>
                                     <option value="Approved">Approved</option>
@@ -523,7 +537,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                             <button
                                 type="submit"
                                 disabled={variationForm.processing}
-                                className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2 rounded-lg text-xs font-bold shadow-md transition"
+                                className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2 rounded-xl text-xs font-bold shadow-md shadow-[#DF0A14]/20 transition"
                             >
                                 Record Variation Order
                             </button>
@@ -531,28 +545,28 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                     </div>
 
                     {/* Category Budgets */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
-                        <h2 className="text-base font-bold text-[#FFFFFF] mb-4">Category Budgets</h2>
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
+                        <h2 className="text-base font-bold text-[#161616] mb-4">Category Budgets</h2>
                         <div className="space-y-3 mb-6">
                             {project.budgets.map((b) => (
-                                <div key={b.id} className="p-3 rounded-lg border border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
-                                    <div className="font-semibold text-[#FFFFFF] text-sm">{b.category?.name}</div>
-                                    <div className="font-bold text-[#FFFFFF] text-sm">{formatCurrency(b.budget_amount)}</div>
+                                <div key={b.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
+                                    <div className="font-semibold text-[#161616] text-sm">{b.category?.name}</div>
+                                    <div className="font-bold text-[#161616] text-sm">{formatCurrency(b.budget_amount)}</div>
                                 </div>
                             ))}
                             {project.budgets.length === 0 && (
-                                <p className="text-sm text-[#8A8A8A]">No category budgets defined.</p>
+                                <p className="text-sm text-[#888888]">No category budgets defined.</p>
                             )}
                         </div>
 
                         {/* Set Budget Form */}
-                        <form onSubmit={handleAddBudget} className="border-t border-[#2E2E2E] pt-4 space-y-3">
-                            <h3 className="text-xs font-bold uppercase text-[#E0E0E0] tracking-wider">Set Category Budget</h3>
+                        <form onSubmit={handleAddBudget} className="border-t border-[#E5E5E5] pt-4 space-y-3">
+                            <h3 className="text-xs font-bold uppercase text-[#161616] tracking-wider">Set Category Budget</h3>
                             <div className="grid grid-cols-2 gap-3">
                                 <select
                                     value={budgetForm.data.category_id}
                                     onChange={(e) => budgetForm.setData('category_id', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 >
                                     {categories.map((c) => (
@@ -565,14 +579,14 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     placeholder="Budget Amount (£)"
                                     value={budgetForm.data.budget_amount}
                                     onChange={(e) => budgetForm.setData('budget_amount', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
                                     required
                                 />
                             </div>
                             <button
                                 type="submit"
                                 disabled={budgetForm.processing}
-                                className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2 rounded-lg text-xs font-bold shadow-md transition"
+                                className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2 rounded-xl text-xs font-bold shadow-md shadow-[#DF0A14]/20 transition"
                             >
                                 Save Budget
                             </button>
@@ -586,19 +600,19 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                 <div className="space-y-6 animate-fade-in">
                     {/* KPI Metric Cards */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-4 shadow-sm">
-                            <span className="text-xs uppercase tracking-wider font-semibold text-[#E0E0E0]">Total Milestones</span>
-                            <div className="text-2xl font-black text-[#FFFFFF] mt-1">{totalTasksCount}</div>
-                            <span className="text-xs text-[#8A8A8A] mt-0.5 block">Configured for project</span>
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-4 shadow-sm">
+                            <span className="text-xs uppercase tracking-wider font-semibold text-[#666666]">Total Milestones</span>
+                            <div className="text-2xl font-black text-[#161616] mt-1">{totalTasksCount}</div>
+                            <span className="text-xs text-[#888888] mt-0.5 block">Configured for project</span>
                         </div>
-                        <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-4 shadow-sm">
-                            <span className="text-xs uppercase tracking-wider font-semibold text-[#E0E0E0]">Incomplete Work</span>
-                            <div className="text-2xl font-black text-amber-400 mt-1">{incompleteTasksCount}</div>
-                            <span className="text-xs text-[#8A8A8A] mt-0.5 block">Pending & in progress</span>
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-4 shadow-sm">
+                            <span className="text-xs uppercase tracking-wider font-semibold text-[#666666]">Incomplete Work</span>
+                            <div className="text-2xl font-black text-amber-700 mt-1">{incompleteTasksCount}</div>
+                            <span className="text-xs text-[#888888] mt-0.5 block">Pending &amp; in progress</span>
                         </div>
-                        <div className={`border rounded-xl p-4 shadow-sm ${overdueTasksCount > 0 ? 'bg-red-950/30 border-red-800' : 'bg-[#1E1E1E] border-[#2E2E2E]'}`}>
+                        <div className={`border rounded-2xl p-4 shadow-sm ${overdueTasksCount > 0 ? 'bg-red-50 border-red-200' : 'bg-[#FFFFFF] border-[#D1D1D1]'}`}>
                             <div className="flex items-center justify-between">
-                                <span className={`text-xs uppercase tracking-wider font-semibold ${overdueTasksCount > 0 ? 'text-[#FF4D4D] font-bold' : 'text-[#E0E0E0]'}`}>
+                                <span className={`text-xs uppercase tracking-wider font-semibold ${overdueTasksCount > 0 ? 'text-[#DF0A14] font-bold' : 'text-[#666666]'}`}>
                                     Overdue Tasks
                                 </span>
                                 {overdueTasksCount > 0 && (
@@ -608,31 +622,31 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     </span>
                                 )}
                             </div>
-                            <div className={`text-2xl font-black mt-1 ${overdueTasksCount > 0 ? 'text-[#FF4D4D]' : 'text-[#FFFFFF]'}`}>
+                            <div className={`text-2xl font-black mt-1 ${overdueTasksCount > 0 ? 'text-[#DF0A14]' : 'text-[#161616]'}`}>
                                 {overdueTasksCount}
                             </div>
-                            <span className={`text-xs mt-0.5 block ${overdueTasksCount > 0 ? 'text-red-400 font-medium' : 'text-[#8A8A8A]'}`}>
+                            <span className={`text-xs mt-0.5 block ${overdueTasksCount > 0 ? 'text-red-700 font-medium' : 'text-[#888888]'}`}>
                                 {overdueTasksCount > 0 ? 'Needs immediate attention' : 'All milestones on schedule'}
                             </span>
                         </div>
-                        <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-4 shadow-sm">
-                            <span className="text-xs uppercase tracking-wider font-semibold text-[#E0E0E0]">Completed Work</span>
-                            <div className="text-2xl font-black text-emerald-400 mt-1">{completedTasksCount}</div>
-                            <span className="text-xs text-[#8A8A8A] mt-0.5 block">Verified & delivered</span>
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-4 shadow-sm">
+                            <span className="text-xs uppercase tracking-wider font-semibold text-[#666666]">Completed Work</span>
+                            <div className="text-2xl font-black text-emerald-700 mt-1">{completedTasksCount}</div>
+                            <span className="text-xs text-[#888888] mt-0.5 block">Verified &amp; delivered</span>
                         </div>
                     </div>
 
                     {/* Action Bar & Filter Pills */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
                         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                             <div>
-                                <h2 className="text-base font-bold text-[#FFFFFF]">Tasks, Milestones & Deliverables</h2>
-                                <p className="text-xs text-[#E0E0E0] mt-0.5">Track deliverables, progress percentages, assignees, and completion logs.</p>
+                                <h2 className="text-base font-bold text-[#161616]">Tasks, Milestones &amp; Deliverables</h2>
+                                <p className="text-xs text-[#666666] mt-0.5">Track deliverables, progress percentages, assignees, and completion logs.</p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setIsCreateTaskModalOpen(true)}
-                                className="inline-flex items-center space-x-1.5 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-lg text-xs font-bold px-4 py-2.5 shadow-md transition-colors"
+                                className="inline-flex items-center space-x-1.5 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-xl text-xs font-bold px-4 py-2.5 shadow-md shadow-[#DF0A14]/20 transition-colors"
                             >
                                 <span>+</span>
                                 <span>Add New Task</span>
@@ -640,14 +654,14 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                         </div>
 
                         {/* Filter Tabs */}
-                        <div className="flex flex-wrap gap-2 border-b border-[#2E2E2E] pb-4 mb-6">
+                        <div className="flex flex-wrap gap-2 border-b border-[#E5E5E5] pb-4 mb-6">
                             <button
                                 type="button"
                                 onClick={() => setTaskFilter('all')}
                                 className={`text-xs px-3 py-1.5 rounded-lg font-bold transition-colors ${
                                     taskFilter === 'all'
                                         ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm'
-                                        : 'bg-[#242424] text-[#E0E0E0] hover:bg-[#2E2E2E] hover:text-[#FFFFFF]'
+                                        : 'bg-[#FFFFFF] text-[#161616] border border-[#D1D1D1] hover:bg-[#F5F5F5]'
                                 }`}
                             >
                                 All ({totalTasksCount})
@@ -658,7 +672,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 className={`text-xs px-3 py-1.5 rounded-lg font-bold transition-colors ${
                                     taskFilter === 'incomplete'
                                         ? 'bg-amber-600 text-white shadow-sm'
-                                        : 'bg-amber-950/60 text-amber-400 border border-amber-800/60 hover:bg-amber-950'
+                                        : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'
                                 }`}
                             >
                                 Incomplete ({incompleteTasksCount})
@@ -668,8 +682,8 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 onClick={() => setTaskFilter('overdue')}
                                 className={`text-xs px-3 py-1.5 rounded-lg font-bold transition-colors ${
                                     taskFilter === 'overdue'
-                                        ? 'bg-red-700 text-white shadow-sm'
-                                        : 'bg-red-950/60 text-red-400 border border-red-800/60 hover:bg-red-950'
+                                        ? 'bg-[#DF0A14] text-white shadow-sm'
+                                        : 'bg-red-50 text-[#DF0A14] border border-red-200 hover:bg-red-100'
                                 }`}
                             >
                                 Overdue ({overdueTasksCount})
@@ -680,7 +694,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 className={`text-xs px-3 py-1.5 rounded-lg font-bold transition-colors ${
                                     taskFilter === 'completed'
                                         ? 'bg-emerald-600 text-white shadow-sm'
-                                        : 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/60 hover:bg-emerald-950'
+                                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
                                 }`}
                             >
                                 Completed ({completedTasksCount})
@@ -694,10 +708,10 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     key={t.id}
                                     className={`p-4 rounded-xl border transition-all ${
                                         t.is_overdue
-                                            ? 'bg-red-950/20 border-red-800/70 hover:border-red-600'
+                                            ? 'bg-red-50/40 border-red-200 hover:border-red-300'
                                             : t.status === 'Completed'
-                                            ? 'bg-[#1C1C1C] border-[#2A2A2A] hover:border-[#383838]'
-                                            : 'bg-[#242424] border-[#2E2E2E] hover:border-[#3E3E3E]'
+                                            ? 'bg-[#F9F9F9] border-[#E5E5E5] hover:border-[#D1D1D1]'
+                                            : 'bg-[#FFFFFF] border-[#D1D1D1] hover:border-[#B0B0B0]'
                                     }`}
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -710,14 +724,14 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                                 className={`mt-0.5 h-6 w-6 rounded-full flex items-center justify-center border text-xs font-bold transition-colors shrink-0 ${
                                                     t.status === 'Completed'
                                                         ? 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700'
-                                                        : 'border-[#383838] hover:border-[#DF0A14] text-transparent hover:text-[#DF0A14]'
+                                                        : 'border-[#D1D1D1] hover:border-[#DF0A14] text-transparent hover:text-[#DF0A14]'
                                                 }`}
                                             >
                                                 ✓
                                             </button>
                                             <div className="flex-1 min-w-0">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <span className={`text-sm font-bold truncate ${t.status === 'Completed' ? 'text-[#8A8A8A] line-through' : 'text-[#FFFFFF]'}`}>
+                                                    <span className={`text-sm font-bold truncate ${t.status === 'Completed' ? 'text-[#888888] line-through' : 'text-[#161616]'}`}>
                                                         {t.name}
                                                     </span>
 
@@ -732,36 +746,36 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                                     {/* Status Badge */}
                                                     <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
                                                         t.status === 'Completed'
-                                                            ? 'bg-purple-950/70 text-purple-400 border-purple-700/60'
+                                                            ? 'bg-purple-50 text-purple-700 border-purple-200'
                                                             : t.status === 'In Progress'
-                                                            ? 'bg-emerald-950/70 text-emerald-400 border-emerald-700/60'
-                                                            : 'bg-amber-950/70 text-amber-400 border-amber-700/60'
+                                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                            : 'bg-amber-50 text-amber-700 border-amber-200'
                                                     }`}>
                                                         {t.status}
                                                     </span>
                                                 </div>
 
                                                 {/* Meta Info: Assignee & Due Date */}
-                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#E0E0E0] mt-1">
+                                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#666666] mt-1">
                                                     <span>
-                                                        Assignee: <span className="font-semibold text-[#FFFFFF]">{t.assignee || 'Unassigned'}</span>
+                                                        Assignee: <span className="font-semibold text-[#161616]">{t.assignee || 'Unassigned'}</span>
                                                     </span>
                                                     <span>•</span>
-                                                    <span className={t.is_overdue ? 'font-bold text-red-400' : ''}>
+                                                    <span className={t.is_overdue ? 'font-bold text-[#DF0A14]' : ''}>
                                                         Due: {t.due_date || 'No due date'}
                                                     </span>
                                                 </div>
 
                                                 {/* Progress Notes / Description if present */}
                                                 {t.description && (
-                                                    <p className="text-xs text-[#E0E0E0] mt-2 bg-[#1C1C1C] p-2.5 rounded-lg border border-[#2E2E2E] whitespace-pre-line">
+                                                    <p className="text-xs text-[#555555] mt-2 bg-[#F5F5F5] p-2.5 rounded-xl border border-[#E5E5E5] whitespace-pre-line">
                                                         {t.description}
                                                     </p>
                                                 )}
 
                                                 {/* Completed Metadata (TSK-02) */}
                                                 {t.status === 'Completed' && (
-                                                    <div className="text-[11px] text-emerald-400 font-medium mt-1.5 flex items-center space-x-1.5">
+                                                    <div className="text-[11px] text-emerald-700 font-medium mt-1.5 flex items-center space-x-1.5">
                                                         <span>✓ Completed</span>
                                                         {t.completed_at && <span>on {t.completed_at}</span>}
                                                         {t.completed_by_name && <span>by {t.completed_by_name}</span>}
@@ -775,16 +789,16 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                             {/* Progress Bar & Percent */}
                                             <div className="w-36">
                                                 <div className="flex justify-between text-[11px] font-bold mb-1">
-                                                    <span className="text-[#E0E0E0]">Progress</span>
-                                                    <span className={t.progress_percent === 100 ? 'text-emerald-400' : 'text-[#FFFFFF]'}>
+                                                    <span className="text-[#666666]">Progress</span>
+                                                    <span className={t.progress_percent === 100 ? 'text-emerald-700' : 'text-[#161616]'}>
                                                         {t.progress_percent}%
                                                     </span>
                                                 </div>
-                                                <div className="w-full bg-[#2E2E2E] rounded-full h-2 overflow-hidden">
+                                                <div className="w-full bg-[#E5E5E5] rounded-full h-2 overflow-hidden border border-[#D1D1D1]">
                                                     <div
                                                         className={`h-2 rounded-full transition-all duration-300 ${
                                                             t.progress_percent === 100
-                                                                ? 'bg-emerald-500'
+                                                                ? 'bg-emerald-600'
                                                                 : t.progress_percent > 0
                                                                 ? 'bg-[#DF0A14]'
                                                                 : 'bg-transparent'
@@ -799,7 +813,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                                 <button
                                                     type="button"
                                                     onClick={() => openEditTaskModal(t)}
-                                                    className="p-1.5 text-[#E0E0E0] hover:text-[#FFFFFF] hover:bg-[#2E2E2E] rounded-lg text-xs font-semibold transition"
+                                                    className="p-1.5 text-[#161616] hover:bg-[#F0F0F0] rounded-lg text-xs font-semibold transition"
                                                     title="Edit Task"
                                                 >
                                                     Edit
@@ -807,7 +821,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDeleteTask(t)}
-                                                    className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-950/50 rounded-lg text-xs font-semibold transition"
+                                                    className="p-1.5 text-[#DF0A14] hover:bg-red-50 rounded-lg text-xs font-semibold transition"
                                                     title="Delete Task"
                                                 >
                                                     Delete
@@ -819,7 +833,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                             ))}
 
                             {filteredTasks.length === 0 && (
-                                <div className="py-12 text-center text-[#8A8A8A] border border-dashed border-[#2E2E2E] rounded-xl">
+                                <div className="py-12 text-center text-[#888888] border border-dashed border-[#D1D1D1] rounded-2xl">
                                     <p className="text-sm">No tasks matching the selected filter ({taskFilter}).</p>
                                     <button
                                         type="button"
@@ -837,10 +851,10 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
 
             {/* Tab 5: Expenses */}
             {activeTab === 'expenses' && (
-                <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm animate-fade-in">
-                    <h2 className="text-base font-bold text-[#FFFFFF] mb-4">Direct Project Expenses</h2>
-                    <table className="min-w-full divide-y divide-[#2E2E2E] text-sm">
-                        <thead className="bg-[#242424] text-[#E0E0E0] uppercase text-xs font-semibold tracking-wider">
+                <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm animate-fade-in">
+                    <h2 className="text-base font-bold text-[#161616] mb-4">Direct Project Expenses</h2>
+                    <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
+                        <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold tracking-wider">
                             <tr>
                                 <th className="py-3 px-4 text-left">Code</th>
                                 <th className="py-3 px-4 text-left">Date</th>
@@ -850,19 +864,19 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 <th className="py-3 px-4 text-center">State</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#282828]">
+                        <tbody className="divide-y divide-[#E5E5E5]">
                             {project.expense_allocations.map((a) => (
-                                <tr key={a.id} className="hover:bg-[#242424]/60 transition-colors">
+                                <tr key={a.id} className="hover:bg-[#F9F9F9] transition-colors">
                                     <td className="py-3 px-4 font-semibold text-[#DF0A14]">
                                         <Link href={route('expenses.show', a.expense.id)} className="hover:underline">{a.expense.expense_code}</Link>
                                     </td>
-                                    <td className="py-3 px-4 text-[#E0E0E0]">{a.expense.expense_date}</td>
-                                    <td className="py-3 px-4 text-[#FFFFFF]">{a.expense.vendor?.name ?? '—'}</td>
-                                    <td className="py-3 px-4 text-[#E0E0E0]">{a.category?.name}</td>
-                                    <td className="py-3 px-4 text-right font-bold text-[#FFFFFF]">{formatCurrency(a.line_total)}</td>
+                                    <td className="py-3 px-4 text-[#666666]">{a.expense.expense_date}</td>
+                                    <td className="py-3 px-4 text-[#161616]">{a.expense.vendor?.name ?? '—'}</td>
+                                    <td className="py-3 px-4 text-[#666666]">{a.category?.name}</td>
+                                    <td className="py-3 px-4 text-right font-bold text-[#161616]">{formatCurrency(a.line_total)}</td>
                                     <td className="py-3 px-4 text-center">
                                         <span className={`text-xs px-2 py-0.5 rounded font-bold border ${
-                                            a.expense.state === 'Posted' ? 'bg-emerald-950/70 text-emerald-400 border-emerald-700/60' : 'bg-[#282828] text-[#E0E0E0] border-[#3E3E3E]'
+                                            a.expense.state === 'Posted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-[#F5F5F5] text-[#555555] border-[#D1D1D1]'
                                         }`}>
                                             {a.expense.state}
                                         </span>
@@ -871,7 +885,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                             ))}
                             {project.expense_allocations.length === 0 && (
                                 <tr>
-                                    <td colSpan={6} className="py-6 text-center text-[#8A8A8A]">No expenses allocated to this project yet.</td>
+                                    <td colSpan={6} className="py-6 text-center text-[#888888]">No expenses allocated to this project yet.</td>
                                 </tr>
                             )}
                         </tbody>
@@ -883,77 +897,78 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
             {activeTab === 'billing' && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
                     {/* Invoices */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
                         <div className="flex justify-between items-center mb-4">
-                            <h2 className="text-base font-bold text-[#FFFFFF]">Client Invoices / Requests</h2>
+                            <h2 className="text-base font-bold text-[#161616]">Client Invoices / Requests</h2>
                             <Link href={route('finance.invoices')} className="text-xs text-[#DF0A14] font-bold hover:underline">
                                 + Issue Invoice
                             </Link>
                         </div>
                         <div className="space-y-3">
                             {project.invoices.map((inv) => (
-                                <div key={inv.id} className="p-3 rounded-lg border border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
+                                <div key={inv.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
                                     <div>
                                         <div className="font-mono font-bold text-[#DF0A14] text-xs">{inv.invoice_number}</div>
-                                        <div className="text-xs text-[#8A8A8A]">Issued: {inv.issue_date}</div>
+                                        <div className="text-xs text-[#666666]">Issued: {inv.issue_date}</div>
                                     </div>
                                     <div className="text-right">
-                                        <div className="font-bold text-sm text-[#FFFFFF]">{formatCurrency(inv.amount)}</div>
-                                        <span className="text-xs px-2 py-0.5 rounded bg-blue-950/70 text-blue-400 border border-blue-700/60 font-bold">{inv.status}</span>
+                                        <div className="font-bold text-sm text-[#161616]">{formatCurrency(inv.amount)}</div>
+                                        <span className="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-bold">{inv.status}</span>
                                     </div>
                                 </div>
                             ))}
                             {project.invoices.length === 0 && (
-                                <p className="text-sm text-[#8A8A8A]">No invoices generated yet.</p>
+                                <p className="text-sm text-[#888888]">No invoices generated yet.</p>
                             )}
                         </div>
                     </div>
 
                     {/* Receipts */}
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-xl p-6 shadow-sm">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
                         <div className="flex justify-between items-center mb-4">
-                            <h2 className="text-base font-bold text-[#FFFFFF]">Client Cash Receipts</h2>
+                            <h2 className="text-base font-bold text-[#161616]">Client Cash Receipts</h2>
                             <Link href={route('finance.receipts')} className="text-xs text-[#DF0A14] font-bold hover:underline">
                                 + Record Receipt
                             </Link>
                         </div>
                         <div className="space-y-3">
                             {project.receipts.map((r) => (
-                                <div key={r.id} className="p-3 rounded-lg border border-[#2E2E2E] bg-[#242424] flex justify-between items-center">
+                                <div key={r.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
                                     <div>
-                                        <div className="text-xs text-[#8A8A8A]">{r.receipt_date} • {r.method}</div>
-                                        <div className="text-xs font-semibold text-[#E0E0E0]">Ref: {r.reference || '—'}</div>
+                                        <div className="text-xs text-[#666666]">{r.receipt_date} • {r.method}</div>
+                                        <div className="text-xs font-semibold text-[#161616]">Ref: {r.reference || '—'}</div>
                                     </div>
                                     <div className="text-right">
-                                        <div className="font-bold text-sm text-emerald-400">{formatCurrency(r.amount)}</div>
-                                        <span className="text-xs px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-700/60 font-bold">{r.state}</span>
+                                        <div className="font-bold text-sm text-emerald-700">{formatCurrency(r.amount)}</div>
+                                        <span className="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">{r.state}</span>
                                     </div>
                                 </div>
                             ))}
                             {project.receipts.length === 0 && (
-                                <p className="text-sm text-[#8A8A8A]">No cash receipts recorded yet.</p>
+                                <p className="text-sm text-[#888888]">No cash receipts recorded yet.</p>
                             )}
                         </div>
                     </div>
                 </div>
             )}
+
             {/* Create Task Modal */}
             {isCreateTaskModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 duration-150 text-[#FFFFFF]">
-                        <div className="flex justify-between items-center mb-4 border-b border-[#2E2E2E] pb-3">
-                            <h3 className="text-base font-bold text-[#FFFFFF]">Add Milestone / Task</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 duration-150 text-[#161616]">
+                        <div className="flex justify-between items-center mb-4 border-b border-[#E5E5E5] pb-3">
+                            <h3 className="text-base font-bold text-[#161616]">Add Milestone / Task</h3>
                             <button
                                 type="button"
                                 onClick={() => setIsCreateTaskModalOpen(false)}
-                                className="text-[#E0E0E0] hover:text-[#FFFFFF] text-lg font-bold"
+                                className="text-[#666666] hover:text-[#161616] text-lg font-bold"
                             >
                                 ✕
                             </button>
                         </div>
                         <form onSubmit={handleCreateTask} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                     Task Name *
                                 </label>
                                 <input
@@ -962,31 +977,31 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     placeholder="e.g. Foundation Inspection, Phase 1 Handover"
                                     value={createTaskForm.data.name}
                                     onChange={(e) => createTaskForm.setData('name', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                         Due Date
                                     </label>
                                     <input
                                         type="date"
                                         value={createTaskForm.data.due_date}
                                         onChange={(e) => createTaskForm.setData('due_date', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                         Assignee
                                     </label>
                                     {staffUsers && staffUsers.length > 0 ? (
                                         <select
                                             value={createTaskForm.data.assignee}
                                             onChange={(e) => createTaskForm.setData('assignee', e.target.value)}
-                                            className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                         >
                                             <option value="">Unassigned</option>
                                             {staffUsers.map((u) => (
@@ -1001,7 +1016,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                             placeholder="Assignee name"
                                             value={createTaskForm.data.assignee}
                                             onChange={(e) => createTaskForm.setData('assignee', e.target.value)}
-                                            className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                         />
                                     )}
                                 </div>
@@ -1009,7 +1024,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                         Status
                                     </label>
                                     <select
@@ -1022,7 +1037,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                                 progress_percent: newStatus === 'Completed' ? 100 : createTaskForm.data.progress_percent,
                                             });
                                         }}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                     >
                                         <option value="Pending">Pending</option>
                                         <option value="In Progress">In Progress</option>
@@ -1031,7 +1046,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 </div>
                                 <div>
                                     <div className="flex justify-between items-center mb-1">
-                                        <label className="text-xs font-bold uppercase text-[#E0E0E0] tracking-wider">
+                                        <label className="text-xs font-bold uppercase text-[#161616] tracking-wider">
                                             Progress
                                         </label>
                                         <span className="text-xs font-black text-[#DF0A14]">
@@ -1058,7 +1073,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                     Progress Notes / Description (PRO-07)
                                 </label>
                                 <textarea
@@ -1066,22 +1081,22 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     placeholder="Add task notes, milestone criteria, or initial progress remarks..."
                                     value={createTaskForm.data.description}
                                     onChange={(e) => createTaskForm.setData('description', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                 />
                             </div>
 
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#E5E5E5]">
                                 <button
                                     type="button"
                                     onClick={() => setIsCreateTaskModalOpen(false)}
-                                    className="px-4 py-2 rounded-lg text-xs font-semibold text-[#E0E0E0] hover:bg-[#242424] hover:text-[#FFFFFF] border border-[#3E3E3E] transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1] transition"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={createTaskForm.processing}
-                                    className="px-4 py-2 rounded-lg text-xs font-bold bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] shadow-md transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-bold bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] shadow-md shadow-[#DF0A14]/20 transition"
                                 >
                                     Save Task
                                 </button>
@@ -1093,21 +1108,21 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
 
             {/* Edit Task Modal */}
             {editingTask && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 duration-150 text-[#FFFFFF]">
-                        <div className="flex justify-between items-center mb-4 border-b border-[#2E2E2E] pb-3">
-                            <h3 className="text-base font-bold text-[#FFFFFF]">Edit Task / Milestone</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 duration-150 text-[#161616]">
+                        <div className="flex justify-between items-center mb-4 border-b border-[#E5E5E5] pb-3">
+                            <h3 className="text-base font-bold text-[#161616]">Edit Task / Milestone</h3>
                             <button
                                 type="button"
                                 onClick={() => setEditingTask(null)}
-                                className="text-[#E0E0E0] hover:text-[#FFFFFF] text-lg font-bold"
+                                className="text-[#666666] hover:text-[#161616] text-lg font-bold"
                             >
                                 ✕
                             </button>
                         </div>
                         <form onSubmit={handleUpdateTask} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                     Task Name *
                                 </label>
                                 <input
@@ -1115,31 +1130,31 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     required
                                     value={editTaskForm.data.name}
                                     onChange={(e) => editTaskForm.setData('name', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                         Due Date
                                     </label>
                                     <input
                                         type="date"
                                         value={editTaskForm.data.due_date}
                                         onChange={(e) => editTaskForm.setData('due_date', e.target.value)}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                         Assignee
                                     </label>
                                     {staffUsers && staffUsers.length > 0 ? (
                                         <select
                                             value={editTaskForm.data.assignee}
                                             onChange={(e) => editTaskForm.setData('assignee', e.target.value)}
-                                            className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                         >
                                             <option value="">Unassigned</option>
                                             {staffUsers.map((u) => (
@@ -1154,7 +1169,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                             placeholder="Assignee name"
                                             value={editTaskForm.data.assignee}
                                             onChange={(e) => editTaskForm.setData('assignee', e.target.value)}
-                                            className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                         />
                                     )}
                                 </div>
@@ -1162,7 +1177,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                    <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                         Status
                                     </label>
                                     <select
@@ -1175,7 +1190,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                                 progress_percent: newStatus === 'Completed' ? 100 : (editTaskForm.data.progress_percent === 100 ? 50 : editTaskForm.data.progress_percent),
                                             });
                                         }}
-                                        className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                     >
                                         <option value="Pending">Pending</option>
                                         <option value="In Progress">In Progress</option>
@@ -1184,7 +1199,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                 </div>
                                 <div>
                                     <div className="flex justify-between items-center mb-1">
-                                        <label className="text-xs font-bold uppercase text-[#E0E0E0] tracking-wider">
+                                        <label className="text-xs font-bold uppercase text-[#161616] tracking-wider">
                                             Progress
                                         </label>
                                         <span className="text-xs font-black text-[#DF0A14]">
@@ -1211,7 +1226,7 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold uppercase text-[#E0E0E0] mb-1 tracking-wider">
+                                <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">
                                     Progress Notes / Description (PRO-07)
                                 </label>
                                 <textarea
@@ -1219,29 +1234,29 @@ export default function Show({ project, categories, staffUsers = [] }: Props) {
                                     placeholder="Add dated notes or progress remarks..."
                                     value={editTaskForm.data.description}
                                     onChange={(e) => editTaskForm.setData('description', e.target.value)}
-                                    className="w-full bg-[#1F1F1F] border border-[#383838] text-[#FFFFFF] placeholder:text-neutral-500 rounded-lg text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
                                 />
                             </div>
 
                             {/* Completed audit info if completed */}
                             {editingTask.status === 'Completed' && (
-                                <div className="text-xs bg-emerald-950/70 text-emerald-400 p-2.5 rounded-lg border border-emerald-700/60">
+                                <div className="text-xs bg-emerald-50 text-emerald-700 p-2.5 rounded-xl border border-emerald-200">
                                     <strong>Completion Record:</strong> Completed {editingTask.completed_at ? `on ${editingTask.completed_at}` : ''} {editingTask.completed_by_name ? `by ${editingTask.completed_by_name}` : ''}
                                 </div>
                             )}
 
-                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#2E2E2E]">
+                            <div className="flex justify-end space-x-3 pt-3 border-t border-[#E5E5E5]">
                                 <button
                                     type="button"
                                     onClick={() => setEditingTask(null)}
-                                    className="px-4 py-2 rounded-lg text-xs font-semibold text-[#E0E0E0] hover:bg-[#242424] hover:text-[#FFFFFF] border border-[#3E3E3E] transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1] transition"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={editTaskForm.processing}
-                                    className="px-4 py-2 rounded-lg text-xs font-bold bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] shadow-md transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-bold bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] shadow-md shadow-[#DF0A14]/20 transition"
                                 >
                                     Update Task
                                 </button>

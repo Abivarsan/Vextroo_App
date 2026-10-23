@@ -13,10 +13,10 @@ export default function Edit({
         <AuthenticatedLayout
             header={
                 <div>
-                    <h1 className="text-xl font-bold text-[#FFFFFF] tracking-tight">
+                    <h1 className="text-xl font-bold text-[#161616] tracking-tight">
                         User Profile & Account Security
                     </h1>
-                    <p className="text-sm text-[#E0E0E0]">
+                    <p className="text-sm text-[#666666]">
                         Manage your personal credentials, contact email, and login authentication password.
                     </p>
                 </div>
@@ -26,7 +26,7 @@ export default function Edit({
 
             <div className="py-6">
                 <div className="space-y-6">
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] p-6 shadow-sm rounded-xl">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] p-6 shadow-sm rounded-xl">
                         <UpdateProfileInformationForm
                             mustVerifyEmail={mustVerifyEmail}
                             status={status}
@@ -34,11 +34,11 @@ export default function Edit({
                         />
                     </div>
 
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] p-6 shadow-sm rounded-xl">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] p-6 shadow-sm rounded-xl">
                         <UpdatePasswordForm className="max-w-xl" />
                     </div>
 
-                    <div className="bg-[#1E1E1E] border border-[#2E2E2E] p-6 shadow-sm rounded-xl">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] p-6 shadow-sm rounded-xl">
                         <DeleteUserForm className="max-w-xl" />
                     </div>
                 </div>

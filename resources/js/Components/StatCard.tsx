@@ -25,34 +25,34 @@ export default function StatCard({
 }: StatCardProps) {
     const variantStyles = {
         default: {
-            border: 'border-[#2E2E2E]',
-            iconBg: 'bg-[#242424]',
-            iconColor: 'text-[#E0E0E0]',
-            valueColor: 'text-[#FFFFFF]',
+            border: 'border-[#D1D1D1]',
+            iconBg: 'bg-[#F0F0F0]',
+            iconColor: 'text-[#161616]',
+            valueColor: 'text-[#161616]',
         },
         accent: {
             border: 'border-[#DF0A14]/30',
-            iconBg: 'bg-[#DF0A14]/15',
+            iconBg: 'bg-[#DF0A14]/10',
             iconColor: 'text-[#DF0A14]',
-            valueColor: 'text-[#FFFFFF]',
+            valueColor: 'text-[#161616]',
         },
         success: {
-            border: 'border-emerald-800/40',
-            iconBg: 'bg-emerald-950/60',
-            iconColor: 'text-emerald-400',
-            valueColor: 'text-emerald-400',
+            border: 'border-emerald-200',
+            iconBg: 'bg-emerald-50',
+            iconColor: 'text-emerald-700',
+            valueColor: 'text-emerald-700',
         },
         amber: {
-            border: 'border-amber-800/40',
-            iconBg: 'bg-amber-950/60',
-            iconColor: 'text-amber-400',
-            valueColor: 'text-amber-400',
+            border: 'border-amber-200',
+            iconBg: 'bg-amber-50',
+            iconColor: 'text-amber-700',
+            valueColor: 'text-amber-700',
         },
         danger: {
-            border: 'border-red-800/40',
-            iconBg: 'bg-red-950/60',
-            iconColor: 'text-[#FF4D4D]',
-            valueColor: 'text-[#FF4D4D]',
+            border: 'border-red-200',
+            iconBg: 'bg-red-50',
+            iconColor: 'text-[#DF0A14]',
+            valueColor: 'text-[#DF0A14]',
         },
     };
 
@@ -60,11 +60,11 @@ export default function StatCard({
 
     return (
         <div
-            className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#202020] to-[#181818] p-5 shadow-lg shadow-black/40 border ${currentStyle.border} card-interactive ${className}`}
+            className={`relative overflow-hidden rounded-2xl bg-[#FFFFFF] p-5 shadow-sm border ${currentStyle.border} card-interactive ${className}`}
         >
             <div className="flex items-start justify-between">
                 <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8A8A8A]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#666666]">
                         {title}
                     </span>
                     <div className={`mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums ${currentStyle.valueColor}`}>
@@ -72,18 +72,18 @@ export default function StatCard({
                     </div>
                 </div>
 
-                <div className={`p-3 rounded-xl border border-white/5 ${currentStyle.iconBg} ${currentStyle.iconColor} shadow-inner`}>
+                <div className={`p-3 rounded-xl border border-black/5 ${currentStyle.iconBg} ${currentStyle.iconColor} shadow-sm`}>
                     <Icon className="w-5 h-5" />
                 </div>
             </div>
 
             {(subtitle || trend) && (
-                <div className="mt-3 flex items-center justify-between text-xs text-[#8A8A8A]">
+                <div className="mt-3 flex items-center justify-between text-xs text-[#666666]">
                     {subtitle && <span className="truncate">{subtitle}</span>}
                     {trend && (
                         <span
                             className={`font-semibold ml-auto pl-2 ${
-                                trend.isPositive ? 'text-emerald-400' : 'text-[#FF4D4D]'
+                                trend.isPositive ? 'text-emerald-600' : 'text-[#DF0A14]'
                             }`}
                         >
                             {trend.value}

@@ -16,7 +16,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
         <GuestLayout>
             <Head title="Email Verification" />
 
-            <div className="mb-4 text-sm text-[#E0E0E0]">
+            <div className="mb-4 text-sm text-[#666666]">
                 Thanks for signing up! Before getting started, could you verify
                 your email address by clicking on the link we just emailed to
                 you? If you didn't receive the email, we will gladly send you
@@ -24,7 +24,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
             </div>
 
             {status === 'verification-link-sent' && (
-                <div className="mb-4 rounded-lg border border-emerald-800 bg-emerald-950/60 p-3 text-sm font-medium text-emerald-400">
+                <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-700">
                     A new verification link has been sent to the email address
                     you provided during registration.
                 </div>
@@ -40,7 +40,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
                         href={route('logout')}
                         method="post"
                         as="button"
-                        className="rounded-md text-sm text-[#E0E0E0] underline hover:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#DF0A14]"
+                        className="rounded-md text-sm text-[#666666] underline hover:text-[#DF0A14] focus:outline-none focus:ring-1 focus:ring-[#DF0A14]"
                     >
                         Log Out
                     </Link>

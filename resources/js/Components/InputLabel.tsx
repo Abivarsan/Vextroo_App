@@ -10,7 +10,7 @@ export default function InputLabel({
         <label
             {...props}
             className={
-                `block text-xs font-bold uppercase tracking-wider text-[#E0E0E0] ` +
+                `block text-xs font-bold uppercase tracking-wider text-[#161616] ` +
                 className
             }
         >

@@ -33,12 +33,12 @@ export default function Login({
             <Head title="Log in" />
 
             <div className="mb-6 text-center">
-                <h1 className="text-xl font-bold tracking-tight text-[#FFFFFF]">Welcome Back</h1>
-                <p className="mt-1 text-xs text-[#E0E0E0]/70">Enter your credentials to access operations.</p>
+                <h1 className="text-xl font-bold tracking-tight text-[#161616]">Welcome Back</h1>
+                <p className="mt-1 text-xs text-[#666666]">Enter your credentials to access operations.</p>
             </div>
 
             {status && (
-                <div className="mb-4 rounded-lg border border-emerald-800 bg-emerald-950/60 p-3 text-sm font-medium text-emerald-400">
+                <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-700">
                     {status}
                 </div>
             )}
@@ -91,7 +91,7 @@ export default function Login({
                                 )
                             }
                         />
-                        <span className="ms-2 text-xs font-medium text-[#E0E0E0]">
+                        <span className="ms-2 text-xs font-medium text-[#161616]">
                             Remember me
                         </span>
                     </label>
@@ -99,7 +99,7 @@ export default function Login({
                     {canResetPassword && (
                         <Link
                             href={route('password.request')}
-                            className="text-xs text-[#E0E0E0]/80 underline transition hover:text-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#DF0A14]"
+                            className="text-xs text-[#666666] underline transition hover:text-[#DF0A14] focus:outline-none focus:ring-1 focus:ring-[#DF0A14]"
                         >
                             Forgot password?
                         </Link>
