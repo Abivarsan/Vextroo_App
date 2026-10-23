@@ -17,19 +17,18 @@ class DashboardController extends Controller
 {
     public function index(): Response
     {
-        $activeProjects = Project::whereIn('status', ['Active', 'Approved'])->count();
-        $totalProjects = Project::count();
-
-        // RCV across all active projects
+        // RCV and metrics across all projects
         $projects = Project::with(['variations', 'expenseAllocations.expense', 'payrollAllocations', 'receipts'])->get();
+        $activeProjects = $projects->whereIn('status', ['Active', 'Approved'])->count();
+        $totalProjects = $projects->count();
+
         $totalRcv = $projects->sum(fn($p) => $p->revised_contract_value);
         $totalDirectCost = $projects->sum(fn($p) => $p->direct_cost);
         $totalReceipts = $projects->sum(fn($p) => $p->total_receipts);
         $indicativeGrossProfit = $totalRcv - $totalDirectCost;
 
         // Overdue tasks
-        $overdueTasks = ProjectTask::with('project')
-            ->where('status', '!=', 'Completed')
+        $overdueTasks = ProjectTask::where('status', '!=', 'Completed')
             ->whereDate('due_date', '<', now()->toDateString())
             ->count();
 
@@ -40,26 +39,33 @@ class DashboardController extends Controller
             ->where('year', $currentYear)
             ->first();
 
-        // Recent projects
-        $recentProjects = Project::with('client')
+        // Recent projects with eager loading
+        $recentProjects = Project::with(['client', 'variations', 'expenseAllocations.expense', 'payrollAllocations'])
             ->latest()
             ->take(5)
             ->get()
-            ->map(fn($p) => [
-                'id' => $p->id,
-                'project_code' => $p->project_code,
-                'title' => $p->title,
-                'client_name' => $p->client?->name,
-                'status' => $p->status,
-                'progress_percent' => $p->progress_percent,
-                'revised_contract_value' => $p->revised_contract_value,
-                'direct_cost' => $p->direct_cost,
-                'indicative_profit' => $p->indicative_gross_profit,
-                'margin_percent' => $p->indicative_gross_margin_percent,
-            ]);
+            ->map(function ($p) {
+                $rcv = $p->revised_contract_value;
+                $directCost = $p->direct_cost;
+                $profit = round($rcv - $directCost, 2);
+                $margin = $rcv > 0 ? round(($profit / $rcv) * 100, 2) : null;
+
+                return [
+                    'id' => $p->id,
+                    'project_code' => $p->project_code,
+                    'title' => $p->title,
+                    'client_name' => $p->client?->name,
+                    'status' => $p->status,
+                    'progress_percent' => $p->progress_percent,
+                    'revised_contract_value' => $rcv,
+                    'direct_cost' => $directCost,
+                    'indicative_profit' => $profit,
+                    'margin_percent' => $margin,
+                ];
+            });
 
         // Recent expenses
-        $recentExpenses = Expense::with(['vendor', 'allocations.project'])
+        $recentExpenses = Expense::with(['vendor', 'allocations.project', 'settlements'])
             ->latest('expense_date')
             ->take(5)
             ->get()

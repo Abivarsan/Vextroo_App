@@ -62,6 +62,12 @@ class Expense extends Model
 
     public function getSettledAmountAttribute(): float
     {
+        if ($this->relationLoaded('settlements')) {
+            return round((float)$this->settlements
+                ->where('state', 'Confirmed')
+                ->sum('amount'), 2);
+        }
+
         return round((float)$this->settlements()
             ->where('state', 'Confirmed')
             ->sum('amount'), 2);

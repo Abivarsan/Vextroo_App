@@ -92,9 +92,15 @@ class Project extends Model
     public function getRevisedContractValueAttribute(): float
     {
         $base = (float)$this->contract_amount;
-        $approvedVariations = (float)$this->variations()
-            ->where('state', 'Approved')
-            ->sum('variation_amount');
+        if ($this->relationLoaded('variations')) {
+            $approvedVariations = (float)$this->variations
+                ->where('state', 'Approved')
+                ->sum('variation_amount');
+        } else {
+            $approvedVariations = (float)$this->variations()
+                ->where('state', 'Approved')
+                ->sum('variation_amount');
+        }
 
         return round($base + $approvedVariations, 2);
     }
@@ -105,6 +111,12 @@ class Project extends Model
      */
     public function getNonLabourIncurredCostAttribute(): float
     {
+        if ($this->relationLoaded('expenseAllocations')) {
+            return round((float)$this->expenseAllocations
+                ->filter(fn($ea) => $ea->expense && $ea->expense->state === 'Posted')
+                ->sum('line_total'), 2);
+        }
+
         return round((float)$this->expenseAllocations()
             ->whereHas('expense', function ($query) {
                 $query->where('state', 'Posted');
@@ -118,6 +130,11 @@ class Project extends Model
      */
     public function getEarnedLabourCostAttribute(): float
     {
+        if ($this->relationLoaded('payrollAllocations')) {
+            return round((float)$this->payrollAllocations
+                ->sum('allocated_amount'), 2);
+        }
+
         return round((float)$this->payrollAllocations()
             ->sum('allocated_amount'), 2);
     }
@@ -155,6 +172,12 @@ class Project extends Model
      */
     public function getTotalReceiptsAttribute(): float
     {
+        if ($this->relationLoaded('receipts')) {
+            return round((float)$this->receipts
+                ->where('state', 'Confirmed')
+                ->sum('amount'), 2);
+        }
+
         return round((float)$this->receipts()
             ->where('state', 'Confirmed')
             ->sum('amount'), 2);
