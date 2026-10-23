@@ -16,6 +16,10 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+Route::get('/welcome', function () {
+    return Inertia\Inertia::render('Welcome');
+})->name('welcome');
+
 Route::middleware(['auth'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
