@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
@@ -18,10 +19,7 @@ class UserController extends Controller
 {
     public function index(): Response
     {
-        // Enforce server-side authorization: Admin only
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized action. Only Admin may manage staff user accounts.');
-        }
+        Gate::authorize('manage', User::class);
 
         $users = User::latest()->get()->map(fn($u) => [
             'id' => $u->id,
@@ -42,9 +40,7 @@ class UserController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized. Admin only.');
-        }
+        Gate::authorize('manage', User::class);
 
         if (!$request->filled('username') && $request->filled('name')) {
             $slug = Str::slug($request->input('name'), '.');
@@ -87,9 +83,7 @@ class UserController extends Controller
 
     public function toggleStatus(User $user): RedirectResponse
     {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized.');
-        }
+        Gate::authorize('manage', User::class);
 
         if ($user->id === Auth::id()) {
             return back()->with('error', 'Cannot deactivate your own account.');
@@ -110,9 +104,7 @@ class UserController extends Controller
 
     public function resetPassword(Request $request, User $user): RedirectResponse
     {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized.');
-        }
+        Gate::authorize('manage', User::class);
 
         $validated = $request->validate([
             'new_password' => ['required', 'string', 'min:8'],

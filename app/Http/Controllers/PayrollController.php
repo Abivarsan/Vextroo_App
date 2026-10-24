@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Payroll\Requests\CalculatePayrollRequest;
+use App\Domain\Payroll\Requests\StoreAdvanceRequest;
+use App\Domain\Payroll\Requests\StorePayrollSettlementRequest;
+use App\Domain\Shared\Helpers\CurrencyMath;
 use App\Models\AuditEvent;
 use App\Models\PayrollEarning;
 use App\Models\PayrollPeriod;
@@ -19,12 +23,9 @@ use Inertia\Response;
 
 class PayrollController extends Controller
 {
-    protected PayrollCalculationService $payrollService;
-
-    public function __construct(PayrollCalculationService $payrollService)
-    {
-        $this->payrollService = $payrollService;
-    }
+    public function __construct(
+        protected PayrollCalculationService $payrollService
+    ) {}
 
     public function index(): Response
     {
@@ -57,12 +58,9 @@ class PayrollController extends Controller
         ]);
     }
 
-    public function calculate(Request $request): RedirectResponse
+    public function calculate(CalculatePayrollRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'month' => ['required', 'integer', 'between:1,12'],
-            'year' => ['required', 'integer', 'min:2020'],
-        ]);
+        $validated = $request->validated();
 
         try {
             $period = $this->payrollService->calculateMonthlyRun($validated['month'], $validated['year']);
@@ -132,7 +130,7 @@ class PayrollController extends Controller
             return back()->with('error', 'Period is already locked.');
         }
 
-        $this->payrollService->lockPeriod($period, Auth::id());
+        $this->payrollService->lockPeriod($period, (int)Auth::id());
 
         return back()->with('success', "Payroll period {$period->period_name} is now locked against modification.");
     }
@@ -164,14 +162,9 @@ class PayrollController extends Controller
         ]);
     }
 
-    public function storeAdvance(Request $request): RedirectResponse
+    public function storeAdvance(StoreAdvanceRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'worker_id' => ['required', 'exists:workers,id'],
-            'advance_date' => ['required', 'date'],
-            'amount' => ['required', 'numeric', 'min:1'],
-            'notes' => ['nullable', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $advance = WageAdvance::create([
             'worker_id' => $validated['worker_id'],
@@ -180,7 +173,7 @@ class PayrollController extends Controller
             'applied_amount' => 0.00,
             'state' => 'Pending',
             'notes' => $validated['notes'] ?? null,
-            'created_by' => Auth::id(),
+            'created_by' => (int)Auth::id(),
         ]);
 
         AuditEvent::log('created', 'WageAdvance', $advance->id, null, $advance->toArray());
@@ -188,16 +181,9 @@ class PayrollController extends Controller
         return back()->with('success', "Wage advance of £{$advance->amount} recorded.");
     }
 
-    public function storeSettlement(Request $request, PayrollPeriod $period): RedirectResponse
+    public function storeSettlement(StorePayrollSettlementRequest $request, PayrollPeriod $period): RedirectResponse
     {
-        $validated = $request->validate([
-            'worker_id' => ['required', 'exists:workers,id'],
-            'payment_date' => ['required', 'date'],
-            'amount' => ['required', 'numeric', 'min:0.01'],
-            'method' => ['required', 'string', 'in:Cash,Bank Transfer,Cheque'],
-            'reference' => ['nullable', 'string', 'max:100'],
-            'notes' => ['nullable', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $earning = PayrollEarning::where('period_id', $period->id)
             ->where('worker_id', $validated['worker_id'])
@@ -211,12 +197,13 @@ class PayrollController extends Controller
             'method' => $validated['method'],
             'reference' => $validated['reference'] ?? null,
             'notes' => $validated['notes'] ?? null,
-            'created_by' => Auth::id(),
+            'created_by' => (int)Auth::id(),
         ]);
 
         // Update settled total on the earning record
+        $newSettled = CurrencyMath::add($earning->payouts_settled, $validated['amount']);
         $earning->update([
-            'payouts_settled' => $earning->payouts_settled + $validated['amount'],
+            'payouts_settled' => $newSettled,
         ]);
 
         AuditEvent::log('paid', 'WageSettlement', $settlement->id, null, $settlement->toArray());

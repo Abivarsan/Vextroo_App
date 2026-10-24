@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AuditEvent;
+use App\Domain\Finance\Actions\CreateClientInvoiceAction;
+use App\Domain\Finance\Actions\RecordClientReceiptAction;
+use App\Domain\Finance\Actions\VoidClientReceiptAction;
+use App\Domain\Finance\Requests\StoreClientInvoiceRequest;
+use App\Domain\Finance\Requests\StoreClientReceiptRequest;
+use App\Domain\Finance\Requests\VoidClientReceiptRequest;
 use App\Models\ClientInvoice;
 use App\Models\ClientReceipt;
 use App\Models\Project;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -46,28 +50,11 @@ class FinanceController extends Controller
         ]);
     }
 
-    public function storeInvoice(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'project_id' => ['required', 'exists:projects,id'],
-            'invoice_number' => ['required', 'string', 'unique:client_invoices,invoice_number'],
-            'issue_date' => ['required', 'date'],
-            'due_date' => ['nullable', 'date'],
-            'amount' => ['required', 'numeric', 'min:0.01'],
-            'notes' => ['nullable', 'string'],
-        ]);
-
-        $invoice = ClientInvoice::create([
-            'project_id' => $validated['project_id'],
-            'invoice_number' => $validated['invoice_number'],
-            'issue_date' => $validated['issue_date'],
-            'due_date' => $validated['due_date'] ?? null,
-            'amount' => $validated['amount'],
-            'status' => 'Sent',
-            'notes' => $validated['notes'] ?? null,
-        ]);
-
-        AuditEvent::log('created', 'ClientInvoice', $invoice->id, null, $invoice->toArray());
+    public function storeInvoice(
+        StoreClientInvoiceRequest $request,
+        CreateClientInvoiceAction $action
+    ): RedirectResponse {
+        $invoice = $action->execute($request->validated());
 
         return back()->with('success', "Client Invoice {$invoice->invoice_number} created.");
     }
@@ -100,66 +87,22 @@ class FinanceController extends Controller
         ]);
     }
 
-    public function storeReceipt(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'project_id' => ['required', 'exists:projects,id'],
-            'invoice_id' => ['nullable', 'exists:client_invoices,id'],
-            'receipt_date' => ['required', 'date'],
-            'amount' => ['required', 'numeric', 'min:0.01'],
-            'method' => ['required', 'string', 'in:Cash,Bank Transfer,Cheque'],
-            'reference' => ['nullable', 'string', 'max:100'],
-            'notes' => ['nullable', 'string'],
-        ]);
-
-        $receipt = ClientReceipt::create([
-            'project_id' => $validated['project_id'],
-            'invoice_id' => $validated['invoice_id'] ?? null,
-            'receipt_date' => $validated['receipt_date'],
-            'amount' => $validated['amount'],
-            'method' => $validated['method'],
-            'reference' => $validated['reference'] ?? null,
-            'notes' => $validated['notes'] ?? null,
-            'state' => 'Confirmed',
-            'created_by' => Auth::id(),
-        ]);
-
-        // If invoice is linked, update invoice status
-        if ($receipt->invoice_id) {
-            $inv = ClientInvoice::find($receipt->invoice_id);
-            if ($inv) {
-                $status = $inv->balance_due <= 0 ? 'Paid' : 'Partially Paid';
-                $inv->update(['status' => $status]);
-            }
-        }
-
-        AuditEvent::log('created', 'ClientReceipt', $receipt->id, null, $receipt->toArray());
+    public function storeReceipt(
+        StoreClientReceiptRequest $request,
+        RecordClientReceiptAction $action
+    ): RedirectResponse {
+        $receipt = $action->execute($request->validated(), (int)$request->user()->id);
 
         return back()->with('success', "Client receipt of £{$receipt->amount} recorded.");
     }
 
-    public function voidReceipt(Request $request, ClientReceipt $receipt): RedirectResponse
-    {
-        $validated = $request->validate([
-            'void_reason' => ['required', 'string', 'min:5'],
-        ]);
+    public function voidReceipt(
+        VoidClientReceiptRequest $request,
+        ClientReceipt $receipt,
+        VoidClientReceiptAction $action
+    ): RedirectResponse {
+        $action->execute($receipt, $request->validated('void_reason'));
 
-        $before = $receipt->toArray();
-        $receipt->update([
-            'state' => 'Voided',
-            'void_reason' => $validated['void_reason'],
-        ]);
-
-        if ($receipt->invoice_id) {
-            $inv = ClientInvoice::find($receipt->invoice_id);
-            if ($inv) {
-                $status = $inv->paid_amount <= 0 ? 'Sent' : ($inv->balance_due <= 0 ? 'Paid' : 'Partially Paid');
-                $inv->update(['status' => $status]);
-            }
-        }
-
-        AuditEvent::log('voided', 'ClientReceipt', $receipt->id, $before, $receipt->fresh()->toArray());
-
-        return back()->with('success', "Receipt has been voided.");
+        return back()->with('success', 'Receipt has been voided.');
     }
 }

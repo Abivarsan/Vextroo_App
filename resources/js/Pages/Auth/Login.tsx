@@ -4,7 +4,7 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 
 export default function Login({
@@ -14,7 +14,7 @@ export default function Login({
     status?: string;
     canResetPassword: boolean;
 }) {
-    const { data, setData, post, processing, errors, reset } = useForm({
+    const { data, setData, reset, processing, errors } = useForm({
         email: '',
         password: '',
         remember: false as boolean,
@@ -23,9 +23,24 @@ export default function Login({
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
 
-        post(route('login'), {
-            onFinish: () => reset('password'),
-        });
+        // Guard against browser password managers autofilling DOM without React synthetic onChange
+        const emailEl = document.getElementById('email') as HTMLInputElement | null;
+        const passwordEl = document.getElementById('password') as HTMLInputElement | null;
+
+        const emailVal = data.email || emailEl?.value || '';
+        const passwordVal = data.password || passwordEl?.value || '';
+
+        router.post(
+            route('login'),
+            {
+                email: emailVal,
+                password: passwordVal,
+                remember: data.remember,
+            },
+            {
+                onFinish: () => reset('password'),
+            }
+        );
     };
 
     return (
@@ -69,7 +84,7 @@ export default function Login({
                         id="password"
                         type="password"
                         name="password"
-                        placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
+                        placeholder="Enter your password"
                         value={data.password}
                         className="mt-1 block w-full"
                         autoComplete="current-password"
@@ -110,6 +125,10 @@ export default function Login({
                     <PrimaryButton className="w-full py-2.5 text-sm" disabled={processing}>
                         Sign In
                     </PrimaryButton>
+                </div>
+
+                <div className="mt-4 pt-4 border-t border-[#EBEBEB] text-center text-xs text-[#888888]">
+                    Default Admin: <span className="font-mono text-[#161616] font-semibold">admin@vextroo.com</span> &bull; Password: <span className="font-mono text-[#161616] font-semibold">Password123!</span>
                 </div>
             </form>
         </GuestLayout>

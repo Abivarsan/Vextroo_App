@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Workforce\Actions\RecordAttendanceBulkAction;
+use App\Domain\Workforce\Actions\RegisterWorkerAction;
+use App\Domain\Workforce\Requests\StoreAttendanceBulkRequest;
+use App\Domain\Workforce\Requests\StoreWorkerRequest;
 use App\Models\AuditEvent;
 use App\Models\Project;
 use App\Models\Trade;
-use App\Models\WageRate;
 use App\Models\Worker;
 use App\Models\WorkLog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -65,43 +67,11 @@ class WorkforceController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreWorkerRequest $request, RegisterWorkerAction $action): RedirectResponse
     {
-        $validated = $request->validate([
-            'worker_code' => ['required', 'string', 'unique:workers,worker_code'],
-            'name' => ['required', 'string', 'max:255'],
-            'contact' => ['nullable', 'string', 'max:50'],
-            'trade_id' => ['nullable', 'exists:trades,id'],
-            'join_date' => ['nullable', 'date'],
-            'rate_type' => ['required', 'string', 'in:Daily,Hourly,Monthly'],
-            'rate_amount' => ['required', 'numeric', 'min:0'],
-            'payment_details' => ['nullable', 'string'],
-            'notes' => ['nullable', 'string'],
-        ]);
+        $worker = $action->execute($request->validated());
 
-        return DB::transaction(function () use ($validated) {
-            $worker = Worker::create([
-                'worker_code' => $validated['worker_code'],
-                'name' => $validated['name'],
-                'contact' => $validated['contact'] ?? null,
-                'trade_id' => $validated['trade_id'] ?? null,
-                'join_date' => $validated['join_date'] ?? now()->toDateString(),
-                'status' => 'active',
-                'payment_details' => $validated['payment_details'] ?? null,
-                'notes' => $validated['notes'] ?? null,
-            ]);
-
-            WageRate::create([
-                'worker_id' => $worker->id,
-                'rate_type' => $validated['rate_type'],
-                'rate_amount' => $validated['rate_amount'],
-                'valid_from' => $validated['join_date'] ?? now()->toDateString(),
-            ]);
-
-            AuditEvent::log('created', 'Worker', $worker->id, null, $worker->toArray());
-
-            return back()->with('success', "Worker {$worker->name} registered with {$validated['rate_type']} rate.");
-        });
+        return back()->with('success', "Worker {$worker->name} registered with {$request->validated('rate_type')} rate.");
     }
 
     public function updateStatus(Request $request, Worker $worker): RedirectResponse
@@ -139,57 +109,11 @@ class WorkforceController extends Controller
         ]);
     }
 
-    public function storeAttendanceBulk(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'work_date' => ['required', 'date'],
-            'project_id' => ['required', 'exists:projects,id'],
-            'entries' => ['required', 'array', 'min:1'],
-            'entries.*.worker_id' => ['required', 'exists:workers,id'],
-            'entries.*.attendance_state' => ['required', 'string', 'in:Present,Half Day,Absent,Leave'],
-            'entries.*.hours' => ['required', 'numeric', 'min:0', 'max:24'],
-            'entries.*.overtime_hours' => ['nullable', 'numeric', 'min:0', 'max:12'],
-            'entries.*.notes' => ['nullable', 'string'],
-        ]);
-
-        $savedCount = 0;
-        $overtimeMultiplier = (float)(\App\Models\SystemSetting::get('overtime_multiplier', 1.5));
-
-        DB::transaction(function () use ($validated, &$savedCount, $overtimeMultiplier) {
-            foreach ($validated['entries'] as $entry) {
-                $worker = Worker::find($entry['worker_id']);
-                $rate = $worker->getEffectiveRate($validated['work_date'], $validated['project_id']);
-
-                $otHours = (float)($entry['overtime_hours'] ?? 0);
-                $otAmount = 0.0;
-                if ($otHours > 0 && $rate) {
-                    $hourlyBase = $rate->rate_type === 'Hourly'
-                        ? (float)$rate->rate_amount
-                        : ((float)$rate->rate_amount / 8.0);
-                    $otAmount = round($otHours * $hourlyBase * $overtimeMultiplier, 2);
-                }
-
-                $days = $entry['attendance_state'] === 'Present' ? 1.0 : ($entry['attendance_state'] === 'Half Day' ? 0.5 : 0.0);
-
-                WorkLog::updateOrCreate(
-                    [
-                        'worker_id' => $entry['worker_id'],
-                        'project_id' => $validated['project_id'],
-                        'work_date' => $validated['work_date'],
-                    ],
-                    [
-                        'hours' => $entry['hours'],
-                        'days' => $days,
-                        'attendance_state' => $entry['attendance_state'],
-                        'overtime_hours' => $otHours,
-                        'overtime_amount' => $otAmount,
-                        'state' => 'Confirmed',
-                        'notes' => $entry['notes'] ?? null,
-                    ]
-                );
-                $savedCount++;
-            }
-        });
+    public function storeAttendanceBulk(
+        StoreAttendanceBulkRequest $request,
+        RecordAttendanceBulkAction $action
+    ): RedirectResponse {
+        $savedCount = $action->execute($request->validated());
 
         return back()->with('success', "{$savedCount} daily attendance records confirmed.");
     }
