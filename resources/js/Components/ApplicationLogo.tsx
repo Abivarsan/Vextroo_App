@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface Props {
     className?: string;
     variant?: 'full' | 'compact' | 'icon';
     showTagline?: boolean;
     theme?: 'dark' | 'light';
+    useImage?: boolean;
 }
 
 export default function ApplicationLogo({
@@ -12,7 +13,39 @@ export default function ApplicationLogo({
     variant = 'full',
     showTagline = true,
     theme = 'dark',
+    useImage = true,
 }: Props) {
+    const [imageError, setImageError] = useState(false);
+
+    // Render official graphic logo when in dark theme (e.g. Dashboard Top Navbar)
+    if (useImage && !imageError && theme === 'dark') {
+        if (variant === 'compact') {
+            return (
+                <div className={`flex items-center ${className}`}>
+                    <img
+                        src="/images/vextroo-logo-navbar.png"
+                        alt="Vextroo Group"
+                        className="h-9 sm:h-10 w-auto object-contain select-none transition-transform hover:opacity-95"
+                        onError={() => setImageError(true)}
+                    />
+                </div>
+            );
+        }
+
+        if (variant === 'full') {
+            return (
+                <div className={`flex items-center justify-center ${className}`}>
+                    <img
+                        src="/images/vextroo-logo-navbar.png"
+                        alt="Vextroo Group - Build • Transform • Grow"
+                        className="h-12 sm:h-14 w-auto object-contain select-none"
+                        onError={() => setImageError(true)}
+                    />
+                </div>
+            );
+        }
+    }
+
     const textColor = theme === 'light' ? 'text-[#161616]' : 'text-[#FFFFFF]';
     const taglineColor = theme === 'light' ? 'text-[#555555]' : 'text-[#E0E0E0]';
 
