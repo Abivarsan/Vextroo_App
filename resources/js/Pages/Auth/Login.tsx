@@ -126,10 +126,6 @@ export default function Login({
                         Sign In
                     </PrimaryButton>
                 </div>
-
-                <div className="mt-4 pt-4 border-t border-[#EBEBEB] text-center text-xs text-[#888888]">
-                    Default Admin: <span className="font-mono text-[#161616] font-semibold">admin@vextroo.com</span> &bull; Password: <span className="font-mono text-[#161616] font-semibold">Password123!</span>
-                </div>
             </form>
         </GuestLayout>
     );
