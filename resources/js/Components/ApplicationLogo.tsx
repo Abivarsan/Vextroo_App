@@ -25,7 +25,7 @@ export default function ApplicationLogo({
                     <img
                         src="/images/vextroo-logo-navbar.png"
                         alt="Vextroo Group"
-                        className="h-9 sm:h-10 w-auto object-contain select-none transition-transform hover:opacity-95"
+                        className="h-8 sm:h-9 w-auto object-contain select-none transition-transform hover:opacity-95"
                         onError={() => setImageError(true)}
                     />
                 </div>
@@ -37,8 +37,8 @@ export default function ApplicationLogo({
                 <div className={`flex items-center justify-center ${className}`}>
                     <img
                         src="/images/vextroo-logo-navbar.png"
-                        alt="Vextroo Group - Build • Transform • Grow"
-                        className="h-12 sm:h-14 w-auto object-contain select-none"
+                        alt="Vextroo Group"
+                        className="h-10 sm:h-12 w-auto object-contain select-none"
                         onError={() => setImageError(true)}
                     />
                 </div>
