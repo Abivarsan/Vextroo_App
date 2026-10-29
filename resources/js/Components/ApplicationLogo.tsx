@@ -17,13 +17,15 @@ export default function ApplicationLogo({
 }: Props) {
     const [imageError, setImageError] = useState(false);
 
-    // Render official graphic logo when in dark theme (e.g. Dashboard Top Navbar)
-    if (useImage && !imageError && theme === 'dark') {
+    // Render official graphic logo with transparent background
+    if (useImage && !imageError) {
+        const logoSrc = theme === 'light' ? '/images/vextroo-logo-dark.png' : '/images/vextroo-logo.png';
+
         if (variant === 'compact') {
             return (
                 <div className={`flex items-center ${className}`}>
                     <img
-                        src="/images/vextroo-logo-navbar.png"
+                        src={logoSrc}
                         alt="Vextroo Group"
                         className="h-8 sm:h-9 w-auto object-contain select-none transition-transform hover:opacity-95"
                         onError={() => setImageError(true)}
@@ -36,9 +38,9 @@ export default function ApplicationLogo({
             return (
                 <div className={`flex items-center justify-center ${className}`}>
                     <img
-                        src="/images/vextroo-logo-navbar.png"
+                        src={logoSrc}
                         alt="Vextroo Group"
-                        className="h-10 sm:h-12 w-auto object-contain select-none"
+                        className="h-10 sm:h-12 w-auto object-contain select-none transition-transform hover:scale-[1.02]"
                         onError={() => setImageError(true)}
                     />
                 </div>
