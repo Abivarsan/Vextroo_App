@@ -15,7 +15,8 @@ class StoreProjectRequest extends FormRequest
     {
         return [
             'project_code' => ['required', 'string', 'unique:projects,project_code'],
-            'client_id' => ['required', 'exists:clients,id'],
+            'client_id' => ['required_without:new_client_name', 'nullable', 'exists:clients,id'],
+            'new_client_name' => ['required_without:client_id', 'nullable', 'string', 'max:255'],
             'title' => ['required', 'string', 'max:255'],
             'category' => ['nullable', 'string', 'max:100'],
             'site_address' => ['nullable', 'string'],

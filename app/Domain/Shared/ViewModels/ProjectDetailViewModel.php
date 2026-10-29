@@ -18,6 +18,9 @@ class ProjectDetailViewModel extends ViewModel
             'tasks.completedByUser',
             'expenseAllocations.category',
             'expenseAllocations.expense.vendor',
+            'workLogs.worker.trade',
+            'workLogs.worker.wageRates',
+            'payrollAllocations.earning.worker.trade',
             'invoices',
             'receipts.invoice',
         ]);
@@ -25,6 +28,70 @@ class ProjectDetailViewModel extends ViewModel
 
     public function project(): array
     {
+        // Map payroll allocations by worker_id for exact reconciled wage totals
+        $allocatedByWorker = [];
+        foreach ($this->project->payrollAllocations as $pa) {
+            $wid = $pa->earning?->worker_id;
+            if ($wid) {
+                $allocatedByWorker[$wid] = ($allocatedByWorker[$wid] ?? 0.0) + (float)$pa->allocated_amount;
+            }
+        }
+
+        // Group work logs by worker to build the Worker Wages & Attendance Summary
+        $workerGroups = $this->project->workLogs
+            ->whereIn('attendance_state', ['Present', 'Half Day'])
+            ->groupBy('worker_id');
+
+        $workerWagesSummary = [];
+        foreach ($workerGroups as $workerId => $logs) {
+            $firstLog = $logs->first();
+            $worker = $firstLog?->worker;
+            if (!$worker) {
+                continue;
+            }
+
+            $daysWorked = round((float)$logs->sum('days'), 2);
+            $hoursWorked = round((float)$logs->sum('hours') + (float)$logs->sum('overtime_hours'), 2);
+            $latestDate = $logs->max('work_date')?->toDateString() ?? now()->toDateString();
+            $effectiveRateObj = $worker->getEffectiveRate($latestDate, $this->project->id);
+            $dailyRate = $effectiveRateObj ? (float)$effectiveRateObj->rate_amount : 0.0;
+
+            $totalWages = isset($allocatedByWorker[$workerId])
+                ? round($allocatedByWorker[$workerId], 2)
+                : round($daysWorked * $dailyRate, 2);
+
+            $workerWagesSummary[] = [
+                'worker_id' => (int)$workerId,
+                'worker_code' => $worker->worker_code,
+                'worker_name' => $worker->name,
+                'trade_name' => $worker->trade?->name ?? 'General Operatives',
+                'days_worked' => $daysWorked,
+                'hours_worked' => $hoursWorked,
+                'daily_rate' => $dailyRate,
+                'total_wages' => $totalWages,
+            ];
+        }
+
+        // Sort workers by highest days worked descending
+        usort($workerWagesSummary, fn($a, $b) => $b['days_worked'] <=> $a['days_worked']);
+
+        $workLogsFormatted = $this->project->workLogs
+            ->sortByDesc('work_date')
+            ->values()
+            ->map(fn($log) => [
+                'id' => $log->id,
+                'work_date' => $log->work_date?->toDateString(),
+                'worker_code' => $log->worker?->worker_code ?? '—',
+                'worker_name' => $log->worker?->name ?? 'Unknown',
+                'trade_name' => $log->worker?->trade?->name ?? '—',
+                'attendance_state' => $log->attendance_state,
+                'days' => (float)$log->days,
+                'hours' => (float)$log->hours,
+                'overtime_hours' => (float)$log->overtime_hours,
+                'state' => $log->state,
+            ])
+            ->toArray();
+
         return [
             'id' => $this->project->id,
             'project_code' => $this->project->project_code,
@@ -67,6 +134,8 @@ class ProjectDetailViewModel extends ViewModel
                 'completed_by_name' => $t->completedByUser?->name,
             ]),
             'expense_allocations' => $this->project->expenseAllocations,
+            'worker_wages_summary' => $workerWagesSummary,
+            'work_logs' => $workLogsFormatted,
             'invoices' => $this->project->invoices,
             'receipts' => $this->project->receipts,
         ];

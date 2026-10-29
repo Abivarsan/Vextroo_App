@@ -73,7 +73,7 @@ class ExpenseController extends Controller
         ]);
     }
 
-    public function create(): Response
+    public function create(Request $request): Response
     {
         $vendors = Vendor::where('status', 'active')->get();
         $projects = Project::whereIn('status', ['Active', 'Approved', 'Draft'])->get();
@@ -87,6 +87,7 @@ class ExpenseController extends Controller
             'projects' => $projects,
             'categories' => $categories,
             'suggestedCode' => $suggestedCode,
+            'selectedProjectId' => $request->query('project_id') ? (int)$request->query('project_id') : null,
         ]);
     }
 
