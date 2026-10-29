@@ -44,6 +44,34 @@ class DashboardViewModel extends ViewModel
         ];
     }
 
+    public function activeProjects(): array
+    {
+        return Project::with(['client', 'variations', 'expenseAllocations.expense', 'payrollAllocations', 'receipts'])
+            ->whereIn('status', ['Active', 'Approved'])
+            ->latest()
+            ->get()
+            ->map(function ($p) {
+                $rcv = $p->revised_contract_value;
+                $directCost = $p->direct_cost;
+                $profit = CurrencyMath::round(CurrencyMath::sub($rcv, $directCost));
+                $margin = $rcv > 0 ? CurrencyMath::percent($profit, $rcv) : null;
+
+                return [
+                    'id' => $p->id,
+                    'project_code' => $p->project_code,
+                    'title' => $p->title,
+                    'client_name' => $p->client?->name,
+                    'status' => $p->status,
+                    'progress_percent' => $p->progress_percent,
+                    'revised_contract_value' => $rcv,
+                    'direct_cost' => $directCost,
+                    'indicative_profit' => $profit,
+                    'margin_percent' => $margin,
+                ];
+            })
+            ->toArray();
+    }
+
     public function recentProjects(): array
     {
         return Project::with(['client', 'variations', 'expenseAllocations.expense', 'payrollAllocations'])

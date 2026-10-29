@@ -1,23 +1,13 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import ProjectCard, { ProjectCardData } from '@/Components/ProjectCard';
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
-import { formatCurrency } from '@/utils/formatters';
-import { FolderKanban, Plus, Search, SlidersHorizontal, ArrowRight, Building2, TrendingUp, Wallet } from 'lucide-react';
+import { FolderKanban, Plus, Search, SlidersHorizontal } from 'lucide-react';
 
-interface ProjectItem {
-    id: number;
-    project_code: string;
-    title: string;
-    client: { id: number; name: string } | null;
-    status: string;
-    priority: string;
-    progress_percent: number;
+interface ProjectItem extends ProjectCardData {
+    priority?: string;
     planned_end_date?: string;
-    contract_amount: number;
-    revised_contract_value: number;
-    direct_cost: number;
-    indicative_profit: number;
-    margin_percent: number | null;
+    contract_amount?: number;
 }
 
 interface Props {
@@ -41,25 +31,15 @@ export default function Index({ projects, clients, filters }: Props) {
 
     const handleFilter = (e: React.FormEvent) => {
         e.preventDefault();
-        router.get(route('projects.index'), {
-            search: search || undefined,
-            status: status || undefined,
-            client_id: clientId || undefined,
-        }, { preserveState: true });
-    };
-
-    const getStatusBadge = (st: string) => {
-        const styles: Record<string, string> = {
-            Active: 'bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm',
-            Approved: 'bg-blue-50 text-blue-700 border border-blue-200 shadow-sm',
-            Quoted: 'bg-amber-50 text-amber-700 border border-amber-200 shadow-sm',
-            Draft: 'bg-[#F5F5F5] text-[#555555] border border-[#D1D1D1]',
-            'On Hold': 'bg-amber-50 text-amber-800 border border-amber-200',
-            Completed: 'bg-purple-50 text-purple-700 border border-purple-200 shadow-sm',
-            Closed: 'bg-[#F5F5F5] text-[#888888] border border-[#D1D1D1]',
-            Cancelled: 'bg-red-50 text-[#DF0A14] border border-red-200',
-        };
-        return styles[st] || 'bg-[#F5F5F5] text-[#555555] border border-[#D1D1D1]';
+        router.get(
+            route('projects.index'),
+            {
+                search: search || undefined,
+                status: status || undefined,
+                client_id: clientId || undefined,
+            },
+            { preserveState: true }
+        );
     };
 
     return (
@@ -68,12 +48,16 @@ export default function Index({ projects, clients, filters }: Props) {
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
                     <div>
                         <div className="flex items-center gap-2.5">
-                            <h1 className="text-xl sm:text-2xl font-black text-[#161616] tracking-tight">Projects Directory</h1>
+                            <h1 className="text-xl sm:text-2xl font-black text-[#161616] tracking-tight">
+                                Projects Directory
+                            </h1>
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFFFFF] text-[#161616] border border-[#D1D1D1] shadow-sm">
                                 {projects.total} Sites
                             </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-[#666666] mt-1">Track site operations, contract revisions, costs, and project milestones.</p>
+                        <p className="text-xs sm:text-sm text-[#666666] mt-1">
+                            Track site operations, contract revisions, costs, and project milestones.
+                        </p>
                     </div>
                     <Link
                         href={route('projects.create')}
@@ -128,7 +112,9 @@ export default function Index({ projects, clients, filters }: Props) {
                         >
                             <option value="">All Clients</option>
                             {clients.map((c) => (
-                                <option key={c.id} value={c.id}>{c.name}</option>
+                                <option key={c.id} value={c.id}>
+                                    {c.name}
+                                </option>
                             ))}
                         </select>
 
@@ -142,179 +128,41 @@ export default function Index({ projects, clients, filters }: Props) {
                     </div>
                 </form>
 
-                {/* Mobile View: High-density interactive cards for screens < 768px */}
-                <div className="md:hidden space-y-4">
+                {/* Unified Responsive Project Card Grid across all screen sizes */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                     {projects.data.map((p) => (
-                        <div
-                            key={p.id}
-                            className="rounded-2xl bg-[#FFFFFF] p-4 border border-[#D1D1D1] shadow-sm card-interactive space-y-3"
-                        >
-                            <div className="flex items-start justify-between gap-2">
-                                <div>
-                                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
-                                        {p.project_code}
-                                    </span>
-                                    <h3 className="font-bold text-base text-[#161616] mt-1.5 line-clamp-1">
-                                        {p.title}
-                                    </h3>
-                                    {p.client && (
-                                        <div className="flex items-center gap-1.5 text-xs text-[#666666] mt-0.5">
-                                            <Building2 className="w-3.5 h-3.5 text-[#666666]" />
-                                            <span>{p.client.name}</span>
-                                        </div>
-                                    )}
-                                </div>
-                                <span className={`px-2.5 py-0.5 text-xs rounded-full font-bold ${getStatusBadge(p.status)}`}>
-                                    {p.status}
-                                </span>
-                            </div>
-
-                            {/* Progress bar */}
-                            <div>
-                                <div className="flex justify-between text-xs text-[#666666] mb-1">
-                                    <span>Execution Progress</span>
-                                    <span className="font-bold text-[#161616]">{p.progress_percent}%</span>
-                                </div>
-                                <div className="w-full bg-[#E5E5E5] rounded-full h-2 overflow-hidden border border-[#D1D1D1]">
-                                    <div
-                                        className="bg-gradient-to-r from-[#DF0A14] to-red-500 h-full rounded-full transition-all duration-300"
-                                        style={{ width: `${p.progress_percent}%` }}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Financial overview */}
-                            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E5E5E5] text-xs">
-                                <div>
-                                    <span className="text-[#666666] uppercase font-bold text-[10px]">Contract (RCV)</span>
-                                    <div className="font-bold text-[#161616] text-sm mt-0.5 truncate">
-                                        {formatCurrency(p.revised_contract_value)}
-                                    </div>
-                                </div>
-                                <div>
-                                    <span className="text-[#666666] uppercase font-bold text-[10px]">Indicative Profit</span>
-                                    <div className="font-bold text-emerald-700 text-sm mt-0.5 truncate">
-                                        {formatCurrency(p.indicative_profit)}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <Link
-                                href={route('projects.show', p.id)}
-                                className="w-full inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] text-xs font-bold py-2.5 rounded-xl transition active:scale-98 shadow-sm"
-                            >
-                                <span>Open 360° View</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#DF0A14]" />
-                            </Link>
-                        </div>
+                        <ProjectCard key={p.id} project={p} />
                     ))}
-
-                    {projects.data.length === 0 && (
-                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-8 text-center text-[#888888] shadow-sm">
-                            No projects found matching the filter criteria.
-                        </div>
-                    )}
                 </div>
 
-                {/* Desktop & Tablet Table (>= 768px) */}
-                <div className="hidden md:block bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-sm overflow-hidden">
-                    <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
-                            <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-bold tracking-wider">
-                                <tr>
-                                    <th className="px-5 py-3.5 text-left">Code</th>
-                                    <th className="px-5 py-3.5 text-left">Project Title</th>
-                                    <th className="px-5 py-3.5 text-left">Client</th>
-                                    <th className="px-5 py-3.5 text-center">Status</th>
-                                    <th className="px-5 py-3.5 text-left">Progress</th>
-                                    <th className="px-5 py-3.5 text-right">RCV</th>
-                                    <th className="px-5 py-3.5 text-right">Direct Cost</th>
-                                    <th className="px-5 py-3.5 text-right">Gross Profit</th>
-                                    <th className="px-5 py-3.5 text-center">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-[#E5E5E5]">
-                                {projects.data.map((p) => (
-                                    <tr key={p.id} className="hover:bg-[#F9F9F9] transition-colors group">
-                                        <td className="px-5 py-3.5 font-mono text-xs font-bold text-[#DF0A14]">
-                                            <Link href={route('projects.show', p.id)} className="hover:underline">
-                                                {p.project_code}
-                                            </Link>
-                                        </td>
-                                        <td className="px-5 py-3.5 font-bold text-[#161616]">
-                                            <Link href={route('projects.show', p.id)} className="hover:text-[#DF0A14] transition-colors">
-                                                {p.title}
-                                            </Link>
-                                        </td>
-                                        <td className="px-5 py-3.5 text-[#161616]">{p.client?.name ?? '—'}</td>
-                                        <td className="px-5 py-3.5 text-center">
-                                            <span className={`px-2.5 py-0.5 text-xs rounded-full font-bold ${getStatusBadge(p.status)}`}>
-                                                {p.status}
-                                            </span>
-                                        </td>
-                                        <td className="px-5 py-3.5">
-                                            <div className="flex items-center gap-2">
-                                                <div className="w-24 bg-[#E5E5E5] rounded-full h-2 overflow-hidden border border-[#D1D1D1]">
-                                                    <div
-                                                        className="bg-gradient-to-r from-[#DF0A14] to-red-500 h-full rounded-full transition-all duration-300"
-                                                        style={{ width: `${p.progress_percent}%` }}
-                                                    ></div>
-                                                </div>
-                                                <span className="text-xs text-[#666666] font-semibold">{p.progress_percent}%</span>
-                                            </div>
-                                        </td>
-                                        <td className="px-5 py-3.5 text-right font-extrabold text-[#161616] tabular-nums">
-                                            {formatCurrency(p.revised_contract_value)}
-                                        </td>
-                                        <td className="px-5 py-3.5 text-right text-[#555555] tabular-nums">
-                                            {formatCurrency(p.direct_cost)}
-                                        </td>
-                                        <td className="px-5 py-3.5 text-right tabular-nums">
-                                            <div className="font-extrabold text-emerald-700">{formatCurrency(p.indicative_profit)}</div>
-                                            {p.margin_percent !== null && (
-                                                <div className="text-xs text-[#666666] font-medium">{p.margin_percent}% margin</div>
-                                            )}
-                                        </td>
-                                        <td className="px-5 py-3.5 text-center">
-                                            <Link
-                                                href={route('projects.show', p.id)}
-                                                className="inline-flex items-center gap-1 text-xs font-bold text-[#DF0A14] hover:text-[#B80810] transition-colors px-2 py-1 rounded-lg hover:bg-[#DF0A14]/10"
-                                            >
-                                                <span>360° View</span>
-                                                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                                            </Link>
-                                        </td>
-                                    </tr>
-                                ))}
-                                {projects.data.length === 0 && (
-                                    <tr>
-                                        <td colSpan={9} className="py-12 text-center text-[#888888]">
-                                            No projects found matching the filter criteria.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </table>
+                {/* Empty State when no projects match filters */}
+                {projects.data.length === 0 && (
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-12 text-center text-[#888888] shadow-sm">
+                        <FolderKanban className="w-12 h-12 text-[#888888]/40 mx-auto mb-3" />
+                        <h3 className="text-base font-bold text-[#161616]">No projects found</h3>
+                        <p className="text-xs text-[#666666] mt-1">
+                            No projects matched your search or filter criteria.
+                        </p>
                     </div>
+                )}
 
-                    {/* Pagination */}
-                    {projects.links && projects.links.length > 3 && (
-                        <div className="p-4 border-t border-[#D1D1D1] flex justify-center space-x-1.5 bg-[#F9F9F9]">
-                            {projects.links.map((link, idx) => (
-                                <Link
-                                    key={idx}
-                                    href={link.url || '#'}
-                                    className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                        link.active
-                                            ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm shadow-[#DF0A14]/30'
-                                            : 'text-[#161616] hover:bg-[#E5E5E5] border border-[#D1D1D1]'
-                                    } ${!link.url ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                />
-                            ))}
-                        </div>
-                    )}
-                </div>
+                {/* Pagination */}
+                {projects.links && projects.links.length > 3 && (
+                    <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-[#D1D1D1] shadow-sm flex justify-center space-x-1.5">
+                        {projects.links.map((link, idx) => (
+                            <Link
+                                key={idx}
+                                href={link.url || '#'}
+                                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                                    link.active
+                                        ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm shadow-[#DF0A14]/30'
+                                        : 'text-[#161616] hover:bg-[#E5E5E5] border border-[#D1D1D1]'
+                                } ${!link.url ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
+                                dangerouslySetInnerHTML={{ __html: link.label }}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </AuthenticatedLayout>
     );
