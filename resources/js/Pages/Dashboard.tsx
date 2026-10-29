@@ -87,52 +87,12 @@ export default function Dashboard({ activeProjects, recentProjects }: Props) {
                     </Link>
                 </div>
 
-                {/* Grid: All Active Projects as cards + Action cards only */}
+                {/* Grid: All Active Projects as cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-                    {/* 1. All Active Project Cards */}
+                    {/* All Active Project Cards */}
                     {projectsList.map((project) => (
                         <ProjectCard key={project.id} project={project} />
                     ))}
-
-                    {/* 2. Add New Project Card */}
-                    <Link
-                        href={route('projects.create')}
-                        className="group relative flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-2xl border-2 border-dashed border-[#D1D1D1] hover:border-[#DF0A14] bg-[#FFFFFF] hover:bg-red-50/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 card-interactive cursor-pointer min-h-[280px]"
-                    >
-                        <div className="w-14 h-14 rounded-2xl bg-[#DF0A14]/10 text-[#DF0A14] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#DF0A14] group-hover:text-white transition-all duration-200 shadow-sm mb-4">
-                            <Plus className="w-7 h-7" />
-                        </div>
-                        <h3 className="font-extrabold text-lg text-[#161616] group-hover:text-[#DF0A14] transition-colors">
-                            Add New Project
-                        </h3>
-                        <p className="text-xs text-[#666666] mt-1.5 max-w-[240px] leading-relaxed">
-                            Scope, budget & initialize a new commercial project site
-                        </p>
-                        <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#DF0A14] group-hover:underline">
-                            <span>Initialize Site</span>
-                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </span>
-                    </Link>
-
-                    {/* 3. Log Expense Card */}
-                    <Link
-                        href={route('expenses.create')}
-                        className="group relative flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-2xl border-2 border-dashed border-[#D1D1D1] hover:border-[#DF0A14] bg-[#FFFFFF] hover:bg-red-50/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 card-interactive cursor-pointer min-h-[280px]"
-                    >
-                        <div className="w-14 h-14 rounded-2xl bg-[#DF0A14]/10 text-[#DF0A14] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#DF0A14] group-hover:text-white transition-all duration-200 shadow-sm mb-4">
-                            <Receipt className="w-7 h-7" />
-                        </div>
-                        <h3 className="font-extrabold text-lg text-[#161616] group-hover:text-[#DF0A14] transition-colors">
-                            Log Expense
-                        </h3>
-                        <p className="text-xs text-[#666666] mt-1.5 max-w-[240px] leading-relaxed">
-                            Record supplier voucher, site materials, or ad-hoc expenses
-                        </p>
-                        <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#DF0A14] group-hover:underline">
-                            <span>Post Voucher</span>
-                            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </span>
-                    </Link>
                 </div>
 
                 {/* Empty State when no active projects exist */}
@@ -142,7 +102,7 @@ export default function Dashboard({ activeProjects, recentProjects }: Props) {
                             No active commercial sites found at this time.
                         </p>
                         <p className="text-xs text-[#888888] mt-1">
-                            Click the "Add New Project" card above to scope your next site.
+                            Use the "New Project" button in the header toolbar to scope your next site.
                         </p>
                     </div>
                 )}
