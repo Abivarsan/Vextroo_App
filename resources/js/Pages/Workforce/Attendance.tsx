@@ -84,12 +84,26 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                 ...prev[wid],
                 [field]: val,
                 // auto adjust hours if state changes
-                ...(field === 'state' && val === 'Absent' ? { hours: 0 } : {}),
-                ...(field === 'state' && val === 'Leave' ? { hours: 0 } : {}),
+                ...(field === 'state' && val === 'Absent' ? { hours: 0, ot: 0 } : {}),
+                ...(field === 'state' && val === 'Leave' ? { hours: 0, ot: 0 } : {}),
                 ...(field === 'state' && val === 'Half Day' ? { hours: 4 } : {}),
                 ...(field === 'state' && val === 'Present' ? { hours: 8 } : {}),
             },
         }));
+    };
+
+    const handleMarkAllFullDay = () => {
+        setGrid((prev) => {
+            const next = { ...prev };
+            workers.forEach((w) => {
+                next[w.id] = {
+                    ...(next[w.id] || { ot: 0, notes: '' }),
+                    state: 'Present',
+                    hours: 8,
+                };
+            });
+            return next;
+        });
     };
 
     const presentCount = Object.values(grid).filter((v) => v.state === 'Present').length;
@@ -177,13 +191,22 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                         </div>
                     </div>
 
-                    <button
-                        onClick={handleSaveBulk}
-                        className="inline-flex items-center justify-center gap-2 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] font-bold text-sm px-6 py-2.5 rounded-xl shadow-md shadow-[#DF0A14]/20 transition active:scale-95"
-                    >
-                        <CheckCircle2 className="w-4 h-4" />
-                        Save Attendance Matrix
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <button
+                            type="button"
+                            onClick={handleMarkAllFullDay}
+                            className="inline-flex items-center justify-center gap-1.5 bg-[#F5F5F5] hover:bg-[#EBEBEB] text-[#161616] border border-[#D1D1D1] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition active:scale-95"
+                        >
+                            ✓ Mark All Full Day
+                        </button>
+                        <button
+                            onClick={handleSaveBulk}
+                            className="inline-flex items-center justify-center gap-2 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] font-bold text-sm px-6 py-2.5 rounded-xl shadow-md shadow-[#DF0A14]/20 transition active:scale-95"
+                        >
+                            <CheckCircle2 className="w-4 h-4" />
+                            Save Attendance Matrix
+                        </button>
+                    </div>
                 </div>
 
                 {/* Attendance Grid */}
@@ -219,20 +242,41 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                             <td className="px-4 py-3 font-semibold text-[#161616]">{w.name}</td>
                                             <td className="px-4 py-3 text-[#666666] text-xs">{w.trade?.name ?? 'General'}</td>
                                             <td className="px-4 py-3 text-center">
-                                                <select
-                                                    value={row.state}
-                                                    onChange={(e) => updateGridWorker(w.id, 'state', e.target.value)}
-                                                    className={`text-xs font-bold rounded-lg border py-1 px-2 ${
-                                                        row.state === 'Present' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' :
-                                                        row.state === 'Half Day' ? 'text-blue-700 bg-blue-50 border-blue-200' :
-                                                        row.state === 'Absent' ? 'text-[#DF0A14] bg-red-50 border-red-200' : 'text-amber-700 bg-amber-50 border-amber-200'
-                                                    }`}
-                                                >
-                                                    <option value="Present">Present (1.0 day)</option>
-                                                    <option value="Half Day">Half Day (0.5 day)</option>
-                                                    <option value="Absent">Absent (0.0 day)</option>
-                                                    <option value="Leave">Leave (0.0 day)</option>
-                                                </select>
+                                                <div className="inline-flex items-center rounded-xl bg-[#F5F5F5] p-1 border border-[#E0E0E0] gap-1">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => updateGridWorker(w.id, 'state', 'Present')}
+                                                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                                                            row.state === 'Present'
+                                                                ? 'bg-emerald-600 text-white shadow-sm'
+                                                                : 'text-[#555555] hover:text-[#161616] hover:bg-white/70'
+                                                        }`}
+                                                    >
+                                                        ✓ Full Day
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => updateGridWorker(w.id, 'state', 'Half Day')}
+                                                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                                                            row.state === 'Half Day'
+                                                                ? 'bg-blue-600 text-white shadow-sm'
+                                                                : 'text-[#555555] hover:text-[#161616] hover:bg-white/70'
+                                                        }`}
+                                                    >
+                                                        ½ Half Day
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => updateGridWorker(w.id, 'state', 'Absent')}
+                                                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                                                            row.state === 'Absent' || row.state === 'Leave'
+                                                                ? 'bg-[#DF0A14] text-white shadow-sm'
+                                                                : 'text-[#555555] hover:text-[#161616] hover:bg-white/70'
+                                                        }`}
+                                                    >
+                                                        ✕ Absent
+                                                    </button>
+                                                </div>
                                             </td>
                                             <td className="px-4 py-3 text-center">
                                                 <input

@@ -1,6 +1,8 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { useState } from 'react';
 import { getLondonTodayDate } from '@/utils/formatters';
+import { Plus, UserCheck } from 'lucide-react';
 
 interface Props {
     clients: Array<{ id: number; name: string; client_code: string }>;
@@ -9,20 +11,37 @@ interface Props {
 }
 
 export default function Create({ clients, categories, suggestedCode }: Props) {
+    const [isNewClient, setIsNewClient] = useState(clients.length === 0);
+
     const { data, setData, post, processing, errors } = useForm({
         project_code: suggestedCode,
         client_id: clients[0]?.id ? String(clients[0].id) : '',
+        new_client_name: '',
         title: '',
         category: 'Renovation',
         site_address: '',
         planned_start_date: getLondonTodayDate(),
         planned_end_date: '',
         contract_amount: '',
-        status: 'Draft',
+        status: 'Active',
         priority: 'Medium',
         internal_contact: '',
         description: '',
     });
+
+    const toggleClientMode = () => {
+        if (!isNewClient) {
+            setIsNewClient(true);
+            setData((prev) => ({ ...prev, client_id: '', new_client_name: '' }));
+        } else {
+            setIsNewClient(false);
+            setData((prev) => ({
+                ...prev,
+                client_id: clients[0]?.id ? String(clients[0].id) : '',
+                new_client_name: '',
+            }));
+        }
+    };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -65,19 +84,57 @@ export default function Create({ clients, categories, suggestedCode }: Props) {
                         </div>
 
                         <div>
-                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Client *</label>
-                            <select
-                                value={data.client_id}
-                                onChange={(e) => setData('client_id', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
-                                required
-                            >
-                                <option value="">Select a Client</option>
-                                {clients.map((c) => (
-                                    <option key={c.id} value={c.id}>{c.name} ({c.client_code})</option>
-                                ))}
-                            </select>
-                            {errors.client_id && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.client_id}</p>}
+                            <div className="flex items-center justify-between mb-1">
+                                <label className="block text-xs font-bold uppercase text-[#161616] tracking-wider">Client *</label>
+                                <button
+                                    type="button"
+                                    onClick={toggleClientMode}
+                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#DF0A14] hover:text-[#B80810] transition"
+                                >
+                                    {isNewClient ? (
+                                        <>
+                                            <UserCheck className="w-3.5 h-3.5" />
+                                            Select Existing Client
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Plus className="w-3.5 h-3.5" />
+                                            New Client
+                                        </>
+                                    )}
+                                </button>
+                            </div>
+                            {isNewClient ? (
+                                <div>
+                                    <input
+                                        type="text"
+                                        value={data.new_client_name}
+                                        onChange={(e) => setData('new_client_name', e.target.value)}
+                                        placeholder="Enter new client or company name..."
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        required
+                                    />
+                                    <p className="text-[11px] text-[#666666] mt-1">
+                                        A new client record will be created automatically with this project.
+                                    </p>
+                                    {errors.new_client_name && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.new_client_name}</p>}
+                                </div>
+                            ) : (
+                                <div>
+                                    <select
+                                        value={data.client_id}
+                                        onChange={(e) => setData('client_id', e.target.value)}
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        required
+                                    >
+                                        <option value="">Select a Client</option>
+                                        {clients.map((c) => (
+                                            <option key={c.id} value={c.id}>{c.name} ({c.client_code})</option>
+                                        ))}
+                                    </select>
+                                    {errors.client_id && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.client_id}</p>}
+                                </div>
+                            )}
                         </div>
 
                         <div className="md:col-span-2">

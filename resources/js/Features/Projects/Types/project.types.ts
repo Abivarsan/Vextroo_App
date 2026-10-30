@@ -38,8 +38,33 @@ export interface ExpenseAllocationItem {
         expense_code: string;
         state: string;
         expense_date: string;
+        vendor_name_adhoc?: string;
         vendor?: { name: string };
     };
+}
+
+export interface WorkerWageSummaryItem {
+    worker_id: number;
+    worker_code: string;
+    worker_name: string;
+    trade_name: string;
+    days_worked: number;
+    hours_worked: number;
+    daily_rate: number;
+    total_wages: number;
+}
+
+export interface ProjectWorkLogItem {
+    id: number;
+    work_date: string;
+    worker_code: string;
+    worker_name: string;
+    trade_name: string;
+    attendance_state: string;
+    days: number;
+    hours: number;
+    overtime_hours: number;
+    state: string;
 }
 
 export interface InvoiceItem {
@@ -89,6 +114,8 @@ export interface ProjectDetail {
     variations: VariationItem[];
     tasks: TaskItem[];
     expense_allocations: ExpenseAllocationItem[];
+    worker_wages_summary?: WorkerWageSummaryItem[];
+    work_logs?: ProjectWorkLogItem[];
     invoices: InvoiceItem[];
     receipts: ReceiptItem[];
 }
