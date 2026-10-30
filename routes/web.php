@@ -41,6 +41,7 @@ Route::middleware(['auth'])->group(function () {
     // Workforce & Attendance
     Route::get('/workforce', [WorkforceController::class, 'index'])->name('workforce.index');
     Route::post('/workforce', [WorkforceController::class, 'store'])->name('workforce.store');
+    Route::put('/workforce/{worker}', [WorkforceController::class, 'update'])->name('workforce.update');
     Route::post('/workforce/{worker}/status', [WorkforceController::class, 'updateStatus'])->name('workforce.status');
     Route::get('/attendance', [WorkforceController::class, 'attendanceIndex'])->name('attendance.index');
     Route::post('/attendance/bulk', [WorkforceController::class, 'storeAttendanceBulk'])->name('attendance.bulk');

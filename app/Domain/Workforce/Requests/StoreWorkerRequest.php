@@ -3,6 +3,7 @@
 namespace App\Domain\Workforce\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreWorkerRequest extends FormRequest
 {
@@ -15,9 +16,14 @@ class StoreWorkerRequest extends FormRequest
     {
         return [
             'worker_code' => ['required', 'string', 'unique:workers,worker_code'],
-            'name' => ['required', 'string', 'max:255'],
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('workers', 'name')->whereNull('deleted_at'),
+            ],
             'contact' => ['nullable', 'string', 'max:50'],
-            'trade_id' => ['nullable', 'exists:trades,id'],
+            'trade_id' => ['nullable'],
             'join_date' => ['nullable', 'date'],
             'rate_type' => ['required', 'string', 'in:Daily,Hourly,Monthly'],
             'rate_amount' => ['required', 'numeric', 'min:0'],

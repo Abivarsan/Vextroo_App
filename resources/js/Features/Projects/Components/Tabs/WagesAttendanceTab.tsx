@@ -109,7 +109,6 @@ export default function WagesAttendanceTab({ project }: Props) {
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-bold tracking-wider">
                             <tr>
                                 <th className="py-3 px-4 text-left">Worker</th>
-                                <th className="py-3 px-4 text-left">Trade</th>
                                 <th className="py-3 px-4 text-center">Days Worked</th>
                                 <th className="py-3 px-4 text-right">Daily Rate</th>
                                 <th className="py-3 px-4 text-right">Total Project Wages</th>
@@ -121,9 +120,6 @@ export default function WagesAttendanceTab({ project }: Props) {
                                     <td className="py-3.5 px-4">
                                         <div className="font-bold text-[#161616]">{w.worker_name}</div>
                                         <div className="font-mono text-[11px] text-[#888888]">{w.worker_code}</div>
-                                    </td>
-                                    <td className="py-3.5 px-4 text-[#555555] font-medium">
-                                        {w.trade_name}
                                     </td>
                                     <td className="py-3.5 px-4 text-center">
                                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
@@ -141,7 +137,7 @@ export default function WagesAttendanceTab({ project }: Props) {
 
                             {summary.length === 0 && (
                                 <tr>
-                                    <td colSpan={5} className="py-8 text-center text-[#888888]">
+                                    <td colSpan={4} className="py-8 text-center text-[#888888]">
                                         No worker attendance or wages recorded for this project yet.
                                     </td>
                                 </tr>
@@ -150,7 +146,7 @@ export default function WagesAttendanceTab({ project }: Props) {
                         {summary.length > 0 && (
                             <tfoot className="bg-[#F8F9FA] border-t-2 border-[#D1D1D1] font-extrabold text-[#161616]">
                                 <tr>
-                                    <td colSpan={2} className="py-3.5 px-4 text-right uppercase text-xs tracking-wider text-[#555555]">
+                                    <td className="py-3.5 px-4 text-right uppercase text-xs tracking-wider text-[#555555]">
                                         Total Project Labour Cost:
                                     </td>
                                     <td className="py-3.5 px-4 text-center text-blue-700">

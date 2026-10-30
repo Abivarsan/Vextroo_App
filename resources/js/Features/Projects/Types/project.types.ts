@@ -47,7 +47,7 @@ export interface WorkerWageSummaryItem {
     worker_id: number;
     worker_code: string;
     worker_name: string;
-    trade_name: string;
+    trade_name?: string;
     days_worked: number;
     hours_worked: number;
     daily_rate: number;
@@ -59,7 +59,7 @@ export interface ProjectWorkLogItem {
     work_date: string;
     worker_code: string;
     worker_name: string;
-    trade_name: string;
+    trade_name?: string;
     attendance_state: string;
     days: number;
     hours: number;

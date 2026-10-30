@@ -226,7 +226,6 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                 <tr>
                                     <th className="px-4 py-3 text-left">Worker Code</th>
                                     <th className="px-4 py-3 text-left">Worker Name</th>
-                                    <th className="px-4 py-3 text-left">Trade</th>
                                     <th className="px-4 py-3 text-center">Attendance State</th>
                                     <th className="px-4 py-3 text-center">Regular Hours</th>
                                     <th className="px-4 py-3 text-center">Overtime Hours</th>
@@ -240,7 +239,6 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                         <tr key={w.id} className="hover:bg-[#F9F9F9] transition-colors">
                                             <td className="px-4 py-3 font-mono font-bold text-[#DF0A14]">{w.worker_code}</td>
                                             <td className="px-4 py-3 font-semibold text-[#161616]">{w.name}</td>
-                                            <td className="px-4 py-3 text-[#666666] text-xs">{w.trade?.name ?? 'General'}</td>
                                             <td className="px-4 py-3 text-center">
                                                 <div className="inline-flex items-center rounded-xl bg-[#F5F5F5] p-1 border border-[#E0E0E0] gap-1">
                                                     <button

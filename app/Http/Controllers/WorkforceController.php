@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Domain\Workforce\Actions\RecordAttendanceBulkAction;
 use App\Domain\Workforce\Actions\RegisterWorkerAction;
+use App\Domain\Workforce\Actions\UpdateWorkerAction;
 use App\Domain\Workforce\Requests\StoreAttendanceBulkRequest;
 use App\Domain\Workforce\Requests\StoreWorkerRequest;
+use App\Domain\Workforce\Requests\UpdateWorkerRequest;
 use App\Models\AuditEvent;
 use App\Models\Project;
 use App\Models\Trade;
@@ -48,6 +50,8 @@ class WorkforceController extends Controller
                 'trade' => $w->trade?->name,
                 'status' => $w->status,
                 'join_date' => $w->join_date?->toDateString(),
+                'payment_details' => $w->payment_details,
+                'notes' => $w->notes,
                 'latest_rate' => $w->wageRates->first() ? [
                     'rate_type' => $w->wageRates->first()->rate_type,
                     'rate_amount' => (float)$w->wageRates->first()->rate_amount,
@@ -63,7 +67,7 @@ class WorkforceController extends Controller
             'workers' => $workers,
             'trades' => $trades,
             'suggestedCode' => $suggestedCode,
-            'filters' => $request->only(['trade_id', 'status', 'search']),
+            'filters' => $request->only(['status', 'search']),
         ]);
     }
 
@@ -72,6 +76,16 @@ class WorkforceController extends Controller
         $worker = $action->execute($request->validated());
 
         return back()->with('success', "Worker {$worker->name} registered with {$request->validated('rate_type')} rate.");
+    }
+
+    public function update(
+        UpdateWorkerRequest $request,
+        Worker $worker,
+        UpdateWorkerAction $action
+    ): RedirectResponse {
+        $action->execute($worker, $request->validated());
+
+        return back()->with('success', "Worker {$worker->name} updated successfully.");
     }
 
     public function updateStatus(Request $request, Worker $worker): RedirectResponse

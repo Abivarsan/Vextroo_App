@@ -64,7 +64,6 @@ class ProjectDetailViewModel extends ViewModel
                 'worker_id' => (int)$workerId,
                 'worker_code' => $worker->worker_code,
                 'worker_name' => $worker->name,
-                'trade_name' => $worker->trade?->name ?? 'General Operatives',
                 'days_worked' => $daysWorked,
                 'hours_worked' => $hoursWorked,
                 'daily_rate' => $dailyRate,
@@ -72,8 +71,35 @@ class ProjectDetailViewModel extends ViewModel
             ];
         }
 
-        // Sort workers by highest days worked descending
-        usort($workerWagesSummary, fn($a, $b) => $b['days_worked'] <=> $a['days_worked']);
+        // Also include assigned workers who haven't logged attendance yet
+        $assigned = $this->project->workerAssignments()->with('worker')->get();
+        foreach ($assigned as $assignment) {
+            $worker = $assignment->worker;
+            if (! $worker || isset($workerGroups[$worker->id])) {
+                continue;
+            }
+
+            $effectiveRateObj = $worker->getEffectiveRate(now()->toDateString(), $this->project->id);
+            $dailyRate = $effectiveRateObj ? (float)$effectiveRateObj->rate_amount : 0.0;
+
+            $workerWagesSummary[] = [
+                'worker_id' => (int)$worker->id,
+                'worker_code' => $worker->worker_code,
+                'worker_name' => $worker->name,
+                'days_worked' => 0.0,
+                'hours_worked' => 0.0,
+                'daily_rate' => $dailyRate,
+                'total_wages' => 0.0,
+            ];
+        }
+
+        // Sort workers by highest days worked descending, then name
+        usort($workerWagesSummary, function ($a, $b) {
+            if ($b['days_worked'] !== $a['days_worked']) {
+                return $b['days_worked'] <=> $a['days_worked'];
+            }
+            return strcmp($a['worker_name'], $b['worker_name']);
+        });
 
         $workLogsFormatted = $this->project->workLogs
             ->sortByDesc('work_date')
@@ -83,7 +109,6 @@ class ProjectDetailViewModel extends ViewModel
                 'work_date' => $log->work_date?->toDateString(),
                 'worker_code' => $log->worker?->worker_code ?? '—',
                 'worker_name' => $log->worker?->name ?? 'Unknown',
-                'trade_name' => $log->worker?->trade?->name ?? '—',
                 'attendance_state' => $log->attendance_state,
                 'days' => (float)$log->days,
                 'hours' => (float)$log->hours,
