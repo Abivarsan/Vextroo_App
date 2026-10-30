@@ -79,25 +79,13 @@ export default function Authenticated({
                                 <ApplicationLogo variant="compact" />
                             </Link>
 
-                            {/* 5 Core Desktop Nav Pillars */}
+                            {/* 3 Core Desktop Nav Pillars */}
                             <div className="hidden items-center space-x-1.5 lg:flex">
                                 <NavLink
                                     href={route('dashboard')}
                                     active={route().current('dashboard')}
                                 >
                                     Dashboard
-                                </NavLink>
-                                <NavLink
-                                    href={route('projects.index')}
-                                    active={route().current('projects.*')}
-                                >
-                                    Projects
-                                </NavLink>
-                                <NavLink
-                                    href={route('expenses.index')}
-                                    active={route().current('expenses.*')}
-                                >
-                                    Expenses
                                 </NavLink>
                                 <NavLink
                                     href={route('workforce.index')}
@@ -459,22 +447,6 @@ export default function Authenticated({
                                 onClick={() => setShowingMobileDrawer(false)}
                             >
                                 Dashboard
-                            </ResponsiveNavLink>
-                            <ResponsiveNavLink
-                                href={route('projects.index')}
-                                active={route().current('projects.*')}
-                                icon={FolderKanban}
-                                onClick={() => setShowingMobileDrawer(false)}
-                            >
-                                Projects
-                            </ResponsiveNavLink>
-                            <ResponsiveNavLink
-                                href={route('expenses.index')}
-                                active={route().current('expenses.*')}
-                                icon={Receipt}
-                                onClick={() => setShowingMobileDrawer(false)}
-                            >
-                                Expenses
                             </ResponsiveNavLink>
                         </div>
                     </div>

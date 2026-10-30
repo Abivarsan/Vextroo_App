@@ -27,6 +27,23 @@ class StoreProjectRequest extends FormRequest
             'priority' => ['required', 'string', 'in:Low,Medium,High'],
             'internal_contact' => ['nullable', 'string', 'max:150'],
             'description' => ['nullable', 'string'],
+            'workers' => ['nullable', 'array'],
+            'workers.*.mode' => ['required_with:workers', 'string', 'in:existing,new'],
+            'workers.*.worker_id' => ['required_if:workers.*.mode,existing', 'nullable', 'exists:workers,id'],
+            'workers.*.name' => [
+                'required_if:workers.*.mode,new',
+                'nullable',
+                'string',
+                'max:255',
+                'distinct',
+                function ($attribute, $value, $fail) {
+                    if ($value && \App\Models\Worker::whereRaw('LOWER(name) = ?', [strtolower(trim($value))])->exists()) {
+                        $fail("A worker named '{$value}' already exists. Please select them from existing workers instead.");
+                    }
+                },
+            ],
+            'workers.*.rate_amount' => ['required_with:workers', 'numeric', 'min:0'],
+            'workers.*.rate_type' => ['nullable', 'string', 'in:Daily,Hourly,Monthly'],
         ];
     }
 }

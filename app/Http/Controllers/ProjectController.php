@@ -18,6 +18,7 @@ use App\Models\ExpenseCategory;
 use App\Models\Project;
 use App\Models\ProjectBudget;
 use App\Models\ProjectTask;
+use App\Models\Worker;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -76,6 +77,18 @@ class ProjectController extends Controller
     {
         $clients = Client::where('status', 'active')->select('id', 'name', 'client_code')->get();
         $categories = ExpenseCategory::where('status', 'active')->select('id', 'name')->get();
+        $workers = Worker::where('status', 'active')
+            ->with(['wageRates' => fn($q) => $q->whereNull('project_override_id')->latest('valid_from')])
+            ->orderBy('name')
+            ->get()
+            ->map(fn($w) => [
+                'id' => $w->id,
+                'worker_code' => $w->worker_code,
+                'name' => $w->name,
+                'contact' => $w->contact,
+                'rate_amount' => $w->wageRates->first() ? (float)$w->wageRates->first()->rate_amount : 0.0,
+                'rate_type' => $w->wageRates->first() ? $w->wageRates->first()->rate_type : 'Daily',
+            ]);
 
         $nextNum = Project::withTrashed()->count() + 1;
         $suggestedCode = 'PRJ-' . str_pad((string)$nextNum, 4, '0', STR_PAD_LEFT);
@@ -83,6 +96,7 @@ class ProjectController extends Controller
         return Inertia::render('Projects/Create', [
             'clients' => $clients,
             'categories' => $categories,
+            'workers' => $workers,
             'suggestedCode' => $suggestedCode,
         ]);
     }

@@ -1,8 +1,8 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import ProjectCard, { ProjectCardData } from '@/Components/ProjectCard';
 import { Head, Link, router } from '@inertiajs/react';
-import { useState } from 'react';
-import { FolderKanban, Plus, Search, SlidersHorizontal } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { FolderKanban, Plus, Search, X } from 'lucide-react';
 
 interface ProjectItem extends ProjectCardData {
     priority?: string;
@@ -29,18 +29,48 @@ export default function Index({ projects, clients, filters }: Props) {
     const [status, setStatus] = useState(filters.status || '');
     const [clientId, setClientId] = useState(filters.client_id || '');
 
-    const handleFilter = (e: React.FormEvent) => {
-        e.preventDefault();
+    const triggerFilter = (searchVal: string, statusVal: string, clientVal: string) => {
         router.get(
             route('projects.index'),
             {
-                search: search || undefined,
-                status: status || undefined,
-                client_id: clientId || undefined,
+                search: searchVal || undefined,
+                status: statusVal || undefined,
+                client_id: clientVal || undefined,
             },
-            { preserveState: true }
+            { preserveState: true, preserveScroll: true, replace: true }
         );
     };
+
+    const handleStatusChange = (newStatus: string) => {
+        setStatus(newStatus);
+        triggerFilter(search, newStatus, clientId);
+    };
+
+    const handleClientChange = (newClientId: string) => {
+        setClientId(newClientId);
+        triggerFilter(search, status, newClientId);
+    };
+
+    useEffect(() => {
+        if (search === (filters.search || '')) {
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            triggerFilter(search, status, clientId);
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [search]);
+
+    const handleClearFilters = () => {
+        setSearch('');
+        setStatus('');
+        setClientId('');
+        triggerFilter('', '', '');
+    };
+
+    const hasActiveFilters = Boolean(search || status || clientId);
 
     return (
         <AuthenticatedLayout
@@ -72,11 +102,8 @@ export default function Index({ projects, clients, filters }: Props) {
             <Head title="Projects Directory" />
 
             <div className="space-y-6 animate-fade-in">
-                {/* Search & Filter Toolbar */}
-                <form
-                    onSubmit={handleFilter}
-                    className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#D1D1D1] shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center"
-                >
+                {/* Search & Filter Toolbar: Automatic without Apply button */}
+                <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#D1D1D1] shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center">
                     <div className="relative flex-1">
                         <Search className="w-4 h-4 text-[#888888] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
@@ -88,10 +115,10 @@ export default function Index({ projects, clients, filters }: Props) {
                         />
                     </div>
 
-                    <div className="flex flex-wrap sm:flex-nowrap gap-3">
+                    <div className="flex flex-wrap sm:flex-nowrap gap-3 items-center">
                         <select
                             value={status}
-                            onChange={(e) => setStatus(e.target.value)}
+                            onChange={(e) => handleStatusChange(e.target.value)}
                             className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial"
                         >
                             <option value="">All Statuses</option>
@@ -107,7 +134,7 @@ export default function Index({ projects, clients, filters }: Props) {
 
                         <select
                             value={clientId}
-                            onChange={(e) => setClientId(e.target.value)}
+                            onChange={(e) => handleClientChange(e.target.value)}
                             className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial max-w-[200px]"
                         >
                             <option value="">All Clients</option>
@@ -118,15 +145,19 @@ export default function Index({ projects, clients, filters }: Props) {
                             ))}
                         </select>
 
-                        <button
-                            type="submit"
-                            className="inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95"
-                        >
-                            <SlidersHorizontal className="w-4 h-4 text-[#666666]" />
-                            Apply
-                        </button>
+                        {hasActiveFilters && (
+                            <button
+                                type="button"
+                                onClick={handleClearFilters}
+                                className="inline-flex items-center gap-1 text-xs font-bold text-[#DF0A14] hover:text-[#B80810] px-2 py-1.5 transition rounded-lg hover:bg-[#DF0A14]/10"
+                                title="Reset all filters"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                                Clear
+                            </button>
+                        )}
                     </div>
-                </form>
+                </div>
 
                 {/* Unified Responsive Project Card Grid across all screen sizes */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">

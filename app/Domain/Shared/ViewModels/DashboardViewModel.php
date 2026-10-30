@@ -3,14 +3,22 @@
 namespace App\Domain\Shared\ViewModels;
 
 use App\Domain\Shared\Helpers\CurrencyMath;
+use App\Models\Client;
 use App\Models\Expense;
 use App\Models\PayrollPeriod;
 use App\Models\Project;
 use App\Models\ProjectTask;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class DashboardViewModel extends ViewModel
 {
+    protected ?Request $request;
+
+    public function __construct(?Request $request = null)
+    {
+        $this->request = $request;
+    }
     public function metrics(): array
     {
         $projects = Project::with(['variations', 'expenseAllocations.expense', 'payrollAllocations', 'receipts'])->get();
@@ -44,11 +52,49 @@ class DashboardViewModel extends ViewModel
         ];
     }
 
-    public function activeProjects(): array
+    public function clients(): array
     {
-        return Project::with(['client', 'variations', 'expenseAllocations.expense', 'payrollAllocations', 'receipts'])
-            ->whereIn('status', ['Active', 'Approved'])
-            ->latest()
+        return Client::where('status', 'active')
+            ->select('id', 'name')
+            ->orderBy('name')
+            ->get()
+            ->toArray();
+    }
+
+    public function filters(): array
+    {
+        return [
+            'status' => $this->request?->query('status', '') ?? '',
+            'client_id' => $this->request?->query('client_id', '') ?? '',
+            'search' => $this->request?->query('search', '') ?? '',
+        ];
+    }
+
+    public function projects(): array
+    {
+        $query = Project::with(['client', 'variations', 'expenseAllocations.expense', 'payrollAllocations', 'receipts']);
+
+        if ($this->request?->filled('status')) {
+            $query->where('status', $this->request->query('status'));
+        }
+
+        if ($this->request?->filled('client_id')) {
+            $query->where('client_id', $this->request->query('client_id'));
+        }
+
+        if ($this->request?->filled('search')) {
+            $search = $this->request->query('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('project_code', 'like', "%{$search}%")
+                  ->orWhere('site_address', 'like', "%{$search}%")
+                  ->orWhereHas('client', function ($cq) use ($search) {
+                      $cq->where('name', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        return $query->latest()
             ->get()
             ->map(function ($p) {
                 $rcv = $p->revised_contract_value;
@@ -70,6 +116,11 @@ class DashboardViewModel extends ViewModel
                 ];
             })
             ->toArray();
+    }
+
+    public function activeProjects(): array
+    {
+        return $this->projects();
     }
 
     public function recentProjects(): array

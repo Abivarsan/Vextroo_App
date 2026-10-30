@@ -85,6 +85,18 @@ class Project extends Model
         return $this->hasMany(ClientReceipt::class);
     }
 
+    public function workerAssignments(): HasMany
+    {
+        return $this->hasMany(WorkerAssignment::class);
+    }
+
+    public function assignedWorkers(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Worker::class, 'worker_assignments')
+            ->withPivot('start_date', 'end_date', 'work_type')
+            ->withTimestamps();
+    }
+
     /**
      * Revised Contract Value (RCV)
      * Original approved contract amount + approved positive variations - approved negative variations.
