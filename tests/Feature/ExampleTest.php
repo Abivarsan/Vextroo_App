@@ -7,12 +7,13 @@ use Tests\TestCase;
 class ExampleTest extends TestCase
 {
     /**
-     * Root redirects unauthenticated visitors to login.
+     * Root directly renders the login screen for unauthenticated visitors.
      */
-    public function test_root_redirects_to_login(): void
+    public function test_root_renders_login_screen(): void
     {
         $response = $this->get('/');
 
-        $response->assertRedirect('/login');
+        $response->assertStatus(200);
+        $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page->component('Auth/Login'));
     }
 }

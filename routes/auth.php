@@ -16,8 +16,16 @@ Route::middleware('guest')->group(function () {
     // Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
     // Route::post('register', [RegisteredUserController::class, 'store']);
 
-    Route::get('login', [AuthenticatedSessionController::class, 'create'])
+    // Root URL directly serves the login screen (no /login in URL)
+    Route::get('/', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
+
+    Route::post('/', [AuthenticatedSessionController::class, 'store']);
+
+    // Legacy redirect so /login redirects to root and never lingers in URL
+    Route::get('login', function () {
+        return redirect()->route('login');
+    });
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 

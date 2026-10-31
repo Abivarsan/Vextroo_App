@@ -12,16 +12,24 @@ class AuthenticationTest extends TestCase
 
     public function test_login_screen_can_be_rendered(): void
     {
-        $response = $this->get('/login');
+        $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page->component('Auth/Login'));
+    }
+
+    public function test_legacy_login_path_redirects_to_root(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertRedirect('/');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
     {
         $user = User::factory()->create();
 
-        $response = $this->post('/login', [
+        $response = $this->post('/', [
             'email' => $user->email,
             'password' => 'password',
         ]);

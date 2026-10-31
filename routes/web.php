@@ -12,10 +12,6 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\WorkforceController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect()->route('login');
-});
-
 Route::get('/welcome', function () {
     return Inertia\Inertia::render('Welcome');
 })->name('welcome');
