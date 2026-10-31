@@ -1,5 +1,7 @@
+import Dropdown from '@/Components/Dropdown';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, router } from '@inertiajs/react';
+import { ChevronDown, Download, FileSpreadsheet, FileText } from 'lucide-react';
 import { useState } from 'react';
 
 interface Column {
@@ -81,7 +83,14 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
         );
     };
 
-    const exportUrl = route('reports.export', {
+    const csvExportUrl = route('reports.export', {
+        code: selectedCode,
+        project_id: selectedProject || undefined,
+        start_date: startDate,
+        end_date: endDate,
+    });
+
+    const pdfExportUrl = route('reports.export-pdf', {
         code: selectedCode,
         project_id: selectedProject || undefined,
         start_date: startDate,
@@ -103,21 +112,37 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                         <h1 className="text-xl font-bold text-[#161616] tracking-tight">{reportData.title || activeReportMeta.name}</h1>
                         <p className="text-sm text-[#666666]">{activeReportMeta.desc}</p>
                     </div>
-                    <div className="flex items-center space-x-2">
-                        <button
-                            onClick={() => window.print()}
-                            className="bg-[#FFFFFF] hover:bg-[#F5F5F5] border border-[#D1D1D1] text-[#161616] text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition-colors"
-                        >
-                            Print Report
-                        </button>
-                        <a
-                            href={exportUrl}
-                            className="bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-lg shadow-sm flex items-center space-x-1.5 transition-colors"
-                            download
-                        >
-                            <span>Download CSV</span>
-                            <span className="text-xs">&darr;</span>
-                        </a>
+                    <div className="flex items-center space-x-2 relative z-30">
+                        <Dropdown>
+                            <Dropdown.Trigger>
+                                <button
+                                    type="button"
+                                    className="inline-flex items-center gap-2 rounded-lg bg-[#161616] hover:bg-[#2A2A2A] text-[#FFFFFF] px-4 py-2.5 text-sm font-bold shadow-sm transition-all active:scale-[0.98]"
+                                >
+                                    <Download className="w-4 h-4 text-[#FFFFFF]" />
+                                    <span>Download Report</span>
+                                    <ChevronDown className="w-4 h-4 text-[#A0A0A0]" />
+                                </button>
+                            </Dropdown.Trigger>
+                            <Dropdown.Content align="right" width="52">
+                                <a
+                                    href={csvExportUrl}
+                                    download
+                                    className="flex items-center space-x-2.5 px-4 py-2.5 text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition-colors"
+                                >
+                                    <FileSpreadsheet className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
+                                    <span>Download as CSV</span>
+                                </a>
+                                <a
+                                    href={pdfExportUrl}
+                                    download
+                                    className="flex items-center space-x-2.5 px-4 py-2.5 text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition-colors"
+                                >
+                                    <FileText className="w-4.5 h-4.5 text-[#DF0A14] shrink-0" />
+                                    <span>Download as PDF</span>
+                                </a>
+                            </Dropdown.Content>
+                        </Dropdown>
                     </div>
                 </div>
             }
