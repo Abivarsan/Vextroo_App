@@ -212,7 +212,7 @@ export default function Dashboard({
                 {/* Grid: Filtered Projects as cards */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                     {projectsList.map((project) => (
-                        <ProjectCard key={project.id} project={project} />
+                        <ProjectCard key={project.id} project={project} variant="dashboard" />
                     ))}
                 </div>
 

@@ -53,6 +53,7 @@ class ProjectController extends Controller
                 'project_code' => $p->project_code,
                 'title' => $p->title,
                 'client' => $p->client ? ['id' => $p->client->id, 'name' => $p->client->name] : null,
+                'site_address' => $p->site_address,
                 'status' => $p->status,
                 'priority' => $p->priority,
                 'progress_percent' => $p->progress_percent,
