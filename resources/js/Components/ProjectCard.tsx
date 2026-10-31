@@ -41,12 +41,12 @@ export default function ProjectCard({ project, className = '' }: Props) {
     return (
         <Link
             href={route('projects.show', project.id)}
-            className={`group relative flex flex-col justify-between rounded-2xl bg-[#FFFFFF] border border-[#D1D1D1] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-[#DF0A14] hover:-translate-y-1 transition-all duration-200 card-interactive cursor-pointer overflow-hidden ${className}`}
+            className={`group relative flex flex-col justify-between rounded-2xl bg-[#FFFFFF] border border-[#D1D1D1] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-[#888888] hover:-translate-y-1 transition-all duration-200 card-interactive cursor-pointer overflow-hidden ${className}`}
         >
             {/* Top Row: Code & Status */}
             <div>
                 <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold tracking-wide">
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold tracking-wide">
                         {project.project_code}
                     </span>
                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${getStatusBadge(project.status)}`}>
@@ -59,7 +59,7 @@ export default function ProjectCard({ project, className = '' }: Props) {
 
                 {/* Title & Client */}
                 <div className="mt-3">
-                    <h3 className="font-extrabold text-base sm:text-lg text-[#161616] group-hover:text-[#DF0A14] transition-colors line-clamp-2 leading-snug">
+                    <h3 className="font-extrabold text-base sm:text-lg text-[#161616] group-hover:text-black transition-colors line-clamp-2 leading-snug">
                         {project.title}
                     </h3>
                     {clientName && (
@@ -78,7 +78,7 @@ export default function ProjectCard({ project, className = '' }: Props) {
                     </div>
                     <div className="w-full bg-[#E5E5E5] rounded-full h-2 overflow-hidden border border-[#D1D1D1]">
                         <div
-                            className="bg-gradient-to-r from-[#DF0A14] to-red-500 h-full rounded-full transition-all duration-300"
+                            className="bg-blue-600 h-full rounded-full transition-all duration-300"
                             style={{ width: `${project.progress_percent}%` }}
                         />
                     </div>
@@ -125,7 +125,7 @@ export default function ProjectCard({ project, className = '' }: Props) {
                 <span className="text-[11px] font-semibold text-[#888888] uppercase tracking-wider">
                     Site 360°
                 </span>
-                <span className="inline-flex items-center gap-1 font-bold text-[#DF0A14] group-hover:underline">
+                <span className="inline-flex items-center gap-1 font-bold text-[#161616] group-hover:underline">
                     View Project <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
             </div>

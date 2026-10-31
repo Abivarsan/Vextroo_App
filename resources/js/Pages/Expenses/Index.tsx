@@ -99,7 +99,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search code, invoice #, vendor..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-10 pr-4 py-2.5 text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] transition"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-10 pr-4 py-2.5 text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                     </div>
 
@@ -107,7 +107,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         <select
                             value={state}
                             onChange={(e) => setState(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial"
                         >
                             <option value="">All States</option>
                             <option value="Draft">Draft</option>
@@ -118,7 +118,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         <select
                             value={vendorId}
                             onChange={(e) => setVendorId(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial max-w-[180px]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial max-w-[180px]"
                         >
                             <option value="">All Vendors</option>
                             {vendors.map((v) => (
@@ -129,7 +129,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         <select
                             value={projectId}
                             onChange={(e) => setProjectId(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial max-w-[180px]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial max-w-[180px]"
                         >
                             <option value="">All Projects</option>
                             {projects.map((p) => (
@@ -156,7 +156,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         >
                             <div className="flex items-start justify-between gap-2">
                                 <div>
-                                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
+                                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold">
                                         {e.expense_code}
                                     </span>
                                     <h3 className="font-bold text-base text-[#161616] mt-1.5">
@@ -195,7 +195,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                                 className="w-full inline-flex items-center justify-center gap-2 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] text-xs font-bold py-2.5 rounded-xl transition active:scale-98 shadow-sm"
                             >
                                 <span>Inspect Voucher</span>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#DF0A14]" />
+                                <ArrowRight className="w-3.5 h-3.5 text-[#161616]" />
                             </Link>
                         </div>
                     ))}
@@ -227,7 +227,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                             <tbody className="divide-y divide-[#E5E5E5]">
                                 {expenses.data.map((e) => (
                                     <tr key={e.id} className="hover:bg-[#F9F9F9] transition-colors group">
-                                        <td className="px-5 py-3.5 font-mono text-xs font-bold text-[#DF0A14]">
+                                        <td className="px-5 py-3.5 font-mono text-xs font-bold text-[#161616]">
                                             <Link href={route('expenses.show', e.id)} className="hover:underline">
                                                 {e.expense_code}
                                             </Link>
@@ -256,7 +256,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                                         <td className="px-5 py-3.5 text-center">
                                             <Link
                                                 href={route('expenses.show', e.id)}
-                                                className="inline-flex items-center gap-1 text-xs font-bold text-[#DF0A14] hover:text-[#B80810] transition-colors px-2.5 py-1 rounded-lg hover:bg-[#DF0A14]/10"
+                                                className="inline-flex items-center gap-1 text-xs font-bold text-[#161616] hover:text-black transition-colors px-2.5 py-1 rounded-lg hover:bg-[#EBEBEB]"
                                             >
                                                 <span>View</span>
                                                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -284,7 +284,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                                     href={link.url || '#'}
                                     className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                                         link.active
-                                            ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm shadow-[#DF0A14]/30'
+                                            ? 'bg-[#161616] text-[#FFFFFF] shadow-sm'
                                             : 'text-[#161616] hover:bg-[#E5E5E5] border border-[#D1D1D1]'
                                     } ${!link.url ? 'opacity-30 cursor-not-allowed pointer-events-none' : ''}`}
                                     dangerouslySetInnerHTML={{ __html: link.label }}

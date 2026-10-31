@@ -146,7 +146,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                             ) : (
                                 invoices.data.map((inv) => (
                                     <tr key={inv.id} className="hover:bg-[#F9F9F9] transition-colors">
-                                        <td className="px-4 py-3 font-mono font-bold text-[#DF0A14] whitespace-nowrap">
+                                        <td className="px-4 py-3 font-mono font-bold text-[#161616] whitespace-nowrap">
                                             {inv.invoice_number}
                                         </td>
                                         <td className="px-4 py-3">
@@ -199,7 +199,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                 href={link.url || '#'}
                                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                                     link.active
-                                        ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm'
+                                        ? 'bg-[#161616] text-[#FFFFFF] shadow-sm'
                                         : link.url
                                         ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#E5E5E5] border border-[#D1D1D1]'
                                         : 'text-[#888888] pointer-events-none'
@@ -233,7 +233,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                 <select
                                     value={data.project_id}
                                     onChange={(e) => setData('project_id', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 >
                                     <option value="" className="text-[#888888]">-- Select project --</option>
@@ -256,7 +256,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                         value={data.invoice_number}
                                         onChange={(e) => setData('invoice_number', e.target.value)}
                                         placeholder="INV-00001"
-                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.invoice_number && <p className="text-xs text-[#DF0A14] mt-1">{errors.invoice_number}</p>}
@@ -272,7 +272,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                         value={data.amount}
                                         onChange={(e) => setData('amount', e.target.value)}
                                         placeholder="e.g. 5000.00"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.amount && <p className="text-xs text-[#DF0A14] mt-1">{errors.amount}</p>}
@@ -288,7 +288,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                         type="date"
                                         value={data.issue_date}
                                         onChange={(e) => setData('issue_date', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.issue_date && <p className="text-xs text-[#DF0A14] mt-1">{errors.issue_date}</p>}
@@ -301,7 +301,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                         type="date"
                                         value={data.due_date}
                                         onChange={(e) => setData('due_date', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.due_date && <p className="text-xs text-[#DF0A14] mt-1">{errors.due_date}</p>}
                                 </div>
@@ -316,7 +316,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. Milestone 2 Foundation completion certified billing."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>

@@ -169,7 +169,7 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                     setDate(e.target.value);
                                     handleDateOrProjectChange(e.target.value, projectId);
                                 }}
-                                className="w-full sm:w-auto bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3"
+                                className="w-full sm:w-auto bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                             />
                         </div>
 
@@ -181,7 +181,7 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                     setProjectId(e.target.value);
                                     handleDateOrProjectChange(date, e.target.value);
                                 }}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                             >
                                 <option value="">Select Project</option>
                                 {projects.map((p) => (
@@ -237,7 +237,7 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                     const row = grid[w.id] || { state: 'Present', hours: 8, ot: 0, notes: '' };
                                     return (
                                         <tr key={w.id} className="hover:bg-[#F9F9F9] transition-colors">
-                                            <td className="px-4 py-3 font-mono font-bold text-[#DF0A14]">{w.worker_code}</td>
+                                            <td className="px-4 py-3 font-mono font-bold text-[#161616]">{w.worker_code}</td>
                                             <td className="px-4 py-3 font-semibold text-[#161616]">{w.name}</td>
                                             <td className="px-4 py-3 text-center">
                                                 <div className="inline-flex items-center rounded-xl bg-[#F5F5F5] p-1 border border-[#E0E0E0] gap-1">
@@ -284,7 +284,7 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                                     max="24"
                                                     value={row.hours}
                                                     onChange={(e) => updateGridWorker(w.id, 'hours', parseFloat(e.target.value) || 0)}
-                                                    className="w-20 text-center bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-semibold py-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                                    className="w-20 text-center bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-semibold py-1 focus:ring-[#161616] focus:border-[#161616]"
                                                 />
                                             </td>
                                             <td className="px-4 py-3 text-center">
@@ -295,7 +295,7 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                                     max="12"
                                                     value={row.ot}
                                                     onChange={(e) => updateGridWorker(w.id, 'ot', parseFloat(e.target.value) || 0)}
-                                                    className="w-20 text-center bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-semibold py-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                                    className="w-20 text-center bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-semibold py-1 focus:ring-[#161616] focus:border-[#161616]"
                                                 />
                                             </td>
                                             <td className="px-4 py-3">
@@ -304,7 +304,7 @@ export default function Attendance({ selectedDate, selectedProjectId, projects, 
                                                     placeholder="Remarks..."
                                                     value={row.notes}
                                                     onChange={(e) => updateGridWorker(w.id, 'notes', e.target.value)}
-                                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-xs py-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-xs py-1 focus:ring-[#161616] focus:border-[#161616]"
                                                 />
                                             </td>
                                         </tr>

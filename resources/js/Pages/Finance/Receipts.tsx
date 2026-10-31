@@ -242,7 +242,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                 href={link.url || '#'}
                                 className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                                     link.active
-                                        ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm'
+                                        ? 'bg-[#161616] text-[#FFFFFF] shadow-sm'
                                         : link.url
                                         ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#E5E5E5] border border-[#D1D1D1]'
                                         : 'text-[#888888] pointer-events-none'
@@ -279,7 +279,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                         setData('project_id', e.target.value);
                                         setData('invoice_id', '');
                                     }}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 >
                                     <option value="" className="text-[#888888]">-- Choose Project --</option>
@@ -299,7 +299,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                 <select
                                     value={data.invoice_id}
                                     onChange={(e) => setData('invoice_id', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 >
                                     <option value="" className="text-[#888888]">-- None (Direct / Unallocated Project Advance) --</option>
                                     {availableInvoices.map((inv) => (
@@ -320,7 +320,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                         type="date"
                                         value={data.receipt_date}
                                         onChange={(e) => setData('receipt_date', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.receipt_date && <p className="text-xs text-[#DF0A14] mt-1">{errors.receipt_date}</p>}
@@ -336,7 +336,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                         value={data.amount}
                                         onChange={(e) => setData('amount', e.target.value)}
                                         placeholder="e.g. 2500.00"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.amount && <p className="text-xs text-[#DF0A14] mt-1">{errors.amount}</p>}
@@ -351,7 +351,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                     <select
                                         value={data.method}
                                         onChange={(e) => setData('method', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     >
                                         <option value="Bank Transfer">Bank Transfer (SLIPS/CEFT)</option>
@@ -368,7 +368,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                         value={data.reference}
                                         onChange={(e) => setData('reference', e.target.value)}
                                         placeholder="e.g. TRF-99210 or CHQ-00123"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.reference && <p className="text-xs text-[#DF0A14] mt-1">{errors.reference}</p>}
                                 </div>
@@ -383,7 +383,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. Settled in full against milestone certificate #1."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>
@@ -428,7 +428,7 @@ export default function Receipts({ receipts, projects }: Props) {
                                     value={voidForm.data.void_reason}
                                     onChange={(e) => voidForm.setData('void_reason', e.target.value)}
                                     placeholder="e.g. Cheque bounced / Payment credited to wrong client."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                                 {voidForm.errors.void_reason && (

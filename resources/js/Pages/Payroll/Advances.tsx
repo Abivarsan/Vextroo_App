@@ -66,7 +66,7 @@ export default function Advances({ advances, workers }: Props) {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                         <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
-                            <Link href={route('payroll.index')} className="hover:text-[#DF0A14] transition-colors">Payroll</Link>
+                            <Link href={route('payroll.index')} className="hover:text-[#161616] transition-colors">Payroll</Link>
                             <span>/</span>
                             <span className="text-[#161616] font-medium">Advances Ledger</span>
                         </div>
@@ -147,7 +147,7 @@ export default function Advances({ advances, workers }: Props) {
                                         </td>
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <div className="font-semibold text-[#161616]">{a.worker_name}</div>
-                                            <div className="text-xs text-[#DF0A14] font-mono font-medium">{a.worker_code}</div>
+                                            <div className="text-xs text-[#161616] font-mono font-medium">{a.worker_code}</div>
                                         </td>
                                         <td className="px-4 py-3 text-[#666666] whitespace-nowrap">
                                             {a.trade || '—'}
@@ -194,7 +194,7 @@ export default function Advances({ advances, workers }: Props) {
                                 href={link.url || '#'}
                                 className={`px-3 py-1 text-sm rounded ${
                                     link.active
-                                        ? 'bg-[#DF0A14] text-[#FFFFFF] font-bold'
+                                        ? 'bg-[#161616] text-[#FFFFFF] font-bold'
                                         : link.url
                                         ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1]'
                                         : 'text-[#888888] pointer-events-none'
@@ -228,7 +228,7 @@ export default function Advances({ advances, workers }: Props) {
                                 <select
                                     value={data.worker_id}
                                     onChange={(e) => setData('worker_id', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 >
                                     <option value="" className="text-[#888888]">-- Choose active worker --</option>
@@ -250,7 +250,7 @@ export default function Advances({ advances, workers }: Props) {
                                         type="date"
                                         value={data.advance_date}
                                         onChange={(e) => setData('advance_date', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.advance_date && <p className="text-xs text-[#DF0A14] mt-1">{errors.advance_date}</p>}
@@ -266,7 +266,7 @@ export default function Advances({ advances, workers }: Props) {
                                         value={data.amount}
                                         onChange={(e) => setData('amount', e.target.value)}
                                         placeholder="e.g. 150.00"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.amount && <p className="text-xs text-[#DF0A14] mt-1">{errors.amount}</p>}
@@ -282,7 +282,7 @@ export default function Advances({ advances, workers }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. Emergency family medical advance, cash handed on site."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>

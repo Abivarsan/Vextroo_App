@@ -37,7 +37,7 @@ export default function OverviewTab({ project }: Props) {
                             <select
                                 value={statusForm.data.status}
                                 onChange={(e) => statusForm.setData('status', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
                             >
                                 <option value="Draft">Draft</option>
                                 <option value="Quoted">Quoted</option>
@@ -60,7 +60,7 @@ export default function OverviewTab({ project }: Props) {
                                 max="100"
                                 value={statusForm.data.progress_percent}
                                 onChange={(e) => statusForm.setData('progress_percent', parseInt(e.target.value, 10))}
-                                className="w-full mt-2 accent-[#DF0A14] cursor-pointer"
+                                className="w-full mt-2 accent-[#161616] cursor-pointer"
                             />
                         </div>
 
@@ -70,7 +70,7 @@ export default function OverviewTab({ project }: Props) {
                                 type="date"
                                 value={statusForm.data.planned_start_date}
                                 onChange={(e) => statusForm.setData('planned_start_date', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -80,7 +80,7 @@ export default function OverviewTab({ project }: Props) {
                                 type="date"
                                 value={statusForm.data.planned_end_date}
                                 onChange={(e) => statusForm.setData('planned_end_date', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -90,7 +90,7 @@ export default function OverviewTab({ project }: Props) {
                                 type="text"
                                 value={statusForm.data.internal_contact}
                                 onChange={(e) => statusForm.setData('internal_contact', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -100,7 +100,7 @@ export default function OverviewTab({ project }: Props) {
                                 type="text"
                                 value={statusForm.data.site_address}
                                 onChange={(e) => statusForm.setData('site_address', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -110,7 +110,7 @@ export default function OverviewTab({ project }: Props) {
                                 rows={3}
                                 value={statusForm.data.description}
                                 onChange={(e) => statusForm.setData('description', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
                     </div>

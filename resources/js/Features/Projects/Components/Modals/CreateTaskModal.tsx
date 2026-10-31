@@ -54,7 +54,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                             placeholder="e.g. Foundation Inspection, Phase 1 Handover"
                             value={createTaskForm.data.name}
                             onChange={(e) => createTaskForm.setData('name', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#161616] focus:ring-[#161616]"
                         />
                     </div>
 
@@ -67,7 +67,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                                 type="date"
                                 value={createTaskForm.data.due_date}
                                 onChange={(e) => createTaskForm.setData('due_date', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#161616] focus:ring-[#161616]"
                             />
                         </div>
                         <div>
@@ -78,7 +78,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                                 <select
                                     value={createTaskForm.data.assignee}
                                     onChange={(e) => createTaskForm.setData('assignee', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#161616] focus:ring-[#161616]"
                                 >
                                     <option value="">Unassigned</option>
                                     {staffUsers.map((u) => (
@@ -93,7 +93,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                                     placeholder="Assignee name"
                                     value={createTaskForm.data.assignee}
                                     onChange={(e) => createTaskForm.setData('assignee', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#161616] focus:ring-[#161616]"
                                 />
                             )}
                         </div>
@@ -114,7 +114,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                                         progress_percent: newStatus === 'Completed' ? 100 : createTaskForm.data.progress_percent,
                                     });
                                 }}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:border-[#161616] focus:ring-[#161616]"
                             >
                                 <option value="Pending">Pending</option>
                                 <option value="In Progress">In Progress</option>
@@ -126,7 +126,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                                 <label className="text-xs font-bold uppercase text-[#161616] tracking-wider">
                                     Progress
                                 </label>
-                                <span className="text-xs font-black text-[#DF0A14]">
+                                <span className="text-xs font-black text-[#161616]">
                                     {createTaskForm.data.progress_percent}%
                                 </span>
                             </div>
@@ -144,7 +144,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                                         status: val === 100 ? 'Completed' : (val > 0 && createTaskForm.data.status === 'Pending' ? 'In Progress' : createTaskForm.data.status),
                                     });
                                 }}
-                                className="w-full accent-[#DF0A14] cursor-pointer"
+                                className="w-full accent-[#161616] cursor-pointer"
                             />
                         </div>
                     </div>
@@ -158,7 +158,7 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
                             placeholder="Add task notes, milestone criteria, or initial progress remarks..."
                             value={createTaskForm.data.description}
                             onChange={(e) => createTaskForm.setData('description', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#DF0A14] focus:ring-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:border-[#161616] focus:ring-[#161616]"
                         />
                     </div>
 

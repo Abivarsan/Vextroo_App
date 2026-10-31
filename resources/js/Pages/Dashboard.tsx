@@ -149,7 +149,7 @@ export default function Dashboard({
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search code, title, client, or site address..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-10 pr-4 py-2.5 text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] transition"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-10 pr-4 py-2.5 text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                     </div>
 
@@ -157,7 +157,7 @@ export default function Dashboard({
                         <select
                             value={status}
                             onChange={(e) => handleStatusChange(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial"
                         >
                             <option value="">All Statuses</option>
                             <option value="Draft">Draft</option>
@@ -173,7 +173,7 @@ export default function Dashboard({
                         <select
                             value={clientId}
                             onChange={(e) => handleClientChange(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] flex-1 sm:flex-initial max-w-[200px]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial max-w-[200px]"
                         >
                             <option value="">All Clients</option>
                             {clients.map((c) => (
@@ -187,7 +187,7 @@ export default function Dashboard({
                             <button
                                 type="button"
                                 onClick={handleClearFilters}
-                                className="inline-flex items-center gap-1 text-xs font-bold text-[#DF0A14] hover:text-[#B80810] px-2 py-1.5 transition rounded-lg hover:bg-[#DF0A14]/10"
+                                className="inline-flex items-center gap-1 text-xs font-bold text-[#161616] hover:text-black px-2 py-1.5 transition rounded-lg hover:bg-[#EBEBEB]"
                                 title="Reset all filters"
                             >
                                 <X className="w-3.5 h-3.5" />

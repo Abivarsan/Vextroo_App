@@ -20,7 +20,7 @@ body {
 
 /* Ambient Subtle Radial Glow Effect */
 .bg-ambient-radial {
-    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(223, 10, 20, 0.06), rgba(224, 224, 224, 0));
+    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 0, 0, 0.03), rgba(224, 224, 224, 0));
 }
 
 /* Custom modern scrollbar */
@@ -36,7 +36,7 @@ body {
     border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #DF0A14;
+    background: #666666;
 }
 
 /* Interactive Card Hover Elevate */
@@ -45,7 +45,7 @@ body {
 }
 .card-interactive:hover {
     transform: translateY(-2px);
-    border-color: rgba(223, 10, 20, 0.4);
+    border-color: #B0B0B0;
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
 }
 

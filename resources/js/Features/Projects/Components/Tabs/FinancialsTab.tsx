@@ -22,7 +22,7 @@ export default function FinancialsTab({ project }: Props) {
                     </tr>
                     <tr>
                         <td className="py-3 text-[#666666]">Approved Variations (Change Orders)</td>
-                        <td className="py-3 text-right font-medium text-[#DF0A14]">
+                        <td className="py-3 text-right font-medium text-[#161616]">
                             + {formatCurrency(approvedVariationsTotal)}
                         </td>
                     </tr>

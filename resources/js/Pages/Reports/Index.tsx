@@ -137,16 +137,16 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                 onClick={() => handleReportSelect(rep.code)}
                                 className={`p-2.5 rounded-lg border text-left transition-all ${
                                     rep.code === reportCode
-                                        ? 'bg-red-50/70 border-[#DF0A14] text-[#161616] ring-2 ring-[#DF0A14]/20'
+                                        ? 'bg-[#161616] border-[#161616] text-[#FFFFFF] shadow-sm'
                                         : 'bg-[#FFFFFF] border-[#D1D1D1] text-[#161616] hover:bg-[#F5F5F5]'
                                 }`}
                             >
                                 <div className="flex items-center justify-between">
-                                    <span className={`text-xs font-bold font-mono ${rep.code === reportCode ? 'text-[#DF0A14]' : 'text-[#666666]'}`}>
+                                    <span className={`text-xs font-bold font-mono ${rep.code === reportCode ? 'text-[#FFFFFF]' : 'text-[#666666]'}`}>
                                         {rep.code}
                                     </span>
                                 </div>
-                                <div className="font-semibold text-xs mt-1 truncate">{rep.name}</div>
+                                <div className={`font-semibold text-xs mt-1 truncate ${rep.code === reportCode ? 'text-[#FFFFFF]' : 'text-[#161616]'}`}>{rep.name}</div>
                             </button>
                         ))}
                     </div>
@@ -161,7 +161,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                         <select
                             value={selectedProject}
                             onChange={(e) => setSelectedProject(e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                         >
                             <option value="" className="text-[#888888]">-- All Projects --</option>
                             {projects.map((p) => (
@@ -180,7 +180,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                             type="date"
                             value={startDate}
                             onChange={(e) => setStartDate(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                         />
                     </div>
 
@@ -192,7 +192,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                             type="date"
                             value={endDate}
                             onChange={(e) => setEndDate(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                         />
                     </div>
 
@@ -210,7 +210,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                 <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
                     <div className="p-4 border-b border-[#D1D1D1] flex justify-between items-center bg-[#FAFAFA]">
                         <div className="flex items-center space-x-2">
-                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F5F5F5] text-[#DF0A14] border border-[#D1D1D1]">
+                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1]">
                                 {reportCode}
                             </span>
                             <h2 className="font-bold text-[#161616]">{reportData.title}</h2>

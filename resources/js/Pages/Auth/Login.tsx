@@ -93,7 +93,7 @@ export default function Login({
                         type="text"
                         name="email"
                         value={data.email}
-                        className="block w-full !rounded-xl !border-slate-200 !min-h-[48px] !h-12 px-4 text-sm text-[#161616] focus:!border-[#DF0A14] focus:!ring-[#DF0A14]/20"
+                        className="block w-full !rounded-xl !border-slate-200 !min-h-[48px] !h-12 px-4 text-sm text-[#161616] focus:!border-[#161616] focus:!ring-[#161616]/15"
                         autoComplete="username"
                         isFocused={true}
                         onChange={(e) => setData('email', e.target.value)}
@@ -116,7 +116,7 @@ export default function Login({
                             type={showPassword ? 'text' : 'password'}
                             name="password"
                             value={data.password}
-                            className="block w-full !rounded-xl !border-slate-200 !min-h-[48px] !h-12 pl-4 pr-11 text-sm text-[#161616] focus:!border-[#DF0A14] focus:!ring-[#DF0A14]/20"
+                            className="block w-full !rounded-xl !border-slate-200 !min-h-[48px] !h-12 pl-4 pr-11 text-sm text-[#161616] focus:!border-[#161616] focus:!ring-[#161616]/15"
                             autoComplete="current-password"
                             onChange={(e) => setData('password', e.target.value)}
                         />
@@ -149,7 +149,7 @@ export default function Login({
                                     (e.target.checked || false) as false,
                                 )
                             }
-                            className="rounded border-slate-300 text-[#DF0A14] focus:ring-[#DF0A14]/20"
+                            className="rounded border-slate-300 text-[#161616] focus:ring-[#161616]/20"
                         />
                         <span className="ms-2 text-xs font-medium text-[#475569]">
                             Remember me

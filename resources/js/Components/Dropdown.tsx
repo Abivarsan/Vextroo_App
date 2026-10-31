@@ -114,7 +114,7 @@ const DropdownLink = ({
         <Link
             {...props}
             className={
-                'block w-full px-4 py-2 text-start text-sm font-medium leading-5 text-[#161616] transition duration-150 ease-in-out hover:bg-[#F5F5F5] hover:text-[#DF0A14] focus:bg-[#F5F5F5] focus:outline-none ' +
+                'block w-full px-4 py-2 text-start text-sm font-medium leading-5 text-[#161616] transition duration-150 ease-in-out hover:bg-[#F0F0F0] hover:text-[#161616] focus:bg-[#F0F0F0] focus:outline-none ' +
                 className
             }
         >

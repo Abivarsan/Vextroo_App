@@ -78,8 +78,8 @@ export default function Welcome({
 
                     {/* Features Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl w-full mt-24 text-left animate-fade-in">
-                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#DF0A14]/50 transition-all duration-200 card-interactive shadow-md">
-                            <div className="w-10 h-10 rounded-xl bg-[#DF0A14]/10 border border-[#DF0A14]/20 flex items-center justify-center text-[#DF0A14] font-black text-sm mb-4">
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#888888] transition-all duration-200 card-interactive shadow-md">
+                            <div className="w-10 h-10 rounded-xl bg-[#F5F5F5] border border-[#D1D1D1] flex items-center justify-center text-[#161616] font-black text-sm mb-4">
                                 01
                             </div>
                             <h3 className="font-bold text-base text-[#161616] mb-2">Projects 360° Control</h3>
@@ -88,7 +88,7 @@ export default function Welcome({
                             </p>
                         </div>
 
-                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#DF0A14]/50 transition-all duration-200 card-interactive shadow-md">
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#888888] transition-all duration-200 card-interactive shadow-md">
                             <div className="w-10 h-10 rounded-xl bg-[#F5F5F5] border border-[#D1D1D1] flex items-center justify-center text-[#161616] font-black text-sm mb-4">
                                 02
                             </div>
@@ -98,7 +98,7 @@ export default function Welcome({
                             </p>
                         </div>
 
-                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#DF0A14]/50 transition-all duration-200 card-interactive shadow-md">
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#888888] transition-all duration-200 card-interactive shadow-md">
                             <div className="w-10 h-10 rounded-xl bg-[#F5F5F5] border border-[#D1D1D1] flex items-center justify-center text-[#161616] font-black text-sm mb-4">
                                 03
                             </div>
@@ -108,7 +108,7 @@ export default function Welcome({
                             </p>
                         </div>
 
-                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#DF0A14]/50 transition-all duration-200 card-interactive shadow-md">
+                        <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 hover:border-[#888888] transition-all duration-200 card-interactive shadow-md">
                             <div className="w-10 h-10 rounded-xl bg-[#F5F5F5] border border-[#D1D1D1] flex items-center justify-center text-[#161616] font-black text-sm mb-4">
                                 04
                             </div>

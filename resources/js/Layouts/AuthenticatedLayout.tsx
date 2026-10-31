@@ -217,7 +217,7 @@ export default function Authenticated({
                     <div className="text-xs font-bold text-[#FFFFFF] truncate">{user.name}</div>
                     <div className="text-[11px] text-[#808080] truncate">{user.email}</div>
                 </div>
-                <span className="rounded bg-[#202020] border border-[#333333] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#DF0A14]">
+                <span className="rounded bg-[#202020] border border-[#333333] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#A0A0A0]">
                     {user.role}
                 </span>
             </div>
@@ -281,7 +281,7 @@ export default function Authenticated({
                                 href={route('expenses.create')}
                                 className="flex items-center space-x-2 font-semibold"
                             >
-                                <Receipt className="w-4 h-4 text-[#DF0A14]" />
+                                <Receipt className="w-4 h-4 text-amber-500" />
                                 <span>Log Site Expense</span>
                             </Dropdown.Link>
                             <Dropdown.Link
@@ -333,7 +333,7 @@ export default function Authenticated({
                                 href={route('expenses.create')}
                                 className="flex items-center space-x-2 font-semibold"
                             >
-                                <Receipt className="w-4 h-4 text-[#DF0A14]" />
+                                <Receipt className="w-4 h-4 text-amber-500" />
                                 <span>Log Site Expense</span>
                             </Dropdown.Link>
                             <Dropdown.Link

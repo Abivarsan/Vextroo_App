@@ -143,7 +143,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                         >
                             <div className="flex items-start justify-between gap-2">
                                 <div>
-                                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
+                                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold">
                                         {w.worker_code}
                                     </span>
                                     <h3 className="font-bold text-base text-[#161616] mt-1.5">
@@ -227,7 +227,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                             <tbody className="divide-y divide-[#E5E5E5]">
                                 {workers.data.map((w) => (
                                     <tr key={w.id} className="hover:bg-[#F9F9F9] transition-colors">
-                                        <td className="px-5 py-3.5 font-mono text-xs font-bold text-[#DF0A14]">{w.worker_code}</td>
+                                        <td className="px-5 py-3.5 font-mono text-xs font-bold text-[#161616]">{w.worker_code}</td>
                                         <td className="px-5 py-3.5 font-bold text-[#161616]">{w.name}</td>
                                         <td className="px-5 py-3.5 text-[#666666]">{w.contact || '—'}</td>
                                         <td className="px-5 py-3.5 text-right tabular-nums">
@@ -309,7 +309,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                         type="text"
                                         value={workerForm.data.worker_code}
                                         onChange={(e) => workerForm.setData('worker_code', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                         required
                                     />
                                     {workerForm.errors.worker_code && (
@@ -323,7 +323,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                         placeholder="Worker name"
                                         value={workerForm.data.name}
                                         onChange={(e) => workerForm.setData('name', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                         required
                                     />
                                     {workerForm.errors.name && (
@@ -340,7 +340,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                         placeholder="+44 7XXX XXXXXX"
                                         value={workerForm.data.contact}
                                         onChange={(e) => workerForm.setData('contact', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                     />
                                 </div>
                                 <div>
@@ -349,21 +349,21 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                         type="date"
                                         value={workerForm.data.join_date}
                                         onChange={(e) => workerForm.setData('join_date', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                     />
                                 </div>
                             </div>
 
                             {/* Wage Rate Card */}
                             <div className="p-4 bg-[#F9F9F9] border border-[#E5E5E5] rounded-xl">
-                                <h4 className="text-xs font-bold uppercase text-[#DF0A14] mb-3 tracking-wider">Salary &amp; Wage Rate Structure</h4>
+                                <h4 className="text-xs font-bold uppercase text-[#555555] mb-3 tracking-wider">Salary &amp; Wage Rate Structure</h4>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
                                         <label className="block text-xs font-semibold text-[#666666] mb-1">Rate Type</label>
                                         <select
                                             value={workerForm.data.rate_type}
                                             onChange={(e) => workerForm.setData('rate_type', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                         >
                                             <option value="Daily">Daily Rate (e.g. 150 / day)</option>
                                             <option value="Hourly">Hourly Rate (e.g. 20 / hr)</option>
@@ -379,7 +379,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                             placeholder="Rate in £"
                                             value={workerForm.data.rate_amount}
                                             onChange={(e) => workerForm.setData('rate_amount', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                             required
                                         />
                                         {workerForm.errors.rate_amount && (
@@ -396,7 +396,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     placeholder="Bank Name, Sort Code, Account Number..."
                                     value={workerForm.data.payment_details}
                                     onChange={(e) => workerForm.setData('payment_details', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                 />
                             </div>
 
@@ -407,7 +407,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     placeholder="Any additional background, skills, or emergency contact..."
                                     value={workerForm.data.notes}
                                     onChange={(e) => workerForm.setData('notes', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                 />
                             </div>
 
@@ -439,7 +439,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                         <div className="flex items-center justify-between mb-2">
                             <div className="flex items-center gap-2">
                                 <h3 className="text-lg font-black text-[#161616]">Edit Worker Profile</h3>
-                                <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
+                                <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold">
                                     {editingWorker.worker_code}
                                 </span>
                             </div>
@@ -460,7 +460,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     type="text"
                                     value={editForm.data.name}
                                     onChange={(e) => editForm.setData('name', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                     required
                                 />
                                 {editForm.errors.name && (
@@ -476,7 +476,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                         placeholder="+44 7XXX XXXXXX"
                                         value={editForm.data.contact}
                                         onChange={(e) => editForm.setData('contact', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                     />
                                     {editForm.errors.contact && (
                                         <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{editForm.errors.contact}</p>
@@ -488,21 +488,21 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                         type="date"
                                         value={editForm.data.join_date}
                                         onChange={(e) => editForm.setData('join_date', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                     />
                                 </div>
                             </div>
 
                             {/* Wage Rate Card */}
                             <div className="p-4 bg-[#F9F9F9] border border-[#E5E5E5] rounded-xl">
-                                <h4 className="text-xs font-bold uppercase text-[#DF0A14] mb-3 tracking-wider">Salary &amp; Wage Rate Structure</h4>
+                                <h4 className="text-xs font-bold uppercase text-[#555555] mb-3 tracking-wider">Salary &amp; Wage Rate Structure</h4>
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
                                         <label className="block text-xs font-semibold text-[#666666] mb-1">Rate Type</label>
                                         <select
                                             value={editForm.data.rate_type}
                                             onChange={(e) => editForm.setData('rate_type', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                         >
                                             <option value="Daily">Daily Rate (e.g. 150 / day)</option>
                                             <option value="Hourly">Hourly Rate (e.g. 20 / hr)</option>
@@ -518,7 +518,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                             placeholder="Rate in £"
                                             value={editForm.data.rate_amount}
                                             onChange={(e) => editForm.setData('rate_amount', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-bold focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                             required
                                         />
                                         {editForm.errors.rate_amount && (
@@ -535,7 +535,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     placeholder="Bank Name, Sort Code, Account Number..."
                                     value={editForm.data.payment_details}
                                     onChange={(e) => editForm.setData('payment_details', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                 />
                             </div>
 
@@ -546,7 +546,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     placeholder="Any additional background, skills, or emergency contact..."
                                     value={editForm.data.notes}
                                     onChange={(e) => editForm.setData('notes', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2.5 px-3"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2.5 px-3"
                                 />
                             </div>
 

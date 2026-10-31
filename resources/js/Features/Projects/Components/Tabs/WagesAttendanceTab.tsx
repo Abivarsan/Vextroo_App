@@ -24,7 +24,7 @@ export default function WagesAttendanceTab({ project }: Props) {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
                     <div>
                         <h2 className="text-base sm:text-lg font-extrabold text-[#161616] flex items-center gap-2">
-                            <HardHat className="w-5 h-5 text-[#DF0A14]" />
+                            <HardHat className="w-5 h-5 text-[#161616]" />
                             <span>Site Workforce &amp; Wages Breakdown</span>
                         </h2>
                         <p className="text-xs text-[#666666] mt-0.5">
@@ -44,7 +44,7 @@ export default function WagesAttendanceTab({ project }: Props) {
                 {/* Quick Metric Pills */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5">
                     <div className="rounded-xl bg-[#F8F9FA] border border-[#E5E5E5] p-4 flex items-center gap-3.5">
-                        <div className="p-2.5 rounded-xl bg-[#DF0A14]/10 text-[#DF0A14]">
+                        <div className="p-2.5 rounded-xl bg-[#F0F0F0] text-[#161616]">
                             <Users className="w-5 h-5" />
                         </div>
                         <div>
@@ -97,7 +97,7 @@ export default function WagesAttendanceTab({ project }: Props) {
                         <button
                             type="button"
                             onClick={() => setShowDetailedLogs(!showDetailedLogs)}
-                            className="text-xs font-bold text-[#DF0A14] hover:underline"
+                            className="text-xs font-bold text-[#161616] hover:underline"
                         >
                             {showDetailedLogs ? 'Hide Daily Attendance History' : `View All ${logs.length} Daily Attendance Logs →`}
                         </button>
