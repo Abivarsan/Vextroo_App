@@ -156,4 +156,50 @@ class ClientManagementTest extends TestCase
         $this->assertEquals('Heritage Developments', $project->client->name);
         $this->assertEquals('CLI-401', $project->client->client_code);
     }
+
+    public function test_client_directory_filters_by_search_query(): void
+    {
+        Client::create([
+            'client_code' => 'CLI-001',
+            'name' => 'Acme Corporation',
+            'organization' => 'Acme Holdings',
+            'phone' => '0771234567',
+            'status' => 'active',
+        ]);
+
+        Client::create([
+            'client_code' => 'CLI-002',
+            'name' => 'Apex Developments',
+            'organization' => 'Apex UK Group',
+            'phone' => '0779998888',
+            'status' => 'active',
+        ]);
+
+        // Search matching Acme
+        $response = $this->actingAs($this->user)->get('/masters/clients?search=Acme');
+        $response->assertOk();
+        $response->assertInertia(fn ($page) => $page
+            ->component('Masters/Clients')
+            ->has('clients.data', 1)
+            ->where('clients.data.0.name', 'Acme Corporation')
+            ->where('filters.search', 'Acme')
+        );
+
+        // Search matching by phone
+        $responsePhone = $this->actingAs($this->user)->get('/masters/clients?search=9998888');
+        $responsePhone->assertOk();
+        $responsePhone->assertInertia(fn ($page) => $page
+            ->component('Masters/Clients')
+            ->has('clients.data', 1)
+            ->where('clients.data.0.name', 'Apex Developments')
+        );
+
+        // Search non-existent
+        $responseEmpty = $this->actingAs($this->user)->get('/masters/clients?search=NonExistentCompany');
+        $responseEmpty->assertOk();
+        $responseEmpty->assertInertia(fn ($page) => $page
+            ->component('Masters/Clients')
+            ->has('clients.data', 0)
+        );
+    }
 }

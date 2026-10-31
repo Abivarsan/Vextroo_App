@@ -1,6 +1,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { Search, X } from 'lucide-react';
 
 interface ClientItem {
     id: number;
@@ -27,10 +28,35 @@ interface Props {
         total: number;
     };
     suggestedCode: string;
+    filters?: {
+        search?: string;
+    };
 }
 
-export default function Clients({ clients, suggestedCode }: Props) {
+export default function Clients({ clients, suggestedCode, filters }: Props) {
     const [showModal, setShowModal] = useState(false);
+    const [search, setSearch] = useState(filters?.search || '');
+
+    // Automatic live search with 300ms debounce
+    useEffect(() => {
+        if (search === (filters?.search || '')) {
+            return;
+        }
+
+        const timer = setTimeout(() => {
+            router.get(
+                route('masters.clients'),
+                { search: search || undefined },
+                {
+                    preserveState: true,
+                    preserveScroll: true,
+                    replace: true,
+                }
+            );
+        }, 300);
+
+        return () => clearTimeout(timer);
+    }, [search]);
 
     const { data, setData, post, processing, errors, reset } = useForm({
         client_code: suggestedCode || '',
@@ -103,9 +129,32 @@ export default function Clients({ clients, suggestedCode }: Props) {
 
             {/* Client Directory Table */}
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-sm overflow-hidden">
-                <div className="p-4 border-b border-[#D1D1D1] bg-[#FAFAFA] flex justify-between items-center">
-                    <h2 className="font-bold text-[#161616]">Registered Clients ({clients.total})</h2>
-                    <span className="text-xs text-[#666666]">Master Record Management</span>
+                <div className="p-4 border-b border-[#D1D1D1] bg-[#FAFAFA] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <h2 className="font-bold text-[#161616]">Registered Clients ({clients.total})</h2>
+                        <span className="text-xs text-[#666666]">Master Record Management</span>
+                    </div>
+
+                    <div className="relative w-full sm:w-80">
+                        <Search className="w-4 h-4 text-[#888888] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <input
+                            type="text"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search by name, code, phone, address..."
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] transition"
+                        />
+                        {search && (
+                            <button
+                                type="button"
+                                onClick={() => setSearch('')}
+                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#888888] hover:text-[#161616] p-0.5 rounded-full transition-colors"
+                                aria-label="Clear search"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                            </button>
+                        )}
+                    </div>
                 </div>
 
                 <div className="overflow-x-auto">
@@ -124,8 +173,27 @@ export default function Clients({ clients, suggestedCode }: Props) {
                         <tbody className="divide-y divide-[#EBEBEB]">
                             {clients.data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={7} className="px-4 py-8 text-center text-[#888888]">
-                                        No clients found. Click "+ Register Client" to add your first client.
+                                    <td colSpan={7} className="px-4 py-12 text-center text-[#888888]">
+                                        {search ? (
+                                            <div className="flex flex-col items-center justify-center space-y-2">
+                                                <Search className="w-8 h-8 text-[#CCCCCC]" />
+                                                <p className="font-semibold text-sm text-[#161616]">
+                                                    No clients matching "{search}"
+                                                </p>
+                                                <p className="text-xs text-[#666666]">
+                                                    Try searching by client code, organization, phone, or address.
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSearch('')}
+                                                    className="mt-1 text-xs font-bold text-[#DF0A14] hover:underline"
+                                                >
+                                                    Clear search
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            'No clients found. Click "+ Register Client" to add your first client.'
+                                        )}
                                     </td>
                                 </tr>
                             ) : (
