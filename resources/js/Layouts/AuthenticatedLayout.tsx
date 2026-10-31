@@ -37,14 +37,14 @@ function SidebarLink({ href, active, icon: Icon, children, onClick }: SidebarLin
         <Link
             href={href}
             onClick={onClick}
-            className={`group flex items-center space-x-2.5 px-3 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`group flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all ${
                 active
                     ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm'
-                    : 'text-[#B0B0B0] hover:text-[#FFFFFF] hover:bg-[#202020]'
+                    : 'text-[#C5C5C5] hover:text-[#FFFFFF] hover:bg-[#202020]'
             }`}
         >
             <Icon
-                className={`w-4 h-4 shrink-0 transition-colors ${
+                className={`w-5 h-5 shrink-0 transition-colors ${
                     active ? 'text-[#FFFFFF]' : 'text-[#888888] group-hover:text-[#FFFFFF]'
                 }`}
             />
@@ -55,7 +55,7 @@ function SidebarLink({ href, active, icon: Icon, children, onClick }: SidebarLin
 
 function SectionHeading({ title }: { title: string }) {
     return (
-        <div className="text-[10px] font-bold uppercase tracking-wider text-[#737373] px-3 pt-3 pb-1">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#888888] px-3.5 pt-4 pb-1.5">
             {title}
         </div>
     );
@@ -211,23 +211,23 @@ export default function Authenticated({
     );
 
     const renderUserFooter = (onItemClick?: () => void) => (
-        <div className="p-3 border-t border-[#262626] bg-[#141414] shrink-0">
+        <div className="p-3.5 border-t border-[#262626] bg-[#141414] shrink-0">
             <div className="flex items-center justify-between mb-2.5 px-1">
                 <div className="truncate mr-2">
-                    <div className="text-xs font-bold text-[#FFFFFF] truncate">{user.name}</div>
-                    <div className="text-[11px] text-[#808080] truncate">{user.email}</div>
+                    <div className="text-sm font-bold text-[#FFFFFF] truncate">{user.name}</div>
+                    <div className="text-xs text-[#8E8E8E] truncate">{user.email}</div>
                 </div>
-                <span className="rounded bg-[#202020] border border-[#333333] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#A0A0A0]">
+                <span className="rounded bg-[#202020] border border-[#333333] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#A0A0A0]">
                     {user.role}
                 </span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-2">
                 <Link
                     href={route('profile.edit')}
                     onClick={onItemClick}
-                    className="flex items-center justify-center px-2 py-1.5 rounded-md bg-[#202020] hover:bg-[#2A2A2A] text-[11px] font-semibold text-[#D0D0D0] hover:text-[#FFFFFF] transition-colors border border-[#2E2E2E]"
+                    className="flex items-center justify-center px-2.5 py-2 rounded-md bg-[#202020] hover:bg-[#2A2A2A] text-xs font-bold text-[#D0D0D0] hover:text-[#FFFFFF] transition-colors border border-[#2E2E2E]"
                 >
-                    <User className="w-3.5 h-3.5 mr-1" />
+                    <User className="w-4 h-4 mr-1.5" />
                     Profile
                 </Link>
                 <Link
@@ -235,9 +235,9 @@ export default function Authenticated({
                     method="post"
                     as="button"
                     onClick={onItemClick}
-                    className="flex items-center justify-center px-2 py-1.5 rounded-md bg-[#DF0A14]/10 hover:bg-[#DF0A14]/20 text-[11px] font-semibold text-[#DF0A14] transition-colors border border-[#DF0A14]/30"
+                    className="flex items-center justify-center px-2.5 py-2 rounded-md bg-[#DF0A14]/10 hover:bg-[#DF0A14]/20 text-xs font-bold text-[#DF0A14] transition-colors border border-[#DF0A14]/30"
                 >
-                    <LogOut className="w-3.5 h-3.5 mr-1" />
+                    <LogOut className="w-4 h-4 mr-1.5" />
                     Sign Out
                 </Link>
             </div>
@@ -253,7 +253,7 @@ export default function Authenticated({
             <ToastNotification />
 
             {/* Desktop Left Sidebar (Fixed, persistent) */}
-            <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 bg-[#161616] border-r border-[#262626] shadow-xl">
+            <aside className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 bg-[#161616] border-r border-[#262626] shadow-xl">
                 {/* Branding Header */}
                 <div className="h-16 flex items-center px-5 border-b border-[#262626] bg-[#141414] shrink-0">
                     <Link
@@ -270,32 +270,32 @@ export default function Authenticated({
                         <Dropdown.Trigger>
                             <button
                                 type="button"
-                                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#DF0A14] hover:bg-[#B80810] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98]"
+                                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#DF0A14] hover:bg-[#B80810] px-3.5 py-2.5 text-sm font-bold text-[#FFFFFF] shadow-sm transition-all active:scale-[0.98]"
                             >
-                                <Plus className="w-3.5 h-3.5" />
+                                <Plus className="w-4 h-4" />
                                 <span>Quick Action</span>
                             </button>
                         </Dropdown.Trigger>
                         <Dropdown.Content align="left" width="48">
                             <Dropdown.Link
                                 href={route('expenses.create')}
-                                className="flex items-center space-x-2 font-semibold"
+                                className="flex items-center space-x-2.5 text-sm font-semibold"
                             >
-                                <Receipt className="w-4 h-4 text-amber-500" />
+                                <Receipt className="w-4.5 h-4.5 text-amber-500" />
                                 <span>Log Site Expense</span>
                             </Dropdown.Link>
                             <Dropdown.Link
                                 href={route('attendance.index')}
-                                className="flex items-center space-x-2 font-semibold"
+                                className="flex items-center space-x-2.5 text-sm font-semibold"
                             >
-                                <CalendarCheck className="w-4 h-4 text-emerald-500" />
+                                <CalendarCheck className="w-4.5 h-4.5 text-emerald-500" />
                                 <span>Mark Attendance</span>
                             </Dropdown.Link>
                             <Dropdown.Link
                                 href={route('projects.create')}
-                                className="flex items-center space-x-2 font-semibold"
+                                className="flex items-center space-x-2.5 text-sm font-semibold"
                             >
-                                <FolderKanban className="w-4 h-4 text-blue-400" />
+                                <FolderKanban className="w-4.5 h-4.5 text-blue-400" />
                                 <span>New Project</span>
                             </Dropdown.Link>
                         </Dropdown.Content>
@@ -400,8 +400,8 @@ export default function Authenticated({
                 {renderUserFooter(() => setShowingMobileDrawer(false))}
             </div>
 
-            {/* Main Application Area (offset by lg:pl-64 on desktop) */}
-            <div className="lg:pl-64 flex flex-col min-h-screen">
+            {/* Main Application Area (offset by lg:pl-72 on desktop) */}
+            <div className="lg:pl-72 flex flex-col min-h-screen">
                 {/* Optional Page Header */}
                 {header && (
                     <header className="relative z-10 border-b border-[#D1D1D1] bg-[#FFFFFF] shadow-sm animate-fade-in">
