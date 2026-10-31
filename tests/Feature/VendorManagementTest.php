@@ -148,4 +148,42 @@ class VendorManagementTest extends TestCase
         $this->assertNotNull($freshExpense->vendor);
         $this->assertEquals('Tokyo Supermix', $freshExpense->vendor->name);
     }
+
+    public function test_vendor_directory_filters_by_search_query(): void
+    {
+        Vendor::create([
+            'vendor_code' => 'VEN-002',
+            'name' => 'Holcim Ready Flow',
+            'type' => 'supplier',
+            'phone' => '+94 11 987 6543',
+            'status' => 'active',
+        ]);
+
+        // Search matching Tokyo
+        $response = $this->actingAs($this->admin)->get(route('masters.vendors', ['search' => 'Tokyo']));
+        $response->assertOk();
+        $response->assertInertia(fn ($page) => $page
+            ->component('Masters/Vendors')
+            ->has('vendors.data', 1)
+            ->where('vendors.data.0.name', 'Tokyo Supermix')
+            ->where('filters.search', 'Tokyo')
+        );
+
+        // Search matching Holcim by phone
+        $responsePhone = $this->actingAs($this->admin)->get(route('masters.vendors', ['search' => '987 6543']));
+        $responsePhone->assertOk();
+        $responsePhone->assertInertia(fn ($page) => $page
+            ->component('Masters/Vendors')
+            ->has('vendors.data', 1)
+            ->where('vendors.data.0.name', 'Holcim Ready Flow')
+        );
+
+        // Search non-existent
+        $responseEmpty = $this->actingAs($this->admin)->get(route('masters.vendors', ['search' => 'NonExistentVendor']));
+        $responseEmpty->assertOk();
+        $responseEmpty->assertInertia(fn ($page) => $page
+            ->component('Masters/Vendors')
+            ->has('vendors.data', 0)
+        );
+    }
 }

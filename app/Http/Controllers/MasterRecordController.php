@@ -16,15 +16,30 @@ use Inertia\Response;
 
 class MasterRecordController extends Controller
 {
-    public function clientsIndex(): Response
+    public function clientsIndex(Request $request): Response
     {
-        $clients = Client::withCount('projects')->latest()->paginate(20);
+        $query = Client::withCount('projects');
+
+        if ($request->filled('search')) {
+            $search = trim($request->input('search'));
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('client_code', 'like', "%{$search}%")
+                  ->orWhere('organization', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('billing_address', 'like', "%{$search}%");
+            });
+        }
+
+        $clients = $query->latest()->paginate(20)->withQueryString();
         $nextNum = Client::withTrashed()->count() + 1;
         $suggestedCode = 'CLI-' . str_pad((string)$nextNum, 3, '0', STR_PAD_LEFT);
 
         return Inertia::render('Masters/Clients', [
             'clients' => $clients,
             'suggestedCode' => $suggestedCode,
+            'filters' => $request->only(['search']),
         ]);
     }
 
@@ -68,15 +83,29 @@ class MasterRecordController extends Controller
         return back()->with('success', "Client {$clientName} deleted successfully.");
     }
 
-    public function vendorsIndex(): Response
+    public function vendorsIndex(Request $request): Response
     {
-        $vendors = Vendor::withCount('expenses')->latest()->paginate(20);
+        $query = Vendor::withCount('expenses');
+
+        if ($request->filled('search')) {
+            $search = trim($request->input('search'));
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('vendor_code', 'like', "%{$search}%")
+                  ->orWhere('phone', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('bank_reference', 'like', "%{$search}%");
+            });
+        }
+
+        $vendors = $query->latest()->paginate(20)->withQueryString();
         $nextNum = Vendor::withTrashed()->count() + 1;
         $suggestedCode = 'VEN-' . str_pad((string)$nextNum, 3, '0', STR_PAD_LEFT);
 
         return Inertia::render('Masters/Vendors', [
             'vendors' => $vendors,
             'suggestedCode' => $suggestedCode,
+            'filters' => $request->only(['search']),
         ]);
     }
 
