@@ -404,7 +404,7 @@ export default function Authenticated({
             <div className="lg:pl-72 flex flex-col min-h-screen">
                 {/* Optional Page Header */}
                 {header && (
-                    <header className="relative z-10 border-b border-[#D1D1D1] bg-[#FFFFFF] shadow-sm animate-fade-in">
+                    <header className="relative z-20 border-b border-[#D1D1D1] bg-[#FFFFFF] shadow-sm animate-fade-in">
                         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
                             {header}
                         </div>

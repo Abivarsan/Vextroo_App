@@ -112,7 +112,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                         <h1 className="text-xl font-bold text-[#161616] tracking-tight">{reportData.title || activeReportMeta.name}</h1>
                         <p className="text-sm text-[#666666]">{activeReportMeta.desc}</p>
                     </div>
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 relative z-30">
                         <Dropdown>
                             <Dropdown.Trigger>
                                 <button
@@ -124,7 +124,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                     <ChevronDown className="w-4 h-4 text-[#A0A0A0]" />
                                 </button>
                             </Dropdown.Trigger>
-                            <Dropdown.Content align="right" width="48">
+                            <Dropdown.Content align="right" width="52">
                                 <a
                                     href={csvExportUrl}
                                     download
