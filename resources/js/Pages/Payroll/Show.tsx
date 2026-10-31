@@ -141,7 +141,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                 </div>
                 <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#D1D1D1] shadow-sm">
                     <div className="text-xs text-[#666666] font-bold uppercase tracking-wider">Advances Deducted</div>
-                    <div className="text-xl font-extrabold text-[#DF0A14] mt-1">- {formatCurrency(period.total_advances)}</div>
+                    <div className="text-xl font-extrabold text-[#555555] mt-1">- {formatCurrency(period.total_advances)}</div>
                     <div className="text-xs text-[#888888] mt-1">Deducted from payable balance</div>
                 </div>
                 <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-[#D1D1D1] shadow-sm">
@@ -185,7 +185,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                 <tr key={e.id} className="hover:bg-[#F9F9F9] transition-colors">
                                     <td className="px-4 py-3">
                                         <div className="font-bold text-[#161616]">{e.worker_name}</div>
-                                        <div className="text-xs font-mono text-[#DF0A14]">{e.worker_code} • {e.trade}</div>
+                                        <div className="text-xs font-mono text-[#161616]">{e.worker_code} • {e.trade}</div>
                                         {/* Project Allocations Tags */}
                                         <div className="mt-1 flex flex-wrap gap-1">
                                             {e.allocations.map((a, i) => (
@@ -204,7 +204,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                     <td className="px-4 py-3 text-right text-[#666666]">{formatCurrency(e.base_pay)}</td>
                                     <td className="px-4 py-3 text-right text-[#666666]">{formatCurrency(e.overtime_pay)}</td>
                                     <td className="px-4 py-3 text-right font-bold text-[#161616]">{formatCurrency(e.gross_earning)}</td>
-                                    <td className="px-4 py-3 text-right text-[#DF0A14] font-medium">
+                                    <td className="px-4 py-3 text-right text-[#555555] font-medium">
                                         {e.applied_advances > 0 ? `- ${formatCurrency(e.applied_advances)}` : '—'}
                                     </td>
                                     <td className="px-4 py-3 text-right font-extrabold text-[#161616]">{formatCurrency(e.net_payable)}</td>
@@ -286,7 +286,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                     type="date"
                                     value={payoutForm.data.payment_date}
                                     onChange={(e) => payoutForm.setData('payment_date', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                             </div>
@@ -298,7 +298,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                     max={selectedWorker.outstanding_due}
                                     value={payoutForm.data.amount}
                                     onChange={(e) => payoutForm.setData('amount', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm font-bold text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm font-bold text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                             </div>
@@ -307,7 +307,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                 <select
                                     value={payoutForm.data.method}
                                     onChange={(e) => payoutForm.setData('method', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm font-bold text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm font-bold text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 >
                                     <option value="Cash">Cash Handout</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
@@ -321,7 +321,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                     placeholder="Voucher # or transfer ref"
                                     value={payoutForm.data.reference}
                                     onChange={(e) => payoutForm.setData('reference', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                             </div>
                             <div className="flex justify-end space-x-2 pt-2">

@@ -119,7 +119,7 @@ export default function Index({ users }: Props) {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
                         <div className="flex items-center space-x-2 text-xs text-[#666666] mb-1">
-                            <span className="font-semibold text-[#DF0A14] bg-red-50 px-2 py-0.5 rounded border border-red-200 uppercase tracking-wider">
+                            <span className="font-semibold text-[#161616] bg-[#F5F5F5] px-2 py-0.5 rounded border border-[#D1D1D1] uppercase tracking-wider">
                                 Admin Only
                             </span>
                             <span>/</span>
@@ -141,7 +141,7 @@ export default function Index({ users }: Props) {
 
             {/* Security Notice */}
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl p-4 mb-6 flex items-start space-x-3 text-xs text-[#161616] shadow-sm">
-                <span className="text-[#DF0A14] text-base font-bold">&iexcl;</span>
+                <span className="text-[#161616] text-base font-bold">&iexcl;</span>
                 <div>
                     <span className="font-bold text-[#161616]">FRS Security Regulation (Sec 2.3 & D14):</span> Public self-registration is permanently disabled. Only administrators may provision credentials. Staff accounts hold full operational rights (projects, expenses, attendance, wages, billing), but cannot modify system users.
                 </div>
@@ -161,7 +161,7 @@ export default function Index({ users }: Props) {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search users by name, @username, email, or phone..."
-                        className="w-full pl-9 pr-12 py-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                        className="w-full pl-9 pr-12 py-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                     />
                     {searchQuery && (
                         <button
@@ -204,11 +204,11 @@ export default function Index({ users }: Props) {
                         onClick={() => setStatusFilter('inactive')}
                         className={`px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
                             statusFilter === 'inactive'
-                                ? 'bg-[#FFFFFF] text-[#DF0A14] shadow-sm font-bold border border-[#D1D1D1]'
+                                ? 'bg-[#161616] text-[#FFFFFF] shadow-sm font-bold border border-[#161616]'
                                 : 'text-[#666666] hover:text-[#161616]'
                         }`}
                     >
-                        <span className="w-2 h-2 rounded-full bg-[#DF0A14] inline-block"></span>
+                        <span className={`w-2 h-2 rounded-full inline-block ${statusFilter === 'inactive' ? 'bg-[#FFFFFF]' : 'bg-[#888888]'}`}></span>
                         <span>Inactive ({inactiveCount})</span>
                     </button>
                 </div>
@@ -255,7 +255,7 @@ export default function Index({ users }: Props) {
                                                      setSearchQuery('');
                                                      setStatusFilter('all');
                                                  }}
-                                                 className="mt-2 text-xs text-[#DF0A14] hover:underline font-semibold"
+                                                 className="mt-2 text-xs text-[#161616] hover:underline font-bold"
                                              >
                                                  Reset all filters
                                              </button>
@@ -269,13 +269,13 @@ export default function Index({ users }: Props) {
                                             <div className="font-semibold text-[#161616] flex items-center space-x-2">
                                                 <span>{u.name}</span>
                                                 {u.id === currentUser.id && (
-                                                    <span className="text-xs bg-red-50 text-[#DF0A14] border border-red-200 font-bold px-1.5 py-0.5 rounded">
+                                                    <span className="text-xs bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold px-1.5 py-0.5 rounded">
                                                         You
                                                     </span>
                                                 )}
                                             </div>
                                             <div className="flex items-center space-x-2 text-xs">
-                                                <span className="font-mono text-[#DF0A14] font-semibold">@{u.username || '—'}</span>
+                                                <span className="font-mono text-[#161616] font-semibold">@{u.username || '—'}</span>
                                                 <span className="text-[#888888]">•</span>
                                                 <span className="text-[#666666] font-mono">{u.email}</span>
                                             </div>
@@ -312,7 +312,7 @@ export default function Index({ users }: Props) {
                                         <td className="px-4 py-3 text-center space-x-2 whitespace-nowrap">
                                             <button
                                                 onClick={() => setResettingUser(u)}
-                                                className="text-xs text-[#161616] hover:text-[#DF0A14] font-semibold transition-colors"
+                                                className="text-xs text-[#161616] hover:text-black hover:underline font-semibold transition-colors"
                                             >
                                                 Reset Password
                                             </button>
@@ -362,7 +362,7 @@ export default function Index({ users }: Props) {
                                         value={data.name}
                                         onChange={(e) => handleNameChange(e.target.value)}
                                         placeholder="e.g. John Doe"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.name && <p className="text-xs text-[#DF0A14] mt-1">{errors.name}</p>}
@@ -378,7 +378,7 @@ export default function Index({ users }: Props) {
                                             value={data.username}
                                             onChange={(e) => setData('username', e.target.value.toLowerCase().replace(/[^a-z0-9_.-]/g, ''))}
                                             placeholder="john.doe"
-                                            className="w-full pl-8 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] font-mono"
+                                            className="w-full pl-8 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] font-mono"
                                             required
                                         />
                                     </div>
@@ -396,7 +396,7 @@ export default function Index({ users }: Props) {
                                         value={data.email}
                                         onChange={(e) => setData('email', e.target.value)}
                                         placeholder="user@vextroo.co.uk"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.email && <p className="text-xs text-[#DF0A14] mt-1">{errors.email}</p>}
@@ -408,7 +408,7 @@ export default function Index({ users }: Props) {
                                     <select
                                         value={data.role}
                                         onChange={(e) => setData('role', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     >
                                         <option value="staff">Staff (Operational Access)</option>
@@ -428,7 +428,7 @@ export default function Index({ users }: Props) {
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
                                         placeholder="+44 20 7946 0991"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.phone && <p className="text-xs text-[#DF0A14] mt-1">{errors.phone}</p>}
                                 </div>
@@ -441,7 +441,7 @@ export default function Index({ users }: Props) {
                                         value={data.password}
                                         onChange={(e) => setData('password', e.target.value)}
                                         placeholder="Minimum 8 characters"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                         minLength={8}
                                     />
@@ -498,7 +498,7 @@ export default function Index({ users }: Props) {
                                     value={resetPassForm.data.new_password}
                                     onChange={(e) => resetPassForm.setData('new_password', e.target.value)}
                                     placeholder="Minimum 8 characters"
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                     minLength={8}
                                 />

@@ -78,7 +78,7 @@ export default function Settings({ settings }: Props) {
                                                 parseFloat(e.target.value) || 0
                                             )
                                         }
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                                         required
                                     />
                                     <span className="ml-2.5 text-sm text-[#666666] font-medium shrink-0">
@@ -112,7 +112,7 @@ export default function Settings({ settings }: Props) {
                                                 parseFloat(e.target.value) || 0
                                             )
                                         }
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                                         required
                                     />
                                     <span className="ml-2.5 text-sm text-[#666666] font-medium shrink-0">

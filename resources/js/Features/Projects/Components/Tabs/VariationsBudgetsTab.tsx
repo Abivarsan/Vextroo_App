@@ -44,7 +44,7 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
                     {project.variations.map((v) => (
                         <div key={v.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
                             <div>
-                                <div className="text-xs font-mono font-bold text-[#DF0A14]">{v.variation_code}</div>
+                                <div className="text-xs font-mono font-bold text-[#161616]">{v.variation_code}</div>
                                 <div className="text-sm font-semibold text-[#161616]">{v.description}</div>
                                 <div className="text-xs text-[#666666]">{v.decision_date}</div>
                             </div>
@@ -72,7 +72,7 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
                         placeholder="Description of variation / scope change"
                         value={variationForm.data.description}
                         onChange={(e) => variationForm.setData('description', e.target.value)}
-                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                         required
                     />
                     <div className="grid grid-cols-2 gap-3">
@@ -82,13 +82,13 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
                             placeholder="Amount (£)"
                             value={variationForm.data.variation_amount}
                             onChange={(e) => variationForm.setData('variation_amount', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#161616] focus:border-[#161616]"
                             required
                         />
                         <select
                             value={variationForm.data.state}
                             onChange={(e) => variationForm.setData('state', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
                         >
                             <option value="Draft">Draft</option>
                             <option value="Approved">Approved</option>
@@ -127,7 +127,7 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
                         <select
                             value={budgetForm.data.category_id}
                             onChange={(e) => budgetForm.setData('category_id', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             required
                         >
                             {categories.map((c) => (
@@ -140,7 +140,7 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
                             placeholder="Budget Amount (£)"
                             value={budgetForm.data.budget_amount}
                             onChange={(e) => budgetForm.setData('budget_amount', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#161616] focus:border-[#161616]"
                             required
                         />
                     </div>

@@ -142,7 +142,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 type="text"
                                 value={data.project_code}
                                 onChange={(e) => setData('project_code', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono focus:ring-[#161616] focus:border-[#161616]"
                                 required
                             />
                             {errors.project_code && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.project_code}</p>}
@@ -154,7 +154,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 <button
                                     type="button"
                                     onClick={toggleClientMode}
-                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#DF0A14] hover:text-[#B80810] transition"
+                                    className="inline-flex items-center gap-1 text-xs font-bold text-[#161616] hover:text-black hover:underline transition"
                                 >
                                     {isNewClient ? (
                                         <>
@@ -176,7 +176,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                         value={data.new_client_name}
                                         onChange={(e) => setData('new_client_name', e.target.value)}
                                         placeholder="Enter new client or company name..."
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     <p className="text-[11px] text-[#666666] mt-1">
@@ -189,7 +189,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                     <select
                                         value={data.client_id}
                                         onChange={(e) => setData('client_id', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     >
                                         <option value="">Select a Client</option>
@@ -209,7 +209,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 value={data.title}
                                 onChange={(e) => setData('title', e.target.value)}
                                 placeholder="e.g. 3-Storey Villa Interior Fitout & Electrical"
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                 required
                             />
                             {errors.title && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.title}</p>}
@@ -220,7 +220,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                             <select
                                 value={data.category}
                                 onChange={(e) => setData('category', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             >
                                 <option value="Renovation">Renovation</option>
                                 <option value="Construction">Construction</option>
@@ -239,7 +239,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 value={data.contract_amount}
                                 onChange={(e) => setData('contract_amount', e.target.value)}
                                 placeholder="e.g. 50000.00"
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14] font-semibold"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616] font-semibold"
                                 required
                             />
                             {errors.contract_amount && <p className="text-xs text-[#DF0A14] mt-1 font-semibold">{errors.contract_amount}</p>}
@@ -251,7 +251,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 type="date"
                                 value={data.planned_start_date}
                                 onChange={(e) => setData('planned_start_date', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -261,7 +261,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 type="date"
                                 value={data.planned_end_date}
                                 onChange={(e) => setData('planned_end_date', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -270,7 +270,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                             <select
                                 value={data.status}
                                 onChange={(e) => setData('status', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             >
                                 <option value="Draft">Draft</option>
                                 <option value="Quoted">Quoted</option>
@@ -284,7 +284,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                             <select
                                 value={data.priority}
                                 onChange={(e) => setData('priority', e.target.value)}
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             >
                                 <option value="Low">Low</option>
                                 <option value="Medium">Medium</option>
@@ -299,7 +299,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 value={data.site_address}
                                 onChange={(e) => setData('site_address', e.target.value)}
                                 placeholder="Site location, street, city"
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -310,7 +310,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 value={data.internal_contact}
                                 onChange={(e) => setData('internal_contact', e.target.value)}
                                 placeholder="Assigned site manager or engineer"
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             />
                         </div>
 
@@ -321,7 +321,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 value={data.description}
                                 onChange={(e) => setData('description', e.target.value)}
                                 placeholder="Key deliverables, contractual scope, specifications..."
-                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             ></textarea>
                         </div>
                     </div>
@@ -331,7 +331,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <h3 className="text-base font-bold text-[#161616] flex items-center gap-2">
-                                    <Users className="w-4 h-4 text-[#DF0A14]" />
+                                    <Users className="w-4 h-4 text-[#161616]" />
                                     <span>Assign Site Workforce &amp; Salaries</span>
                                     <span className="text-xs px-2 py-0.5 rounded-full bg-[#F5F5F5] text-[#666666] font-semibold border border-[#D1D1D1]">
                                         Optional · {data.workers.length} {data.workers.length === 1 ? 'Worker' : 'Workers'}
@@ -346,7 +346,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                 onClick={addWorkerRow}
                                 className="inline-flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] text-xs font-bold px-3.5 py-2 rounded-xl shadow-xs transition active:scale-95 self-start sm:self-auto"
                             >
-                                <Plus className="w-3.5 h-3.5 text-[#DF0A14]" />
+                                <Plus className="w-3.5 h-3.5 text-[#161616]" />
                                 Assign Worker
                             </button>
                         </div>
@@ -385,7 +385,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                                         onClick={() => updateWorkerRow(idx, 'mode', 'new')}
                                                         className={`text-xs font-bold px-2.5 py-1 rounded-md transition ${
                                                             workerRow.mode === 'new'
-                                                                ? 'bg-[#DF0A14] text-[#FFFFFF]'
+                                                                ? 'bg-[#161616] text-[#FFFFFF]'
                                                                 : 'text-[#666666] hover:text-[#161616]'
                                                         }`}
                                                     >
@@ -396,7 +396,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                                 <button
                                                     type="button"
                                                     onClick={() => removeWorkerRow(idx)}
-                                                    className="p-1.5 rounded-lg text-[#888888] hover:text-[#DF0A14] hover:bg-white transition"
+                                                    className="p-1.5 rounded-lg text-[#888888] hover:text-red-600 hover:bg-white transition"
                                                     title="Remove Worker"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
@@ -415,7 +415,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                                             <select
                                                                 value={workerRow.worker_id}
                                                                 onChange={(e) => updateWorkerRow(idx, 'worker_id', e.target.value)}
-                                                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs sm:text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3"
+                                                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs sm:text-sm font-semibold focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                                                                 required
                                                             >
                                                                 <option value="">Choose a registered worker...</option>
@@ -436,7 +436,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                                                 placeholder="Enter worker full name"
                                                                 value={workerRow.name}
                                                                 onChange={(e) => updateWorkerRow(idx, 'name', e.target.value)}
-                                                                className={`w-full bg-[#FFFFFF] border text-[#161616] rounded-xl text-xs sm:text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3 ${
+                                                                className={`w-full bg-[#FFFFFF] border text-[#161616] rounded-xl text-xs sm:text-sm focus:ring-[#161616] focus:border-[#161616] py-2 px-3 ${
                                                                     nameDuplicate ? 'border-[#DF0A14] ring-1 ring-[#DF0A14]' : 'border-[#D1D1D1]'
                                                                 }`}
                                                                 required
@@ -463,7 +463,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                                     <select
                                                         value={workerRow.rate_type}
                                                         onChange={(e) => updateWorkerRow(idx, 'rate_type', e.target.value)}
-                                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs sm:text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3"
+                                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs sm:text-sm font-semibold focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                                                     >
                                                         <option value="Daily">Daily Rate</option>
                                                         <option value="Hourly">Hourly Rate</option>
@@ -483,7 +483,7 @@ export default function Create({ clients, categories, workers, suggestedCode }: 
                                                         placeholder="e.g. 150.00"
                                                         value={workerRow.rate_amount}
                                                         onChange={(e) => updateWorkerRow(idx, 'rate_amount', e.target.value)}
-                                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs sm:text-sm font-semibold focus:ring-[#DF0A14] focus:border-[#DF0A14] py-2 px-3 tabular-nums"
+                                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs sm:text-sm font-semibold focus:ring-[#161616] focus:border-[#161616] py-2 px-3 tabular-nums"
                                                         required
                                                     />
                                                     {errors[`workers.${idx}.rate_amount` as keyof typeof errors] && (

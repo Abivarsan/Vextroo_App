@@ -31,9 +31,9 @@ export default function StatCard({
             valueColor: 'text-[#161616]',
         },
         accent: {
-            border: 'border-[#DF0A14]/30',
-            iconBg: 'bg-[#DF0A14]/10',
-            iconColor: 'text-[#DF0A14]',
+            border: 'border-[#D1D1D1]',
+            iconBg: 'bg-[#161616]/5',
+            iconColor: 'text-[#161616]',
             valueColor: 'text-[#161616]',
         },
         success: {

@@ -44,7 +44,7 @@ export default function Show({ project, categories, staffUsers = [] }: ProjectSh
                             >
                                 <ArrowLeft className="w-4 h-4" />
                             </Link>
-                            <span className="font-mono text-sm px-2.5 py-1 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
+                            <span className="font-mono text-sm px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold">
                                 {project.project_code}
                             </span>
                             <h1 className="text-xl font-extrabold text-[#161616]">{project.title}</h1>
@@ -60,7 +60,7 @@ export default function Show({ project, categories, staffUsers = [] }: ProjectSh
                             href={route('expenses.create', { project_id: project.id })}
                             className="inline-flex items-center gap-1.5 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95"
                         >
-                            <Plus className="w-3.5 h-3.5 text-[#DF0A14]" />
+                            <Plus className="w-3.5 h-3.5 text-[#161616]" />
                             <span>Log Expense</span>
                         </Link>
                         <Link
@@ -87,7 +87,7 @@ export default function Show({ project, categories, staffUsers = [] }: ProjectSh
                         onClick={() => setActiveTab(tab.key)}
                         className={`whitespace-nowrap px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all duration-200 ${
                             activeTab === tab.key
-                                ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm shadow-[#DF0A14]/25'
+                                ? 'bg-[#161616] text-[#FFFFFF] shadow-sm'
                                 : 'bg-[#FFFFFF] border border-[#D1D1D1] text-[#555555] hover:text-[#161616] hover:bg-[#F5F5F5]'
                         }`}
                     >

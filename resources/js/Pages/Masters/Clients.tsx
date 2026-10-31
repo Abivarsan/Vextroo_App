@@ -142,7 +142,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search by name, code, phone, address..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] transition"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                         {search && (
                             <button
@@ -186,7 +186,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                                 <button
                                                     type="button"
                                                     onClick={() => setSearch('')}
-                                                    className="mt-1 text-xs font-bold text-[#DF0A14] hover:underline"
+                                                    className="mt-1 text-xs font-bold text-[#161616] hover:underline"
                                                 >
                                                     Clear search
                                                 </button>
@@ -199,7 +199,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                             ) : (
                                 clients.data.map((c) => (
                                     <tr key={c.id} className="hover:bg-[#F9F9F9] transition-colors">
-                                        <td className="px-4 py-3 font-mono font-bold text-[#DF0A14] whitespace-nowrap">
+                                        <td className="px-4 py-3 font-mono font-bold text-[#161616] whitespace-nowrap">
                                             {c.client_code}
                                         </td>
                                         <td className="px-4 py-3">
@@ -267,7 +267,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                 href={link.url || '#'}
                                 className={`px-3 py-1 text-sm rounded ${
                                     link.active
-                                        ? 'bg-[#DF0A14] text-[#FFFFFF] font-bold'
+                                        ? 'bg-[#161616] text-[#FFFFFF] font-bold'
                                         : link.url
                                         ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1]'
                                         : 'text-[#888888] pointer-events-none'
@@ -303,7 +303,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                         type="text"
                                         value={data.client_code}
                                         onChange={(e) => setData('client_code', e.target.value)}
-                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.client_code && <p className="text-xs text-[#DF0A14] mt-1">{errors.client_code}</p>}
@@ -317,7 +317,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                         value={data.name}
                                         onChange={(e) => setData('name', e.target.value)}
                                         placeholder="e.g. John Perera"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.name && <p className="text-xs text-[#DF0A14] mt-1">{errors.name}</p>}
@@ -333,7 +333,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                     value={data.organization}
                                     onChange={(e) => setData('organization', e.target.value)}
                                     placeholder="e.g. Prime Residencies PLC"
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.organization && <p className="text-xs text-[#DF0A14] mt-1">{errors.organization}</p>}
                             </div>
@@ -348,7 +348,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
                                         placeholder="e.g. +44 20 7946 0991"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.phone && <p className="text-xs text-[#DF0A14] mt-1">{errors.phone}</p>}
                                 </div>
@@ -361,7 +361,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                         value={data.email}
                                         onChange={(e) => setData('email', e.target.value)}
                                         placeholder="e.g. billing@prime.co.uk"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.email && <p className="text-xs text-[#DF0A14] mt-1">{errors.email}</p>}
                                 </div>
@@ -376,7 +376,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                     value={data.billing_address}
                                     onChange={(e) => setData('billing_address', e.target.value)}
                                     placeholder="e.g. 10 Downing Street, London SW1A 2AA"
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.billing_address && <p className="text-xs text-[#DF0A14] mt-1">{errors.billing_address}</p>}
                             </div>
@@ -390,7 +390,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. Preferred billing schedule, special contract terms..."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>

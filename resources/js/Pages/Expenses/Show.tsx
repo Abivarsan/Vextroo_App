@@ -104,7 +104,7 @@ export default function Show({ expense }: Props) {
             header={
                 <div className="flex justify-between items-center">
                     <div className="flex items-center space-x-3">
-                        <span className="font-mono text-sm px-2.5 py-1 rounded bg-[#DF0A14]/10 text-[#DF0A14] border border-[#DF0A14]/20 font-bold">
+                        <span className="font-mono text-sm px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold">
                             {expense.expense_code}
                         </span>
                         <h1 className="text-xl font-bold text-[#161616]">
@@ -213,7 +213,7 @@ export default function Show({ expense }: Props) {
                                                 Company Overhead
                                             </span>
                                         ) : a.project ? (
-                                            <Link href={route('projects.show', a.project.id)} className="text-[#DF0A14] font-semibold hover:underline">
+                                            <Link href={route('projects.show', a.project.id)} className="text-[#161616] font-semibold hover:underline">
                                                 {a.project.project_code} - {a.project.title}
                                             </Link>
                                         ) : (
@@ -275,7 +275,7 @@ export default function Show({ expense }: Props) {
                                 href={`/storage/${doc.file_path}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center space-x-2 px-3 py-2 rounded-xl border border-[#D1D1D1] bg-[#F5F5F5] hover:bg-[#EAEAEA] text-sm text-[#DF0A14] font-semibold transition shadow-xs"
+                                className="flex items-center space-x-2 px-3 py-2 rounded-xl border border-[#D1D1D1] bg-[#F5F5F5] hover:bg-[#EAEAEA] text-sm text-[#161616] font-semibold transition shadow-xs"
                             >
                                 <span>📄 {doc.file_name}</span>
                                 <span className="text-xs text-[#888888]">({Math.round(doc.file_size / 1024)} KB)</span>
@@ -301,7 +301,7 @@ export default function Show({ expense }: Props) {
                                     value={voidForm.data.void_reason}
                                     onChange={(e) => voidForm.setData('void_reason', e.target.value)}
                                     placeholder="State why this expense is being voided..."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 ></textarea>
                             </div>
@@ -341,7 +341,7 @@ export default function Show({ expense }: Props) {
                                     type="date"
                                     value={settleForm.data.payment_date}
                                     onChange={(e) => settleForm.setData('payment_date', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                             </div>
@@ -353,7 +353,7 @@ export default function Show({ expense }: Props) {
                                     max={expense.outstanding_balance}
                                     value={settleForm.data.amount}
                                     onChange={(e) => settleForm.setData('amount', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                             </div>
@@ -362,7 +362,7 @@ export default function Show({ expense }: Props) {
                                 <select
                                     value={settleForm.data.method}
                                     onChange={(e) => settleForm.setData('method', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                 >
                                     <option value="Cash">Cash</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
@@ -376,7 +376,7 @@ export default function Show({ expense }: Props) {
                                     placeholder="Cheque # or transfer ref"
                                     value={settleForm.data.reference}
                                     onChange={(e) => settleForm.setData('reference', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                 />
                             </div>
                             <div className="flex justify-end space-x-2">

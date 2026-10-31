@@ -39,7 +39,7 @@ export default function ExpensesTab({ project }: Props) {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                     <div>
                         <h2 className="text-base sm:text-lg font-extrabold text-[#161616] flex items-center gap-2">
-                            <Receipt className="w-5 h-5 text-[#DF0A14]" />
+                            <Receipt className="w-5 h-5 text-[#161616]" />
                             <span>Direct Project Expenses ({project.expense_allocations.length})</span>
                         </h2>
                         <p className="text-xs text-[#666666] mt-0.5">
@@ -77,8 +77,8 @@ export default function ExpensesTab({ project }: Props) {
                                 onClick={() => setSelectedCategory(cat)}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
                                     selectedCategory === cat
-                                        ? 'bg-[#DF0A14] text-white border-[#DF0A14] shadow-sm'
-                                        : 'bg-[#F8F9FA] text-[#161616] border-[#D1D1D1] hover:border-[#DF0A14]/50'
+                                        ? 'bg-[#161616] text-white border-[#161616] shadow-sm'
+                                        : 'bg-[#F8F9FA] text-[#161616] border-[#D1D1D1] hover:border-[#888888]'
                                 }`}
                             >
                                 {cat}: <span className="font-extrabold">{formatCurrency(total)}</span>
@@ -119,7 +119,7 @@ export default function ExpensesTab({ project }: Props) {
                                             <div className="text-xs text-[#666666] mt-0.5">{a.description}</div>
                                         )}
                                     </td>
-                                    <td className="py-3 px-4 font-mono text-xs font-semibold text-[#DF0A14]">
+                                    <td className="py-3 px-4 font-mono text-xs font-semibold text-[#161616]">
                                         <Link href={route('expenses.show', a.expense.id)} className="hover:underline">
                                             {a.expense.expense_code}
                                         </Link>

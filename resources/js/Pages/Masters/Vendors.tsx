@@ -145,7 +145,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search by name, code, phone, bank..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14] transition"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                         {search && (
                             <button
@@ -190,7 +190,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                                 <button
                                                     type="button"
                                                     onClick={() => setSearch('')}
-                                                    className="mt-1 text-xs font-bold text-[#DF0A14] hover:underline"
+                                                    className="mt-1 text-xs font-bold text-[#161616] hover:underline"
                                                 >
                                                     Clear search
                                                 </button>
@@ -203,7 +203,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                             ) : (
                                 vendors.data.map((v) => (
                                     <tr key={v.id} className="hover:bg-[#F9F9F9] transition-colors">
-                                        <td className="px-4 py-3 font-mono font-bold text-[#DF0A14] whitespace-nowrap">
+                                        <td className="px-4 py-3 font-mono font-bold text-[#161616] whitespace-nowrap">
                                             {v.vendor_code}
                                         </td>
                                         <td className="px-4 py-3">
@@ -281,7 +281,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                 href={link.url || '#'}
                                 className={`px-3 py-1 text-sm rounded ${
                                     link.active
-                                        ? 'bg-[#DF0A14] text-[#FFFFFF] font-bold'
+                                        ? 'bg-[#161616] text-[#FFFFFF] font-bold'
                                         : link.url
                                         ? 'bg-[#FFFFFF] text-[#161616] hover:bg-[#F5F5F5] border border-[#D1D1D1]'
                                         : 'text-[#888888] pointer-events-none'
@@ -317,7 +317,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                         type="text"
                                         value={data.vendor_code}
                                         onChange={(e) => setData('vendor_code', e.target.value)}
-                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full font-mono bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                     {errors.vendor_code && <p className="text-xs text-[#DF0A14] mt-1">{errors.vendor_code}</p>}
@@ -329,7 +329,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                     <select
                                         value={data.type}
                                         onChange={(e) => setData('type', e.target.value)}
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     >
                                         <option value="supplier">Material Supplier</option>
@@ -348,7 +348,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                     value={data.name}
                                     onChange={(e) => setData('name', e.target.value)}
                                     placeholder="e.g. London ReadyMix Concrete Ltd"
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 >
                                 </input>
@@ -365,7 +365,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
                                         placeholder="e.g. +44 20 7123 4567"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.phone && <p className="text-xs text-[#DF0A14] mt-1">{errors.phone}</p>}
                                 </div>
@@ -378,7 +378,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                         value={data.email}
                                         onChange={(e) => setData('email', e.target.value)}
                                         placeholder="e.g. accounts@londonreadymix.co.uk"
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                     {errors.email && <p className="text-xs text-[#DF0A14] mt-1">{errors.email}</p>}
                                 </div>
@@ -393,7 +393,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                     value={data.bank_reference}
                                     onChange={(e) => setData('bank_reference', e.target.value)}
                                     placeholder="e.g. Barclays Bank - Sort 20-00-00 Acc 12345678"
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.bank_reference && <p className="text-xs text-[#DF0A14] mt-1">{errors.bank_reference}</p>}
                             </div>
@@ -407,7 +407,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                                     value={data.notes}
                                     onChange={(e) => setData('notes', e.target.value)}
                                     placeholder="e.g. 30 days credit facility granted."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                                 />
                                 {errors.notes && <p className="text-xs text-[#DF0A14] mt-1">{errors.notes}</p>}
                             </div>

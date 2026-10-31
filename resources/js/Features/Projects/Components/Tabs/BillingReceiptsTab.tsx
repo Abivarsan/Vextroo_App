@@ -14,7 +14,7 @@ export default function BillingReceiptsTab({ project }: Props) {
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
                 <div className="flex justify-between items-center mb-4">
                     <h2 className="text-base font-bold text-[#161616]">Client Invoices / Requests</h2>
-                    <Link href={route('finance.invoices')} className="text-xs text-[#DF0A14] font-bold hover:underline">
+                    <Link href={route('finance.invoices')} className="text-xs text-[#161616] font-bold hover:underline">
                         + Issue Invoice
                     </Link>
                 </div>
@@ -25,7 +25,7 @@ export default function BillingReceiptsTab({ project }: Props) {
                             className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center"
                         >
                             <div>
-                                <div className="font-mono font-bold text-[#DF0A14] text-xs">{inv.invoice_number}</div>
+                                <div className="font-mono font-bold text-[#161616] text-xs">{inv.invoice_number}</div>
                                 <div className="text-xs text-[#666666]">Issued: {inv.issue_date}</div>
                             </div>
                             <div className="text-right">
@@ -46,7 +46,7 @@ export default function BillingReceiptsTab({ project }: Props) {
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
                 <div className="flex justify-between items-center mb-4">
                     <h2 className="text-base font-bold text-[#161616]">Client Cash Receipts</h2>
-                    <Link href={route('finance.receipts')} className="text-xs text-[#DF0A14] font-bold hover:underline">
+                    <Link href={route('finance.receipts')} className="text-xs text-[#161616] font-bold hover:underline">
                         + Record Receipt
                     </Link>
                 </div>

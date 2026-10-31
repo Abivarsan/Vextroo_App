@@ -14,7 +14,7 @@ export default function ResponsiveNavLink({
             className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 ease-in-out focus:outline-none active:scale-[0.98] ${
                 active
                     ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-md shadow-[#DF0A14]/25 font-bold'
-                    : 'text-[#161616] hover:bg-[#F2F2F2] hover:text-[#DF0A14]'
+                    : 'text-[#161616] hover:bg-[#F2F2F2] hover:text-[#000000]'
             } ${className}`}
         >
             {Icon && <Icon className={`w-4 h-4 mr-3 flex-shrink-0 ${active ? 'text-[#FFFFFF]' : 'text-[#666666]'}`} />}

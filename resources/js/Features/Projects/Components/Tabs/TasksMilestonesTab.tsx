@@ -127,7 +127,7 @@ export default function TasksMilestonesTab({
                         onClick={() => setTaskFilter('all')}
                         className={`text-xs px-3 py-1.5 rounded-lg font-bold transition-colors ${
                             taskFilter === 'all'
-                                ? 'bg-[#DF0A14] text-[#FFFFFF] shadow-sm'
+                                ? 'bg-[#161616] text-[#FFFFFF] shadow-sm'
                                 : 'bg-[#FFFFFF] text-[#161616] border border-[#D1D1D1] hover:bg-[#F5F5F5]'
                         }`}
                     >
@@ -191,7 +191,7 @@ export default function TasksMilestonesTab({
                                         className={`mt-0.5 h-6 w-6 rounded-full flex items-center justify-center border text-xs font-bold transition-colors shrink-0 ${
                                             t.status === 'Completed'
                                                 ? 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700'
-                                                : 'border-[#D1D1D1] hover:border-[#DF0A14] text-transparent hover:text-[#DF0A14]'
+                                                : 'border-[#D1D1D1] hover:border-emerald-600 text-transparent hover:text-emerald-600'
                                         }`}
                                     >
                                         ✓
@@ -309,7 +309,7 @@ export default function TasksMilestonesTab({
                             <button
                                 type="button"
                                 onClick={onOpenCreateModal}
-                                className="mt-3 text-xs font-bold text-[#DF0A14] hover:underline"
+                                className="mt-3 text-xs font-bold text-[#161616] hover:underline"
                             >
                                 + Add a new task now
                             </button>

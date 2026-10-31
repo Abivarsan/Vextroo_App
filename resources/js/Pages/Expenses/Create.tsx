@@ -130,7 +130,7 @@ export default function Create({
                         </Link>
                         <div>
                             <h1 className="text-xl font-extrabold text-[#161616] flex items-center gap-2">
-                                <Receipt className="w-5 h-5 text-[#DF0A14]" />
+                                <Receipt className="w-5 h-5 text-[#161616]" />
                                 <span>Log Site Expense</span>
                             </h1>
                             <p className="text-xs text-[#666666]">
@@ -193,7 +193,7 @@ export default function Create({
                                                 setData('lines', updated);
                                             }
                                         }}
-                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
                                         required={!primaryLine.is_overhead}
                                     >
                                         {projects.map((p) => (
@@ -215,7 +215,7 @@ export default function Create({
                                         type="date"
                                         value={data.expense_date}
                                         onChange={(e) => setData('expense_date', e.target.value)}
-                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-medium focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-medium focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                 </div>
@@ -234,7 +234,7 @@ export default function Create({
                                             setData('vendor_id', '');
                                             setData('vendor_name_adhoc', '');
                                         }}
-                                        className="text-xs font-bold text-[#DF0A14] hover:underline"
+                                        className="text-xs font-bold text-[#161616] hover:underline"
                                     >
                                         {useCustomVendor
                                             ? '← Select from Saved Suppliers'
@@ -249,7 +249,7 @@ export default function Create({
                                             setData('vendor_id', e.target.value);
                                             setData('vendor_name_adhoc', '');
                                         }}
-                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                     >
                                         <option value="">Select a supplier (e.g. Wickes, TradePoint, B&amp;Q)...</option>
                                         {vendors.map((v) => (
@@ -267,7 +267,7 @@ export default function Create({
                                             setData('vendor_id', '');
                                         }}
                                         placeholder="Type store or supplier name (e.g. Shell Fuel, Tesco, Local Hardware)..."
-                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full h-11 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                         autoFocus
                                     />
                                 )}
@@ -296,8 +296,8 @@ export default function Create({
                                                 onClick={() => updateLine(0, 'category_id', String(c.id))}
                                                 className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
                                                     isSelected
-                                                        ? 'bg-[#DF0A14] text-white border-[#DF0A14] shadow-sm'
-                                                        : 'bg-[#F8F9FA] text-[#444444] border-[#D1D1D1] hover:border-[#DF0A14]/50 hover:text-[#161616]'
+                                                        ? 'bg-[#161616] text-white border-[#161616] shadow-sm'
+                                                        : 'bg-[#F8F9FA] text-[#444444] border-[#D1D1D1] hover:border-[#888888] hover:text-[#161616]'
                                                 }`}
                                             >
                                                 {c.name}
@@ -329,7 +329,7 @@ export default function Create({
                                             setData('lines', updated);
                                         }}
                                         placeholder="0.00"
-                                        className="w-full h-12 bg-[#FFFFFF] border-2 border-[#D1D1D1] text-[#161616] rounded-xl text-base font-extrabold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full h-12 bg-[#FFFFFF] border-2 border-[#D1D1D1] text-[#161616] rounded-xl text-base font-extrabold focus:ring-[#161616] focus:border-[#161616]"
                                         required
                                     />
                                 </div>
@@ -343,7 +343,7 @@ export default function Create({
                                         value={primaryLine.description}
                                         onChange={(e) => updateLine(0, 'description', e.target.value)}
                                         placeholder="e.g. Timber, plasterboard, diesel fuel, crew lunch..."
-                                        className="w-full h-12 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                        className="w-full h-12 bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                     />
                                 </div>
                             </div>
@@ -368,7 +368,7 @@ export default function Create({
                                     <div className="text-[11px] font-bold uppercase text-[#888888]">
                                         Voucher Total
                                     </div>
-                                    <div className="text-2xl font-black text-[#DF0A14]">
+                                    <div className="text-2xl font-black text-[#161616]">
                                         {formatCurrency(calculateTotal())}
                                     </div>
                                 </div>
@@ -413,7 +413,7 @@ export default function Create({
                                             type="text"
                                             value={data.expense_code}
                                             onChange={(e) => setData('expense_code', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-mono focus:ring-[#161616] focus:border-[#161616]"
                                             required
                                         />
                                         {errors.expense_code && (
@@ -431,7 +431,7 @@ export default function Create({
                                             type="date"
                                             value={data.expense_date}
                                             onChange={(e) => setData('expense_date', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                             required
                                         />
                                     </div>
@@ -443,7 +443,7 @@ export default function Create({
                                         <select
                                             value={data.state}
                                             onChange={(e) => setData('state', e.target.value)}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
                                         >
                                             <option value="Posted">Posted (Confirm Cost Immediately)</option>
                                             <option value="Draft">Draft (Hold from Costing)</option>
@@ -460,7 +460,7 @@ export default function Create({
                                                 setData('vendor_id', e.target.value);
                                                 if (e.target.value) setData('vendor_name_adhoc', '');
                                             }}
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                         >
                                             <option value="">-- Select Registered Vendor --</option>
                                             {vendors.map((v) => (
@@ -483,7 +483,7 @@ export default function Create({
                                                 if (e.target.value) setData('vendor_id', '');
                                             }}
                                             placeholder="If one-off store..."
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                         />
                                     </div>
 
@@ -496,7 +496,7 @@ export default function Create({
                                             value={data.invoice_no}
                                             onChange={(e) => setData('invoice_no', e.target.value)}
                                             placeholder="e.g. INV-99201"
-                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#DF0A14] focus:border-[#DF0A14]"
+                                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                                         />
                                     </div>
                                 </div>
@@ -511,7 +511,7 @@ export default function Create({
                                     <button
                                         type="button"
                                         onClick={addLine}
-                                        className="inline-flex items-center gap-1 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#DF0A14] border border-[#DF0A14] text-xs font-bold px-3 py-1.5 rounded-xl transition"
+                                        className="inline-flex items-center gap-1 bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] text-xs font-bold px-3 py-1.5 rounded-xl transition"
                                     >
                                         <Plus className="w-3.5 h-3.5" />
                                         <span>Add Allocation Line</span>
@@ -536,7 +536,7 @@ export default function Create({
                                                             onChange={(e) =>
                                                                 updateLine(index, 'is_overhead', e.target.checked)
                                                             }
-                                                            className="rounded border-[#D1D1D1] text-[#DF0A14]"
+                                                            className="rounded border-[#D1D1D1] text-[#161616] focus:ring-[#161616]"
                                                         />
                                                         <span>Overhead</span>
                                                     </label>
