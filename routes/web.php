@@ -83,9 +83,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/users/{user}/status', [UserController::class, 'toggleStatus'])->name('users.status');
     Route::post('/users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.reset-password');
 
-    // Reports (12 core reports + CSV export)
+    // Reports (12 core reports + CSV/PDF export)
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export', [ReportController::class, 'exportCsv'])->name('reports.export');
+    Route::get('/reports/export-pdf', [ReportController::class, 'exportPdf'])->name('reports.export-pdf');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
