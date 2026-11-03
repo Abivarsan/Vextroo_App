@@ -30,7 +30,6 @@ interface Props {
             line_total: number;
             is_overhead: boolean;
             project?: { id: number; project_code: string; title: string };
-            category: { id: number; name: string };
         }>;
         settlements: Array<{
             id: number;
@@ -195,7 +194,6 @@ export default function Show({ expense }: Props) {
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold tracking-wider">
                             <tr>
                                 <th className="py-3 px-4 text-left">Description</th>
-                                <th className="py-3 px-4 text-left">Category</th>
                                 <th className="py-3 px-4 text-left">Allocated Target</th>
                                 <th className="py-3 px-4 text-right">Quantity</th>
                                 <th className="py-3 px-4 text-right">Unit Price</th>
@@ -206,7 +204,6 @@ export default function Show({ expense }: Props) {
                             {expense.allocations.map((a) => (
                                 <tr key={a.id} className="hover:bg-[#F9F9F9] transition-colors">
                                     <td className="py-3 px-4 font-medium text-[#161616]">{a.description || '—'}</td>
-                                    <td className="py-3 px-4 text-[#666666]">{a.category.name}</td>
                                     <td className="py-3 px-4">
                                         {a.is_overhead ? (
                                             <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">

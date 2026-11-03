@@ -7,7 +7,6 @@ interface Worker {
     id: number;
     worker_code: string;
     name: string;
-    trade?: { name: string };
 }
 
 interface ExistingLog {

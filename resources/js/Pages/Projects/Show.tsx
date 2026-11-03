@@ -17,7 +17,7 @@ import { ArrowLeft, Plus, CalendarCheck } from 'lucide-react';
 
 export type { TaskItem } from '@/Features/Projects/Types/project.types';
 
-export default function Show({ project, categories, staffUsers = [] }: ProjectShowProps) {
+export default function Show({ project, staffUsers = [] }: ProjectShowProps) {
     const [activeTab, setActiveTab] = useState<'summary' | 'expenses' | 'wages' | 'tasks_billing'>('summary');
     const [isCreateTaskModalOpen, setIsCreateTaskModalOpen] = useState(false);
     const [editingTask, setEditingTask] = useState<TaskItem | null>(null);
@@ -101,7 +101,7 @@ export default function Show({ project, categories, staffUsers = [] }: ProjectSh
                 <div className="space-y-8 animate-fade-in">
                     <OverviewTab project={project} />
                     <FinancialsTab project={project} />
-                    <VariationsBudgetsTab project={project} categories={categories} />
+                    <VariationsBudgetsTab project={project} />
                 </div>
             )}
 

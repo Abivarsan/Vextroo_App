@@ -15,7 +15,6 @@ interface WorkerOption {
 
 interface Props {
     clients: Array<{ id: number; name: string; client_code: string }>;
-    categories: Array<{ id: number; name: string }>;
     workers: WorkerOption[];
     suggestedCode: string;
 }
@@ -28,7 +27,7 @@ interface AssignedWorkerRow {
     rate_type: string;
 }
 
-export default function Create({ clients, categories, workers, suggestedCode }: Props) {
+export default function Create({ clients, workers, suggestedCode }: Props) {
     const [isNewClient, setIsNewClient] = useState(clients.length === 0);
 
     const { data, setData, post, processing, errors } = useForm({

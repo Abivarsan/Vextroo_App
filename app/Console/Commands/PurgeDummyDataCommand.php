@@ -18,7 +18,6 @@ class PurgeDummyDataCommand extends Command
         DB::statement('PRAGMA foreign_keys = OFF;');
 
         $tables = [
-            'project_budgets',
             'project_variations',
             'project_tasks',
             'projects',

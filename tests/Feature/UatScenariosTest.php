@@ -7,7 +7,6 @@ use App\Models\ClientInvoice;
 use App\Models\ClientReceipt;
 use App\Models\Expense;
 use App\Models\ExpenseAllocation;
-use App\Models\ExpenseCategory;
 use App\Models\ExpenseSettlement;
 use App\Models\PayrollEarning;
 use App\Models\PayrollPeriod;

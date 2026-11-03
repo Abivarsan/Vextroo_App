@@ -45,10 +45,6 @@ class Project extends Model
         return $this->belongsTo(Client::class)->withTrashed();
     }
 
-    public function budgets(): HasMany
-    {
-        return $this->hasMany(ProjectBudget::class);
-    }
 
     public function variations(): HasMany
     {

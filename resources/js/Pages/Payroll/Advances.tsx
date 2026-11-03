@@ -7,7 +7,6 @@ interface AdvanceItem {
     id: number;
     worker_code: string;
     worker_name: string;
-    trade: string | null;
     advance_date: string;
     amount: number;
     applied_amount: number;
@@ -124,7 +123,6 @@ export default function Advances({ advances, workers }: Props) {
                             <tr>
                                 <th className="px-4 py-3 text-left">Date</th>
                                 <th className="px-4 py-3 text-left">Worker</th>
-                                <th className="px-4 py-3 text-left">Trade</th>
                                 <th className="px-4 py-3 text-right">Advance Amount</th>
                                 <th className="px-4 py-3 text-right">Applied to Wages</th>
                                 <th className="px-4 py-3 text-right">Remaining Balance</th>
@@ -135,7 +133,7 @@ export default function Advances({ advances, workers }: Props) {
                         <tbody className="divide-y divide-[#EBEBEB]">
                             {advances.data.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="px-4 py-8 text-center text-[#888888]">
+                                    <td colSpan={7} className="px-4 py-8 text-center text-[#888888]">
                                         No wage advances recorded yet. Click "+ Issue Salary Advance" to record one.
                                     </td>
                                 </tr>
@@ -148,9 +146,6 @@ export default function Advances({ advances, workers }: Props) {
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <div className="font-semibold text-[#161616]">{a.worker_name}</div>
                                             <div className="text-xs text-[#161616] font-mono font-medium">{a.worker_code}</div>
-                                        </td>
-                                        <td className="px-4 py-3 text-[#666666] whitespace-nowrap">
-                                            {a.trade || '—'}
                                         </td>
                                         <td className="px-4 py-3 text-right font-bold text-[#161616] whitespace-nowrap">
                                             {formatCurrency(a.amount)}

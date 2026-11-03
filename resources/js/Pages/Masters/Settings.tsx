@@ -11,8 +11,6 @@ interface SettingsData {
 
 interface Props {
     settings: SettingsData;
-    categories?: any[];
-    trades?: any[];
 }
 
 export default function Settings({ settings }: Props) {

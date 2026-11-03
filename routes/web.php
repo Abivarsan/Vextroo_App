@@ -23,7 +23,6 @@ Route::middleware(['auth'])->group(function () {
     // Projects
     Route::resource('projects', ProjectController::class)->only(['index', 'create', 'store', 'show', 'update']);
     Route::post('/projects/{project}/variations', [ProjectController::class, 'storeVariation'])->name('projects.variations.store');
-    Route::post('/projects/{project}/budgets', [ProjectController::class, 'storeBudget'])->name('projects.budgets.store');
     Route::post('/projects/{project}/tasks', [ProjectController::class, 'storeTask'])->name('projects.tasks.store');
     Route::put('/projects/{project}/tasks/{task}', [ProjectController::class, 'updateTask'])->name('projects.tasks.update');
     Route::delete('/projects/{project}/tasks/{task}', [ProjectController::class, 'destroyTask'])->name('projects.tasks.destroy');
@@ -68,13 +67,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/masters/vendors', [MasterRecordController::class, 'storeVendor'])->name('masters.vendors.store');
     Route::post('/masters/vendors/{vendor}/status', [MasterRecordController::class, 'toggleVendorStatus'])->name('masters.vendors.status');
     Route::delete('/masters/vendors/{vendor}', [MasterRecordController::class, 'destroyVendor'])->name('masters.vendors.destroy');
-    Route::get('/settings', [MasterRecordController::class, 'categoriesAndTrades'])->name('settings.index');
-    Route::post('/settings/categories', [MasterRecordController::class, 'storeCategory'])->name('settings.categories.store');
-    Route::post('/settings/categories/{category}/status', [MasterRecordController::class, 'toggleCategoryStatus'])->name('settings.categories.status');
-    Route::delete('/settings/categories/{category}', [MasterRecordController::class, 'destroyCategory'])->name('settings.categories.destroy');
-    Route::post('/settings/trades', [MasterRecordController::class, 'storeTrade'])->name('settings.trades.store');
-    Route::post('/settings/trades/{trade}/status', [MasterRecordController::class, 'toggleTradeStatus'])->name('settings.trades.status');
-    Route::delete('/settings/trades/{trade}', [MasterRecordController::class, 'destroyTrade'])->name('settings.trades.destroy');
+    Route::get('/settings', [MasterRecordController::class, 'settings'])->name('settings.index');
     Route::post('/settings', [MasterRecordController::class, 'updateSettings'])->name('settings.update');
 
     // Staff User Management (Admin only enforced in controller)

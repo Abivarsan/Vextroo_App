@@ -21,18 +21,10 @@ export interface VariationItem {
     decision_date?: string;
 }
 
-export interface BudgetItem {
-    id: number;
-    category_id: number;
-    budget_amount: number;
-    category: { name: string };
-}
-
 export interface ExpenseAllocationItem {
     id: number;
     description?: string;
     line_total: number;
-    category: { name: string };
     expense: {
         id: number;
         expense_code: string;
@@ -47,7 +39,6 @@ export interface WorkerWageSummaryItem {
     worker_id: number;
     worker_code: string;
     worker_name: string;
-    trade_name?: string;
     days_worked: number;
     hours_worked: number;
     daily_rate: number;
@@ -59,7 +50,6 @@ export interface ProjectWorkLogItem {
     work_date: string;
     worker_code: string;
     worker_name: string;
-    trade_name?: string;
     attendance_state: string;
     days: number;
     hours: number;
@@ -110,7 +100,6 @@ export interface ProjectDetail {
     description?: string;
     closure_notes?: string;
     client: { id: number; name: string; phone?: string; email?: string } | null;
-    budgets: BudgetItem[];
     variations: VariationItem[];
     tasks: TaskItem[];
     expense_allocations: ExpenseAllocationItem[];
@@ -122,6 +111,5 @@ export interface ProjectDetail {
 
 export interface ProjectShowProps {
     project: ProjectDetail;
-    categories: Array<{ id: number; name: string }>;
     staffUsers?: Array<{ id: number; name: string }>;
 }

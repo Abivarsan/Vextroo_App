@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Client;
 use App\Models\Expense;
 use App\Models\ExpenseAllocation;
-use App\Models\ExpenseCategory;
 use App\Models\ExpenseSettlement;
 use App\Models\PayrollAllocation;
 use App\Models\PayrollEarning;
@@ -76,7 +75,6 @@ class FinancialFormulasTest extends TestCase
             'title' => 'Office Fitting',
             'contract_amount' => 1000000.00,
         ]);
-        $category = ExpenseCategory::first();
 
         // 1. Draft expense
         $draftExpense = Expense::create([
@@ -88,7 +86,6 @@ class FinancialFormulasTest extends TestCase
         ExpenseAllocation::create([
             'expense_id' => $draftExpense->id,
             'project_id' => $project->id,
-            'category_id' => $category->id,
             'quantity' => 1,
             'unit_price' => 80000.00,
             'line_total' => 80000.00,
@@ -135,7 +132,6 @@ class FinancialFormulasTest extends TestCase
             'state' => 'Approved',
         ]);
 
-        $category = ExpenseCategory::first();
         $expense = Expense::create([
             'expense_code' => 'EXP-POSTED-001',
             'expense_date' => now()->toDateString(),
@@ -145,7 +141,6 @@ class FinancialFormulasTest extends TestCase
         ExpenseAllocation::create([
             'expense_id' => $expense->id,
             'project_id' => $project->id,
-            'category_id' => $category->id,
             'line_total' => 1250000.00,
         ]);
 

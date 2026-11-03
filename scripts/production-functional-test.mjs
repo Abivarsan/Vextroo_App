@@ -500,7 +500,6 @@ async function main() {
                 payment_method: 'Bank Transfer',
                 allocations: [
                     {
-                        category_id: 1,
                         project_id: prj21.id,
                         line_total: -500,
                         description: 'Negative boundary test',

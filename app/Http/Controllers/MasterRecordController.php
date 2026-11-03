@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AuditEvent;
 use App\Models\Client;
-use App\Models\ExpenseCategory;
 use App\Models\SystemSetting;
-use App\Models\Trade;
 use App\Models\Vendor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -157,10 +155,8 @@ class MasterRecordController extends Controller
         return back()->with('success', "Vendor {$vendorName} deleted successfully.");
     }
 
-    public function categoriesAndTrades(): Response
+    public function settings(): Response
     {
-        $categories = ExpenseCategory::withCount(['allocations', 'budgets'])->get();
-        $trades = Trade::withCount('workers')->get();
         $settings = [
             'currency' => SystemSetting::get('currency', 'GBP'),
             'timezone' => SystemSetting::get('timezone', 'Europe/London'),
@@ -169,92 +165,8 @@ class MasterRecordController extends Controller
         ];
 
         return Inertia::render('Masters/Settings', [
-            'categories' => $categories,
-            'trades' => $trades,
             'settings' => $settings,
         ]);
-    }
-
-    public function storeCategory(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'description' => ['nullable', 'string'],
-        ]);
-
-        ExpenseCategory::create(array_merge($validated, ['status' => 'active']));
-        return back()->with('success', 'Expense category created.');
-    }
-
-    public function toggleCategoryStatus(ExpenseCategory $category): RedirectResponse
-    {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized action. Only administrators can change category status.');
-        }
-
-        $newStatus = $category->status === 'active' ? 'inactive' : 'active';
-        $category->update(['status' => $newStatus]);
-
-        AuditEvent::log('updated', 'ExpenseCategory', $category->id, null, ['status' => $newStatus]);
-
-        return back()->with('success', "Expense category '{$category->name}' marked as {$newStatus}.");
-    }
-
-    public function destroyCategory(ExpenseCategory $category): RedirectResponse
-    {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized action. Only administrators can delete categories.');
-        }
-
-        $name = $category->name;
-        $beforeState = $category->toArray();
-
-        $category->delete();
-
-        AuditEvent::log('deleted', 'ExpenseCategory', $category->id, $beforeState, null);
-
-        return back()->with('success', "Expense category '{$name}' deleted successfully.");
-    }
-
-    public function storeTrade(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'description' => ['nullable', 'string'],
-        ]);
-
-        Trade::create(array_merge($validated, ['status' => 'active']));
-        return back()->with('success', 'Trade created.');
-    }
-
-    public function toggleTradeStatus(Trade $trade): RedirectResponse
-    {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized action. Only administrators can change trade status.');
-        }
-
-        $newStatus = $trade->status === 'active' ? 'inactive' : 'active';
-        $trade->update(['status' => $newStatus]);
-
-        AuditEvent::log('updated', 'Trade', $trade->id, null, ['status' => $newStatus]);
-
-        return back()->with('success', "Trade '{$trade->name}' marked as {$newStatus}.");
-    }
-
-    public function destroyTrade(Trade $trade): RedirectResponse
-    {
-        if (!Auth::user()->isAdmin()) {
-            abort(403, 'Unauthorized action. Only administrators can delete trades.');
-        }
-
-        $name = $trade->name;
-        $beforeState = $trade->toArray();
-
-        $trade->delete();
-
-        AuditEvent::log('deleted', 'Trade', $trade->id, $beforeState, null);
-
-        return back()->with('success', "Trade '{$name}' deleted successfully.");
     }
 
     public function updateSettings(Request $request): RedirectResponse

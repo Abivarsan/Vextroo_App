@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Client;
 use App\Models\Expense;
-use App\Models\ExpenseCategory;
 use App\Models\Project;
 use App\Models\User;
 use App\Models\Vendor;
@@ -122,11 +121,6 @@ class VendorManagementTest extends TestCase
             'status' => 'Active',
             'contract_amount' => 5000000.00,
             'start_date' => now()->toDateString(),
-        ]);
-
-        $category = ExpenseCategory::create([
-            'name' => 'Materials & Consumables',
-            'status' => 'active',
         ]);
 
         $expense = Expense::create([

@@ -13,8 +13,6 @@ ALTER TABLE expense_allocations ALTER COLUMN description TYPE TEXT;
 SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1), (SELECT COUNT(*) > 0 FROM users)),
        setval(pg_get_serial_sequence('clients', 'id'), COALESCE((SELECT MAX(id) FROM clients), 1), (SELECT COUNT(*) > 0 FROM clients)),
        setval(pg_get_serial_sequence('projects', 'id'), COALESCE((SELECT MAX(id) FROM projects), 1), (SELECT COUNT(*) > 0 FROM projects)),
-       setval(pg_get_serial_sequence('expense_categories', 'id'), COALESCE((SELECT MAX(id) FROM expense_categories), 1), (SELECT COUNT(*) > 0 FROM expense_categories)),
-       setval(pg_get_serial_sequence('trades', 'id'), COALESCE((SELECT MAX(id) FROM trades), 1), (SELECT COUNT(*) > 0 FROM trades)),
        setval(pg_get_serial_sequence('vendors', 'id'), COALESCE((SELECT MAX(id) FROM vendors), 1), (SELECT COUNT(*) > 0 FROM vendors)),
        setval(pg_get_serial_sequence('workers', 'id'), COALESCE((SELECT MAX(id) FROM workers), 1), (SELECT COUNT(*) > 0 FROM workers)),
        setval(pg_get_serial_sequence('wage_rates', 'id'), COALESCE((SELECT MAX(id) FROM wage_rates), 1), (SELECT COUNT(*) > 0 FROM wage_rates)),
@@ -34,45 +32,7 @@ FROM (VALUES
 ) AS v(name, username, email, password, role, phone, status)
 WHERE NOT EXISTS (SELECT 1 FROM users u WHERE u.email = v.email OR u.username = v.username);
 
--- 4. Expense Categories (16 items)
-INSERT INTO expense_categories (name, description, status, created_at, updated_at)
-SELECT v.name, v.description, 'active', NOW(), NOW()
-FROM (VALUES
-  ('Fit-out', 'Interior partitions, suspended ceilings, flooring, joinery and shop fittings'),
-  ('Materials', 'Raw building materials, timber, plasterboard, tiles, adhesives, hardware'),
-  ('Electrical', 'Cables, lighting fixtures, consumer units, accessories, conduit'),
-  ('Food', 'Site catering, subsistence and contractor grocery allowances'),
-  ('Skip hire', 'Waste management and refuse skip container rental'),
-  ('Petrol', 'Vehicle fuel, diesel, petrol, mileage and travel fuel receipts'),
-  ('Refrigeration', 'Commercial display chillers, cold room condensing units, pipework'),
-  ('Shoptek payment', 'Contract payments to Shoptek UK Ltd for counters and fittings'),
-  ('Hotel', 'Contractor accommodation, lodge and hotel overnight stays'),
-  ('Transport', 'Haulage, logistics, material transport and taxi fares'),
-  ('Delivery', 'Freight, courier and site delivery drop charges'),
-  ('Other', 'Miscellaneous and sundry site expenses'),
-  ('Office Overhead', 'Administrative, software, management overhead'),
-  ('Subcontractors', 'Specialized trade subcontracting fees'),
-  ('Equipment & Machinery', 'Plant hire, scaffolding, mixers, tools'),
-  ('Site Utilities', 'Temporary water, electricity, site security')
-) AS v(name, description)
-WHERE NOT EXISTS (SELECT 1 FROM expense_categories ec WHERE ec.name = v.name);
-
--- 5. Trades (8 items)
-INSERT INTO trades (name, description, status, created_at, updated_at)
-SELECT v.name, v.description, 'active', NOW(), NOW()
-FROM (VALUES
-  ('Carpentry', 'Woodwork, forms, partitions, joinery'),
-  ('Electrical', 'Conduit, wiring, DB, lighting, power'),
-  ('Plumbing', 'Piping, fittings, sanitary ware'),
-  ('Painting', 'Surface preparation, primer, finishing coats'),
-  ('Tiling', 'Floor & wall tiles, waterproofing, grouting'),
-  ('Fitting & Fabrication', 'Aluminium, steel, glass, gypsum board, shelving'),
-  ('General Labour', 'Site clearing, loading, mixing, assistance'),
-  ('Refrigeration & HVAC', 'Commercial cold rooms, ducting, compressors')
-) AS v(name, description)
-WHERE NOT EXISTS (SELECT 1 FROM trades t WHERE t.name = v.name);
-
--- 6. Clients (2 items)
+-- 4. Clients (2 items)
 INSERT INTO clients (client_code, name, organization, phone, email, billing_address, status, created_at, updated_at)
 VALUES
   ('CLI-021', 'G&P Commercial Properties', 'G&P Holdings Ltd', '+44 115 900 2100', 'contracts@gp-properties.co.uk', '100 Commercial Way, Gainsborough, UK', 'active', NOW(), NOW()),
@@ -120,22 +80,21 @@ VALUES
 ON CONFLICT (vendor_code) DO UPDATE SET
   name = EXCLUDED.name, type = EXCLUDED.type, phone = EXCLUDED.phone, email = EXCLUDED.email, status = EXCLUDED.status, updated_at = NOW();
 
--- 9. Workers (8 items)
-INSERT INTO workers (worker_code, name, trade_id, contact, join_date, status, created_at, updated_at)
-SELECT v.worker_code, v.name, t.id, v.contact, v.join_date, 'active', NOW(), NOW()
+-- 7. Workers (8 items)
+INSERT INTO workers (worker_code, name, contact, join_date, status, created_at, updated_at)
+SELECT v.worker_code, v.name, v.contact, v.join_date, 'active', NOW(), NOW()
 FROM (VALUES
-  ('WRK-001', 'Siri', 'Carpentry', '+44 7700 984636', DATE '2026-09-01'),
-  ('WRK-002', 'Raj', 'General Labour', '+44 7700 938829', DATE '2026-09-01'),
-  ('WRK-003', 'Suganthan', 'Fitting & Fabrication', '+44 7700 958082', DATE '2026-09-01'),
-  ('WRK-004', 'Jasinthan', 'Tiling', '+44 7700 990902', DATE '2026-09-01'),
-  ('WRK-005', 'Kopi', 'Fitting & Fabrication', '+44 7700 937722', DATE '2026-09-01'),
-  ('WRK-006', 'Mathan', 'Electrical', '+44 7700 982182', DATE '2026-09-01'),
-  ('WRK-007', 'Suman', 'Tiling', '+44 7700 983081', DATE '2026-09-01'),
-  ('WRK-008', 'Pakeenthiran', 'Carpentry', '+44 7700 993826', DATE '2026-09-01')
-) AS v(worker_code, name, trade_name, contact, join_date)
-JOIN trades t ON t.name = v.trade_name
+  ('WRK-001', 'Siri', '+44 7700 984636', DATE '2026-09-01'),
+  ('WRK-002', 'Raj', '+44 7700 938829', DATE '2026-09-01'),
+  ('WRK-003', 'Suganthan', '+44 7700 958082', DATE '2026-09-01'),
+  ('WRK-004', 'Jasinthan', '+44 7700 990902', DATE '2026-09-01'),
+  ('WRK-005', 'Kopi', '+44 7700 937722', DATE '2026-09-01'),
+  ('WRK-006', 'Mathan', '+44 7700 982182', DATE '2026-09-01'),
+  ('WRK-007', 'Suman', '+44 7700 983081', DATE '2026-09-01'),
+  ('WRK-008', 'Pakeenthiran', '+44 7700 993826', DATE '2026-09-01')
+) AS v(worker_code, name, contact, join_date)
 ON CONFLICT (worker_code) DO UPDATE SET
-  name = EXCLUDED.name, trade_id = EXCLUDED.trade_id, contact = EXCLUDED.contact, status = EXCLUDED.status, updated_at = NOW();
+  name = EXCLUDED.name, contact = EXCLUDED.contact, status = EXCLUDED.status, updated_at = NOW();
 
 -- 10. Wage Rates (8 items)
 INSERT INTO wage_rates (worker_id, rate_type, rate_amount, valid_from, valid_to, created_at, updated_at)
@@ -239,9 +198,9 @@ JOIN vendors ven ON ven.vendor_code = v.vendor_code
 ON CONFLICT (expense_code) DO UPDATE SET
   total_amount = EXCLUDED.total_amount, state = EXCLUDED.state, notes = EXCLUDED.notes, updated_at = NOW();
 
--- 12. Expense Allocations (77 items)
-INSERT INTO expense_allocations (expense_id, project_id, category_id, description, quantity, unit_price, line_total, is_overhead, created_at, updated_at)
-SELECT e.id, p.id, c.id, e.notes, 1.00, e.total_amount, e.total_amount, FALSE, NOW(), NOW()
+-- 10. Expense Allocations (77 items)
+INSERT INTO expense_allocations (expense_id, project_id, description, quantity, unit_price, line_total, is_overhead, created_at, updated_at)
+SELECT e.id, p.id, e.notes, 1.00, e.total_amount, e.total_amount, FALSE, NOW(), NOW()
 FROM (VALUES
   ('EXP-21-0001', 'PRJ-021', 'Food'),
   ('EXP-21-0002', 'PRJ-021', 'Food'),
@@ -320,10 +279,9 @@ FROM (VALUES
   ('EXP-23-0075', 'PRJ-023', 'Food'),
   ('EXP-23-0076', 'PRJ-023', 'Petrol'),
   ('EXP-23-0077', 'PRJ-023', 'Hotel')
-) AS v(expense_code, project_code, category_name)
+) AS v(expense_code, project_code, cat_tag)
 JOIN expenses e ON e.expense_code = v.expense_code
 JOIN projects p ON p.project_code = v.project_code
-JOIN expense_categories c ON c.name = v.category_name
 WHERE NOT EXISTS (SELECT 1 FROM expense_allocations ea WHERE ea.expense_id = e.id);
 
 -- 13. Work Logs (159 confirmed attendance days)
@@ -546,8 +504,6 @@ WHERE NOT EXISTS (SELECT 1 FROM payroll_allocations pa WHERE pa.earning_id = pe.
 SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE((SELECT MAX(id) FROM users), 1), (SELECT COUNT(*) > 0 FROM users)),
        setval(pg_get_serial_sequence('clients', 'id'), COALESCE((SELECT MAX(id) FROM clients), 1), (SELECT COUNT(*) > 0 FROM clients)),
        setval(pg_get_serial_sequence('projects', 'id'), COALESCE((SELECT MAX(id) FROM projects), 1), (SELECT COUNT(*) > 0 FROM projects)),
-       setval(pg_get_serial_sequence('expense_categories', 'id'), COALESCE((SELECT MAX(id) FROM expense_categories), 1), (SELECT COUNT(*) > 0 FROM expense_categories)),
-       setval(pg_get_serial_sequence('trades', 'id'), COALESCE((SELECT MAX(id) FROM trades), 1), (SELECT COUNT(*) > 0 FROM trades)),
        setval(pg_get_serial_sequence('vendors', 'id'), COALESCE((SELECT MAX(id) FROM vendors), 1), (SELECT COUNT(*) > 0 FROM vendors)),
        setval(pg_get_serial_sequence('workers', 'id'), COALESCE((SELECT MAX(id) FROM workers), 1), (SELECT COUNT(*) > 0 FROM workers)),
        setval(pg_get_serial_sequence('wage_rates', 'id'), COALESCE((SELECT MAX(id) FROM wage_rates), 1), (SELECT COUNT(*) > 0 FROM wage_rates)),

@@ -13,7 +13,6 @@ class ExpenseAllocation extends Model
     protected $fillable = [
         'expense_id',
         'project_id',
-        'category_id',
         'description',
         'quantity',
         'unit_price',
@@ -38,8 +37,4 @@ class ExpenseAllocation extends Model
         return $this->belongsTo(Project::class);
     }
 
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(ExpenseCategory::class, 'category_id')->withTrashed();
-    }
 }

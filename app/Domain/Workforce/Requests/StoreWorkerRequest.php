@@ -23,7 +23,6 @@ class StoreWorkerRequest extends FormRequest
                 Rule::unique('workers', 'name')->whereNull('deleted_at'),
             ],
             'contact' => ['nullable', 'string', 'max:50'],
-            'trade_id' => ['nullable'],
             'join_date' => ['nullable', 'date'],
             'rate_type' => ['required', 'string', 'in:Daily,Hourly,Monthly'],
             'rate_amount' => ['required', 'numeric', 'min:0'],

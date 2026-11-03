@@ -7,7 +7,6 @@ use App\Models\ClientInvoice;
 use App\Models\ClientReceipt;
 use App\Models\Expense;
 use App\Models\ExpenseAllocation;
-use App\Models\ExpenseCategory;
 use App\Models\PayrollAllocation;
 use App\Models\PayrollEarning;
 use App\Models\Project;
@@ -150,7 +149,7 @@ final class GenerateReportAction
 
     protected function getMonthlyCompanyExpenses(string $startDate, string $endDate): array
     {
-        $allocations = ExpenseAllocation::with(['expense.vendor', 'project', 'category'])
+        $allocations = ExpenseAllocation::with(['expense.vendor', 'project'])
             ->whereHas('expense', fn($q) => $q->where('state', 'Posted')->whereDate('expense_date', '>=', $startDate)->whereDate('expense_date', '<=', $endDate))
             ->get();
 
@@ -158,9 +157,8 @@ final class GenerateReportAction
             'date' => $a->expense->expense_date->toDateString(),
             'code' => $a->expense->expense_code,
             'vendor' => $a->expense->vendor?->name ?? 'Ad-hoc',
-            'category' => $a->category->name,
             'target' => $a->is_overhead ? 'Company Overhead' : ($a->project?->project_code ?? 'Unallocated'),
-            'description' => $a->description,
+            'description' => $a->description ?? '—',
             'amount' => number_format((float)$a->line_total, 2),
         ])->toArray();
 
@@ -170,9 +168,8 @@ final class GenerateReportAction
                 ['key' => 'date', 'label' => 'Date'],
                 ['key' => 'code', 'label' => 'Expense Code'],
                 ['key' => 'vendor', 'label' => 'Vendor'],
-                ['key' => 'category', 'label' => 'Category'],
                 ['key' => 'target', 'label' => 'Project / Overhead'],
-                ['key' => 'description', 'label' => 'Description'],
+                ['key' => 'description', 'label' => 'Description / Item'],
                 ['key' => 'amount', 'label' => 'Line Total (£)'],
             ],
             'rows' => $rows,
@@ -181,11 +178,10 @@ final class GenerateReportAction
 
     protected function getWorkerMonthlyPayroll(string $startDate, string $endDate): array
     {
-        $earnings = PayrollEarning::with(['worker.trade', 'period'])->get();
+        $earnings = PayrollEarning::with(['worker', 'period'])->get();
         $rows = $earnings->map(fn($e) => [
             'period' => $e->period->period_name,
             'worker' => "{$e->worker->name} ({$e->worker->worker_code})",
-            'trade' => $e->worker->trade?->name ?? 'General',
             'base' => number_format((float)$e->base_pay, 2),
             'overtime' => number_format((float)$e->overtime_pay, 2),
             'gross' => number_format((float)$e->gross_earning, 2),
@@ -200,7 +196,6 @@ final class GenerateReportAction
             'columns' => [
                 ['key' => 'period', 'label' => 'Period'],
                 ['key' => 'worker', 'label' => 'Worker'],
-                ['key' => 'trade', 'label' => 'Trade'],
                 ['key' => 'base', 'label' => 'Base Pay (£)'],
                 ['key' => 'overtime', 'label' => 'Overtime (£)'],
                 ['key' => 'gross', 'label' => 'Gross Earning (£)'],
@@ -243,7 +238,7 @@ final class GenerateReportAction
 
     protected function getWorkerAttendanceTimesheet(?string $projectId, string $startDate, string $endDate): array
     {
-        $query = WorkLog::with(['worker.trade', 'project'])
+        $query = WorkLog::with(['worker', 'project'])
             ->whereDate('work_date', '>=', $startDate)
             ->whereDate('work_date', '<=', $endDate);
 
@@ -254,7 +249,6 @@ final class GenerateReportAction
         $rows = $query->get()->map(fn($l) => [
             'date' => $l->work_date->toDateString(),
             'worker' => $l->worker->name,
-            'trade' => $l->worker->trade?->name,
             'project' => $l->project->project_code,
             'state' => $l->attendance_state,
             'hours' => $l->hours,
@@ -266,7 +260,6 @@ final class GenerateReportAction
             'columns' => [
                 ['key' => 'date', 'label' => 'Date'],
                 ['key' => 'worker', 'label' => 'Worker'],
-                ['key' => 'trade', 'label' => 'Trade'],
                 ['key' => 'project', 'label' => 'Project'],
                 ['key' => 'state', 'label' => 'Attendance State'],
                 ['key' => 'hours', 'label' => 'Hours'],
@@ -369,32 +362,74 @@ final class GenerateReportAction
             return ['title' => 'R11: Cost and Budget Variance', 'columns' => [], 'rows' => []];
         }
 
-        $categories = ExpenseCategory::all();
-        $rows = $categories->map(function ($cat) use ($project) {
-            $budget = (float)($project->budgets()->where('category_id', $cat->id)->first()?->budget_amount ?? 0);
-            $actual = (float)$project->expenseAllocations()
-                ->where('category_id', $cat->id)
-                ->whereHas('expense', fn($q) => $q->where('state', 'Posted'))
-                ->sum('line_total');
+        $contractAmount = (float)$project->contract_amount;
+        $approvedVariations = (float)$project->variations()->where('state', 'Approved')->sum('variation_amount');
+        $revisedContractValue = (float)$project->revised_contract_value;
+        $materialsCost = (float)$project->non_labour_incurred_cost;
+        $labourCost = (float)$project->earned_labour_cost;
+        $totalDirectCost = (float)$project->direct_cost;
+        $varianceProfit = (float)$project->indicative_gross_profit;
+        $marginPercent = $project->indicative_gross_margin_percent;
 
-            $variance = $budget - $actual;
-
-            return [
-                'category' => $cat->name,
-                'budget' => number_format($budget, 2),
-                'actual' => number_format($actual, 2),
-                'variance' => number_format($variance, 2),
-                'status' => $variance < 0 ? 'Overrun' : 'Within Budget',
-            ];
-        })->toArray();
+        $rows = [
+            [
+                'component' => '1. Original Contract Value',
+                'planned' => number_format($contractAmount, 2),
+                'actual' => '—',
+                'variance' => number_format($contractAmount, 2),
+                'status' => 'Baseline',
+            ],
+            [
+                'component' => '2. Approved Variations / Change Orders',
+                'planned' => number_format($approvedVariations, 2),
+                'actual' => '—',
+                'variance' => number_format($approvedVariations, 2),
+                'status' => $approvedVariations >= 0 ? 'Addition' : 'Deduction',
+            ],
+            [
+                'component' => '3. Revised Contract Total (Revenue Cap)',
+                'planned' => number_format($revisedContractValue, 2),
+                'actual' => '—',
+                'variance' => number_format($revisedContractValue, 2),
+                'status' => 'Revenue Target',
+            ],
+            [
+                'component' => '4. Material & Subcontractor Costs (Posted)',
+                'planned' => '—',
+                'actual' => number_format($materialsCost, 2),
+                'variance' => number_format(-$materialsCost, 2),
+                'status' => 'Incurred Cost',
+            ],
+            [
+                'component' => '5. Direct Labour & Wages (Attendance/Payroll)',
+                'planned' => '—',
+                'actual' => number_format($labourCost, 2),
+                'variance' => number_format(-$labourCost, 2),
+                'status' => 'Incurred Cost',
+            ],
+            [
+                'component' => '6. Total Direct Incurred Cost',
+                'planned' => number_format($revisedContractValue, 2),
+                'actual' => number_format($totalDirectCost, 2),
+                'variance' => number_format($varianceProfit, 2),
+                'status' => $varianceProfit >= 0 ? 'Within Budget' : 'Cost Overrun',
+            ],
+            [
+                'component' => '7. Indicative Gross Margin %',
+                'planned' => 'Target Margin',
+                'actual' => $marginPercent !== null ? "{$marginPercent}%" : 'N/A',
+                'variance' => '—',
+                'status' => ($marginPercent !== null && $marginPercent >= 20) ? 'Healthy' : 'Monitor',
+            ],
+        ];
 
         return [
             'title' => "R11: Cost & Budget Variance - {$project->project_code}",
             'columns' => [
-                ['key' => 'category', 'label' => 'Cost Category'],
-                ['key' => 'budget', 'label' => 'Planned Budget (£)'],
-                ['key' => 'actual', 'label' => 'Actual Cost (£)'],
-                ['key' => 'variance', 'label' => 'Variance (£)'],
+                ['key' => 'component', 'label' => 'Cost & Financial Component'],
+                ['key' => 'planned', 'label' => 'Planned Contract (£)'],
+                ['key' => 'actual', 'label' => 'Actual Incurred (£)'],
+                ['key' => 'variance', 'label' => 'Net Variance (£)'],
                 ['key' => 'status', 'label' => 'Status'],
             ],
             'rows' => $rows,

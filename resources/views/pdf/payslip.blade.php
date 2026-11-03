@@ -42,8 +42,8 @@
             <td style="width: 30%;">{{ $worker->worker_code }}</td>
         </tr>
         <tr>
-            <td><strong>Trade:</strong></td>
-            <td>{{ $worker->trade?->name ?? 'General' }}</td>
+            <td><strong>Contact:</strong></td>
+            <td>{{ $worker->contact ?? 'N/A' }}</td>
             <td><strong>Rate Model:</strong></td>
             <td>{{ $earning->rate_type }} (£ {{ number_format((float)$earning->rate_applied, 2) }})</td>
         </tr>

@@ -16,7 +16,6 @@ final class RegisterWorkerAction
                 'worker_code' => $data['worker_code'],
                 'name' => $data['name'],
                 'contact' => $data['contact'] ?? null,
-                'trade_id' => $data['trade_id'] ?? null,
                 'join_date' => $data['join_date'] ?? now()->toDateString(),
                 'status' => 'active',
                 'payment_details' => $data['payment_details'] ?? null,

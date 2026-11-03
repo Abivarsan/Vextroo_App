@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Client;
 use App\Models\Project;
-use App\Models\Trade;
 use App\Models\User;
 use App\Models\Worker;
 use App\Models\WorkLog;
@@ -45,22 +44,15 @@ class InactiveWorkerAttendanceTest extends TestCase
             'start_date' => now()->toDateString(),
         ]);
 
-        $trade = Trade::create([
-            'name' => 'Carpentry',
-            'status' => 'active',
-        ]);
-
         $this->activeWorker = Worker::create([
             'worker_code' => 'WRK-001',
             'name' => 'Sunil Bandara',
-            'trade_id' => $trade->id,
             'status' => 'active',
         ]);
 
         $this->inactiveWorker = Worker::create([
             'worker_code' => 'WRK-002',
             'name' => 'Ruwan Jayasinghe',
-            'trade_id' => $trade->id,
             'status' => 'active', // start as active
         ]);
     }

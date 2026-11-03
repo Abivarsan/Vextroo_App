@@ -25,7 +25,6 @@ class StoreExpenseRequest extends FormRequest
             'receipt_file' => ['nullable', 'file', 'mimes:jpeg,png,jpg,pdf', 'max:10240'],
             'lines' => ['required', 'array', 'min:1'],
             'lines.*.project_id' => ['nullable', 'exists:projects,id'],
-            'lines.*.category_id' => ['required', 'exists:expense_categories,id'],
             'lines.*.description' => ['nullable', 'string'],
             'lines.*.quantity' => ['required', 'numeric', 'min:0.01'],
             'lines.*.unit_price' => ['required', 'numeric', 'min:0'],

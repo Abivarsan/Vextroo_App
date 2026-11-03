@@ -8,7 +8,6 @@ interface EarningItem {
     worker_id: number;
     worker_code: string;
     worker_name: string;
-    trade?: string;
     rate_type: string;
     rate_applied: number;
     payable_days: number;
@@ -185,7 +184,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                                 <tr key={e.id} className="hover:bg-[#F9F9F9] transition-colors">
                                     <td className="px-4 py-3">
                                         <div className="font-bold text-[#161616]">{e.worker_name}</div>
-                                        <div className="text-xs font-mono text-[#161616]">{e.worker_code} • {e.trade}</div>
+                                        <div className="text-xs font-mono text-[#666666]">{e.worker_code}</div>
                                         {/* Project Allocations Tags */}
                                         <div className="mt-1 flex flex-wrap gap-1">
                                             {e.allocations.map((a, i) => (
