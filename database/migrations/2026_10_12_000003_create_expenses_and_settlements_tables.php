@@ -32,7 +32,7 @@ return new class extends Migration
             $table->foreignId('expense_id')->constrained('expenses')->cascadeOnDelete();
             $table->foreignId('project_id')->nullable()->constrained('projects')->nullOnDelete();
             $table->foreignId('category_id')->constrained('expense_categories')->cascadeOnDelete();
-            $table->string('description')->nullable();
+            $table->text('description')->nullable();
             $table->decimal('quantity', 10, 2)->default(1.00);
             $table->decimal('unit_price', 15, 2)->default(0.00);
             $table->decimal('line_total', 15, 2)->default(0.00);
