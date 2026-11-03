@@ -147,4 +147,50 @@ class AttendanceTradeTest extends TestCase
         $this->assertNotNull($log);
         $this->assertEquals('Carpentry', $log->worker->trade->name);
     }
+
+    /**
+     * Test re-submitting attendance records updates existing records cleanly without duplicates (ATT-01).
+     */
+    public function test_bulk_attendance_resubmission_updates_existing_records_without_duplicates(): void
+    {
+        $workDate = now()->toDateString();
+
+        // 1. First submission
+        $this->actingAs($this->admin)->post(route('attendance.bulk'), [
+            'work_date' => $workDate,
+            'project_id' => $this->project->id,
+            'entries' => [
+                [
+                    'worker_id' => $this->worker1->id,
+                    'attendance_state' => 'Present',
+                    'hours' => 8.0,
+                    'overtime_hours' => 0.0,
+                    'notes' => 'Initial log',
+                ],
+            ],
+        ])->assertSessionHas('success');
+
+        $this->assertEquals(1, WorkLog::where('worker_id', $this->worker1->id)->whereDate('work_date', $workDate)->count());
+
+        // 2. Re-submission with updated overtime and notes
+        $this->actingAs($this->admin)->post(route('attendance.bulk'), [
+            'work_date' => $workDate,
+            'project_id' => $this->project->id,
+            'entries' => [
+                [
+                    'worker_id' => $this->worker1->id,
+                    'attendance_state' => 'Present',
+                    'hours' => 8.0,
+                    'overtime_hours' => 3.5,
+                    'notes' => 'Updated overtime log',
+                ],
+            ],
+        ])->assertSessionHas('success');
+
+        // Verify count remains exactly 1 and values are updated
+        $logs = WorkLog::where('worker_id', $this->worker1->id)->whereDate('work_date', $workDate)->get();
+        $this->assertCount(1, $logs);
+        $this->assertEquals('3.50', (string)$logs->first()->overtime_hours);
+        $this->assertEquals('Updated overtime log', $logs->first()->notes);
+    }
 }
