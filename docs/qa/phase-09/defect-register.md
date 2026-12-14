@@ -1,0 +1,10 @@
+# Defect Register (Phase 09 Audit)
+
+**Summary:** `0` P0 (Critical) | `0` P1 (High) | `2` P2 (Medium — Pre-existing on `origin/V2`) | `2` P3 (Low — Pre-existing / Hygiene)
+
+| ID | Severity | Origin | Affected File | Observed Defect & Evidence | Proposed Remediation (Not Applied) |
+| :-: | :---: | :---: | :--- | :--- | :--- |
+| **D-01** | **P2 (Medium)** | Pre-existing (`origin/V2`) | `app/Http/Controllers/ReportController.php` (`L54-L69`) | `exportCsv()` writes raw user-entered strings (`vendor`, `description`, `title`) via `fputcsv()` without prefixing spreadsheet formula characters (`=`, `+`, `-`, `@`). Opening exported CSVs in Excel/LibreOffice could evaluate formulas. | Sanitize string cells starting with `=`, `+`, `-`, `@`, `\t`, or `\r` with a leading single quote (`'`) in `exportCsv()` and add a regression test. |
+| **D-02** | **P2 (Medium)** | Pre-existing (`origin/V2`) | `config/filesystems.php` (`L41-L48`), `vercel.json` (`L47`) | Receipt uploads use the `public` local disk (`/storage/...`), which maps to ephemeral `/tmp/storage` on Vercel serverless and is not gated by an auth controller route. | Configure an authenticated S3/R2/Supabase Storage disk for production receipts and stream receipts via an authorized controller route. |
+| **D-03** | **P3 (Low)** | Pre-existing (`origin/V2`) | `vercel.json` (`L30`) | `Permissions-Policy: camera=()` disables WebRTC `getUserMedia` camera access. (`<input type="file" capture="environment">` still uses the OS picker, so Phase 03 upload works, but verify on physical mobile). | Verify `<input type="file" capture="environment">` on physical iOS/Android; keep header unchanged unless in-browser camera API is ever added. |
+| **D-04** | **P3 (Low)** | Local repo hygiene | Local `refs/heads/V2` | Local `V2` ref (`08ee77f`) lags behind `origin/V2` (`f00aa16`). Also `puppeteer-core` sits in `package.json` `devDependencies` (not bundled in production). | Fast-forward local `V2` when preparing a release PR; no code change required. |
