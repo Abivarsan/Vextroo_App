@@ -16,7 +16,6 @@ class Worker extends Model
         'worker_code',
         'name',
         'contact',
-        'trade_id',
         'join_date',
         'status', // active, inactive
         'payment_details',
@@ -27,10 +26,6 @@ class Worker extends Model
         'join_date' => 'date',
     ];
 
-    public function trade(): BelongsTo
-    {
-        return $this->belongsTo(Trade::class)->withTrashed();
-    }
 
     public function wageRates(): HasMany
     {

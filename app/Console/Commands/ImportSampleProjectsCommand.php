@@ -5,9 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Client;
 use App\Models\Expense;
 use App\Models\ExpenseAllocation;
-use App\Models\ExpenseCategory;
 use App\Models\Project;
-use App\Models\Trade;
 use App\Models\User;
 use App\Models\Vendor;
 use App\Models\WageRate;
@@ -29,55 +27,7 @@ class ImportSampleProjectsCommand extends Command
 
         $admin = User::where('role', 'admin')->first() ?? User::first();
 
-        // 1. Categories Setup
-        $categoriesList = [
-            'Fit-out' => 'Interior partitions, suspended ceilings, flooring, joinery and shop fittings',
-            'Materials' => 'Raw building materials, timber, plasterboard, tiles, adhesives, hardware',
-            'Electrical' => 'Cables, lighting fixtures, consumer units, accessories, conduit',
-            'Food' => 'Site catering, subsistence and contractor grocery allowances',
-            'Skip hire' => 'Waste management and refuse skip container rental',
-            'Petrol' => 'Vehicle fuel, diesel, petrol, mileage and travel fuel receipts',
-            'Refrigeration' => 'Commercial display chillers, cold room condensing units, pipework',
-            'Shoptek payment' => 'Contract payments to Shoptek UK Ltd for counters and fittings',
-            'Hotel' => 'Contractor accommodation, lodge and hotel overnight stays',
-            'Transport' => 'Haulage, logistics, material transport and taxi fares',
-            'Delivery' => 'Freight, courier and site delivery drop charges',
-            'Other' => 'Miscellaneous and sundry site expenses',
-            'Office Overhead' => 'Administrative, software, management overhead',
-            'Subcontractors' => 'Specialized trade subcontracting fees',
-            'Equipment & Machinery' => 'Plant hire, scaffolding, mixers, tools',
-            'Site Utilities' => 'Temporary water, electricity, site security',
-        ];
-
-        $catMap = [];
-        foreach ($categoriesList as $name => $desc) {
-            $catMap[$name] = ExpenseCategory::firstOrCreate(
-                ['name' => $name],
-                ['description' => $desc]
-            );
-        }
-
-        // 2. Trades Setup
-        $tradesList = [
-            'Carpentry' => 'Woodwork, forms, partitions, joinery',
-            'Electrical' => 'Conduit, wiring, DB, lighting, power',
-            'Plumbing' => 'Piping, fittings, sanitary ware',
-            'Painting' => 'Surface preparation, primer, finishing coats',
-            'Tiling' => 'Floor & wall tiles, waterproofing, grouting',
-            'Fitting & Fabrication' => 'Aluminium, steel, glass, gypsum board, shelving',
-            'General Labour' => 'Site clearing, loading, mixing, assistance',
-            'Refrigeration & HVAC' => 'Commercial cold rooms, ducting, compressors',
-        ];
-
-        $tradeMap = [];
-        foreach ($tradesList as $name => $desc) {
-            $tradeMap[$name] = Trade::firstOrCreate(
-                ['name' => $name],
-                ['description' => $desc]
-            );
-        }
-
-        // 3. Clients
+        // 1. Clients
         $client21 = Client::firstOrCreate(
             ['client_code' => 'CLI-021'],
             [
@@ -270,7 +220,6 @@ class ImportSampleProjectsCommand extends Command
                 ExpenseAllocation::create([
                     'expense_id' => $exp->id,
                     'project_id' => $prj21->id,
-                    'category_id' => $catMap[$cat]->id,
                     'description' => $desc,
                     'quantity' => 1,
                     'unit_price' => $amount,
@@ -350,7 +299,6 @@ class ImportSampleProjectsCommand extends Command
                 ExpenseAllocation::create([
                     'expense_id' => $exp->id,
                     'project_id' => $prj23->id,
-                    'category_id' => $catMap[$cat]->id,
                     'description' => $desc,
                     'quantity' => 1,
                     'unit_price' => $amount,
@@ -379,7 +327,6 @@ class ImportSampleProjectsCommand extends Command
                 ['worker_code' => $wInfo['code']],
                 [
                     'name' => $wInfo['name'],
-                    'trade_id' => $tradeMap[$wInfo['trade']]->id,
                     'contact' => '+44 7700 ' . rand(900000, 999999),
                     'join_date' => '2026-09-01',
                     'status' => 'active',

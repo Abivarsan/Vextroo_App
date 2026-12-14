@@ -7,14 +7,12 @@ import { Receipt, SlidersHorizontal, Plus, Trash2, ArrowLeft, CheckCircle2 } fro
 interface Props {
     vendors: Array<{ id: number; name: string }>;
     projects: Array<{ id: number; title: string; project_code: string }>;
-    categories: Array<{ id: number; name: string }>;
     suggestedCode: string;
     selectedProjectId?: number | null;
 }
 
 interface ExpenseLine {
     project_id: string;
-    category_id: string;
     description: string;
     quantity: number;
     unit_price: number;
@@ -24,7 +22,6 @@ interface ExpenseLine {
 export default function Create({
     vendors,
     projects,
-    categories,
     suggestedCode,
     selectedProjectId = null,
 }: Props) {
@@ -34,15 +31,12 @@ export default function Create({
         ? String(projects[0].id)
         : '';
 
-    const initialCategoryId = categories[0]?.id ? String(categories[0].id) : '';
-
     const [isAdvancedMode, setIsAdvancedMode] = useState(false);
     const [useCustomVendor, setUseCustomVendor] = useState(false);
 
     const [lines, setLines] = useState<ExpenseLine[]>([
         {
             project_id: initialProjectId,
-            category_id: initialCategoryId,
             description: '',
             quantity: 1,
             unit_price: 0,
@@ -66,7 +60,6 @@ export default function Create({
     const addLine = () => {
         const newLine: ExpenseLine = {
             project_id: initialProjectId,
-            category_id: initialCategoryId,
             description: '',
             quantity: 1,
             unit_price: 0,
@@ -281,37 +274,11 @@ export default function Create({
                                 )}
                             </div>
 
-                            {/* Step 3: 1-Click Category Pills */}
-                            <div>
-                                <label className="block text-xs font-bold uppercase text-[#161616] mb-2 tracking-wider">
-                                    4. Expense Category *
-                                </label>
-                                <div className="flex flex-wrap gap-2">
-                                    {categories.map((c) => {
-                                        const isSelected = String(primaryLine.category_id) === String(c.id);
-                                        return (
-                                            <button
-                                                key={c.id}
-                                                type="button"
-                                                onClick={() => updateLine(0, 'category_id', String(c.id))}
-                                                className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${
-                                                    isSelected
-                                                        ? 'bg-[#161616] text-white border-[#161616] shadow-sm'
-                                                        : 'bg-[#F8F9FA] text-[#444444] border-[#D1D1D1] hover:border-[#888888] hover:text-[#161616]'
-                                                }`}
-                                            >
-                                                {c.name}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-
                             {/* Step 4: Amount & Description */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 border-t border-[#E5E5E5]">
                                 <div>
                                     <label className="block text-xs font-bold uppercase text-[#161616] mb-1.5 tracking-wider">
-                                        5. Total Amount (£) *
+                                        4. Total Amount (£) *
                                     </label>
                                     <input
                                         type="number"
@@ -336,7 +303,7 @@ export default function Create({
 
                                 <div className="sm:col-span-2">
                                     <label className="block text-xs font-bold uppercase text-[#161616] mb-1.5 tracking-wider">
-                                        6. Item Description / Note (Optional)
+                                        5. Item Description / Note (Optional)
                                     </label>
                                     <input
                                         type="text"
@@ -558,27 +525,7 @@ export default function Create({
                                                 </select>
                                             </div>
 
-                                            <div className="md:col-span-2">
-                                                <label className="block text-xs font-bold text-[#161616] mb-1">
-                                                    Category *
-                                                </label>
-                                                <select
-                                                    value={line.category_id}
-                                                    onChange={(e) =>
-                                                        updateLine(index, 'category_id', e.target.value)
-                                                    }
-                                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-xs"
-                                                    required
-                                                >
-                                                    {categories.map((c) => (
-                                                        <option key={c.id} value={c.id}>
-                                                            {c.name}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            </div>
-
-                                            <div className="md:col-span-3">
+                                            <div className="md:col-span-5">
                                                 <label className="block text-xs font-bold text-[#161616] mb-1">
                                                     Item Description
                                                 </label>

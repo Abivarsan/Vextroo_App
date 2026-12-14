@@ -6,7 +6,6 @@ use App\Domain\Projects\Actions\CreateProjectAction;
 use App\Domain\Projects\Actions\CreateVariationAction;
 use App\Domain\Projects\Actions\SaveProjectTaskAction;
 use App\Domain\Projects\Actions\UpdateProjectAction;
-use App\Domain\Projects\Requests\StoreBudgetRequest;
 use App\Domain\Projects\Requests\StoreProjectRequest;
 use App\Domain\Projects\Requests\StoreTaskRequest;
 use App\Domain\Projects\Requests\StoreVariationRequest;
@@ -14,9 +13,7 @@ use App\Domain\Projects\Requests\UpdateProjectRequest;
 use App\Domain\Projects\Requests\UpdateTaskRequest;
 use App\Domain\Shared\ViewModels\ProjectDetailViewModel;
 use App\Models\Client;
-use App\Models\ExpenseCategory;
 use App\Models\Project;
-use App\Models\ProjectBudget;
 use App\Models\ProjectTask;
 use App\Models\Worker;
 use Illuminate\Http\RedirectResponse;
@@ -77,7 +74,6 @@ class ProjectController extends Controller
     public function create(): Response
     {
         $clients = Client::where('status', 'active')->select('id', 'name', 'client_code')->get();
-        $categories = ExpenseCategory::where('status', 'active')->select('id', 'name')->get();
         $workers = Worker::where('status', 'active')
             ->with(['wageRates' => fn($q) => $q->whereNull('project_override_id')->latest('valid_from')])
             ->orderBy('name')
@@ -96,7 +92,6 @@ class ProjectController extends Controller
 
         return Inertia::render('Projects/Create', [
             'clients' => $clients,
-            'categories' => $categories,
             'workers' => $workers,
             'suggestedCode' => $suggestedCode,
         ]);
@@ -132,17 +127,6 @@ class ProjectController extends Controller
         return back()->with('success', "Variation {$variation->variation_code} recorded.");
     }
 
-    public function storeBudget(StoreBudgetRequest $request, Project $project): RedirectResponse
-    {
-        $validated = $request->validated();
-
-        ProjectBudget::updateOrCreate(
-            ['project_id' => $project->id, 'category_id' => $validated['category_id']],
-            ['budget_amount' => $validated['budget_amount'], 'effective_date' => now()->toDateString()]
-        );
-
-        return back()->with('success', 'Category budget updated.');
-    }
 
     public function storeTask(
         StoreTaskRequest $request,

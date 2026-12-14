@@ -11,7 +11,6 @@ use App\Domain\Expenses\Requests\StoreExpenseRequest;
 use App\Domain\Expenses\Requests\VoidExpenseRequest;
 use App\Models\Document;
 use App\Models\Expense;
-use App\Models\ExpenseCategory;
 use App\Models\Project;
 use App\Models\Vendor;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +22,7 @@ class ExpenseController extends Controller
 {
     public function index(Request $request): Response
     {
-        $query = Expense::with(['vendor', 'allocations.project', 'allocations.category', 'settlements']);
+        $query = Expense::with(['vendor', 'allocations.project', 'settlements']);
 
         if ($request->filled('state')) {
             $query->where('state', $request->state);
@@ -77,7 +76,6 @@ class ExpenseController extends Controller
     {
         $vendors = Vendor::where('status', 'active')->get();
         $projects = Project::whereIn('status', ['Active', 'Approved', 'Draft'])->get();
-        $categories = ExpenseCategory::where('status', 'active')->get();
 
         $nextNum = Expense::withTrashed()->count() + 1;
         $suggestedCode = 'EXP-' . str_pad((string)$nextNum, 5, '0', STR_PAD_LEFT);
@@ -85,7 +83,6 @@ class ExpenseController extends Controller
         return Inertia::render('Expenses/Create', [
             'vendors' => $vendors,
             'projects' => $projects,
-            'categories' => $categories,
             'suggestedCode' => $suggestedCode,
             'selectedProjectId' => $request->query('project_id') ? (int)$request->query('project_id') : null,
         ]);
@@ -110,7 +107,6 @@ class ExpenseController extends Controller
             'creator',
             'voidedByUser',
             'allocations.project',
-            'allocations.category',
             'settlements.creator',
         ]);
 

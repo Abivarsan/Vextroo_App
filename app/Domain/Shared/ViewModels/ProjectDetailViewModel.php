@@ -2,7 +2,6 @@
 
 namespace App\Domain\Shared\ViewModels;
 
-use App\Models\ExpenseCategory;
 use App\Models\Project;
 use App\Models\User;
 
@@ -13,14 +12,11 @@ class ProjectDetailViewModel extends ViewModel
     ) {
         $this->project->load([
             'client',
-            'budgets.category',
             'variations',
             'tasks.completedByUser',
-            'expenseAllocations.category',
             'expenseAllocations.expense.vendor',
-            'workLogs.worker.trade',
             'workLogs.worker.wageRates',
-            'payrollAllocations.earning.worker.trade',
+            'payrollAllocations.earning.worker',
             'invoices',
             'receipts.invoice',
         ]);
@@ -143,7 +139,6 @@ class ProjectDetailViewModel extends ViewModel
             'description' => $this->project->description,
             'closure_notes' => $this->project->closure_notes,
             'client' => $this->project->client,
-            'budgets' => $this->project->budgets,
             'variations' => $this->project->variations,
             'tasks' => $this->project->tasks->map(fn($t) => [
                 'id' => $t->id,
@@ -164,11 +159,6 @@ class ProjectDetailViewModel extends ViewModel
             'invoices' => $this->project->invoices,
             'receipts' => $this->project->receipts,
         ];
-    }
-
-    public function categories(): array
-    {
-        return ExpenseCategory::where('status', 'active')->get()->toArray();
     }
 
     public function staffUsers(): array

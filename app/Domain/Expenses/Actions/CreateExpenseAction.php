@@ -44,7 +44,6 @@ final class CreateExpenseAction
                 ExpenseAllocation::create([
                     'expense_id' => $expense->id,
                     'project_id' => !empty($line['is_overhead']) ? null : ($line['project_id'] ?? null),
-                    'category_id' => $line['category_id'],
                     'description' => $line['description'] ?? null,
                     'quantity' => $line['quantity'],
                     'unit_price' => $line['unit_price'],

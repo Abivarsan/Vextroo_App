@@ -5,20 +5,14 @@ import { ProjectDetail } from '../../Types/project.types';
 
 interface Props {
     project: ProjectDetail;
-    categories: Array<{ id: number; name: string }>;
 }
 
-export default function VariationsBudgetsTab({ project, categories }: Props) {
+export default function VariationsBudgetsTab({ project }: Props) {
     const variationForm = useForm({
         description: '',
         variation_amount: '',
         state: 'Draft',
         decision_date: getLondonTodayDate(),
-    });
-
-    const budgetForm = useForm({
-        category_id: categories[0]?.id ? String(categories[0].id) : '',
-        budget_amount: '',
     });
 
     const handleAddVariation = (e: React.FormEvent) => {
@@ -28,19 +22,21 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
         });
     };
 
-    const handleAddBudget = (e: React.FormEvent) => {
-        e.preventDefault();
-        budgetForm.post(route('projects.budgets.store', project.id), {
-            onSuccess: () => budgetForm.reset('budget_amount'),
-        });
-    };
+    const approvedVariationsTotal = project.variations
+        .filter((v) => v.state === 'Approved')
+        .reduce((sum, v) => sum + Number(v.variation_amount), 0);
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
-            {/* Variations */}
+            {/* Variations List */}
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
-                <h2 className="text-base font-bold text-[#161616] mb-4">Change Orders &amp; Variations</h2>
-                <div className="space-y-3 mb-6">
+                <div className="flex items-center justify-between mb-4">
+                    <h2 className="text-base font-bold text-[#161616]">Change Orders &amp; Variations</h2>
+                    <span className="text-xs font-mono font-bold text-[#666666]">
+                        {project.variations.length} Orders
+                    </span>
+                </div>
+                <div className="space-y-3 mb-6 max-h-[380px] overflow-y-auto pr-1">
                     {project.variations.map((v) => (
                         <div key={v.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
                             <div>
@@ -60,97 +56,99 @@ export default function VariationsBudgetsTab({ project, categories }: Props) {
                         </div>
                     ))}
                     {project.variations.length === 0 && (
-                        <p className="text-sm text-[#888888]">No variation orders recorded.</p>
+                        <p className="text-sm text-[#888888] py-4 text-center">No variation orders recorded yet.</p>
                     )}
                 </div>
 
-                {/* Add Variation Form */}
-                <form onSubmit={handleAddVariation} className="border-t border-[#E5E5E5] pt-4 space-y-3">
-                    <h3 className="text-xs font-bold uppercase text-[#161616] tracking-wider">Record New Variation</h3>
-                    <input
-                        type="text"
-                        placeholder="Description of variation / scope change"
-                        value={variationForm.data.description}
-                        onChange={(e) => variationForm.setData('description', e.target.value)}
-                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
-                        required
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                        <input
-                            type="number"
-                            step="0.01"
-                            placeholder="Amount (£)"
-                            value={variationForm.data.variation_amount}
-                            onChange={(e) => variationForm.setData('variation_amount', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#161616] focus:border-[#161616]"
-                            required
-                        />
-                        <select
-                            value={variationForm.data.state}
-                            onChange={(e) => variationForm.setData('state', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
-                        >
-                            <option value="Draft">Draft</option>
-                            <option value="Approved">Approved</option>
-                            <option value="Rejected">Rejected</option>
-                        </select>
+                {/* Contract Adjustment Summary Card */}
+                <div className="border-t border-[#E5E5E5] pt-4 grid grid-cols-2 gap-4 text-xs">
+                    <div className="bg-[#F8F9FA] p-3 rounded-xl border border-[#E5E5E5]">
+                        <span className="text-[#666666] block">Original Contract</span>
+                        <span className="text-sm font-bold text-[#161616]">{formatCurrency(project.contract_amount)}</span>
                     </div>
-                    <button
-                        type="submit"
-                        disabled={variationForm.processing}
-                        className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2 rounded-xl text-xs font-bold shadow-md shadow-[#DF0A14]/20 transition"
-                    >
-                        Record Variation Order
-                    </button>
-                </form>
+                    <div className="bg-[#F8F9FA] p-3 rounded-xl border border-[#E5E5E5]">
+                        <span className="text-[#666666] block">Approved Variations</span>
+                        <span className={`text-sm font-bold ${approvedVariationsTotal >= 0 ? 'text-emerald-700' : 'text-[#DF0A14]'}`}>
+                            {formatCurrency(approvedVariationsTotal)}
+                        </span>
+                    </div>
+                </div>
             </div>
 
-            {/* Category Budgets */}
+            {/* Record New Variation Form */}
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
-                <h2 className="text-base font-bold text-[#161616] mb-4">Category Budgets</h2>
-                <div className="space-y-3 mb-6">
-                    {project.budgets.map((b) => (
-                        <div key={b.id} className="p-3 rounded-xl border border-[#E5E5E5] bg-[#F9F9F9] flex justify-between items-center">
-                            <div className="font-semibold text-[#161616] text-sm">{b.category?.name}</div>
-                            <div className="font-bold text-[#161616] text-sm">{formatCurrency(b.budget_amount)}</div>
-                        </div>
-                    ))}
-                    {project.budgets.length === 0 && (
-                        <p className="text-sm text-[#888888]">No category budgets defined.</p>
-                    )}
-                </div>
+                <h2 className="text-base font-bold text-[#161616] mb-1">Record New Variation Order</h2>
+                <p className="text-xs text-[#666666] mb-6">
+                    Add formal contract scope additions or deductions with client approval status.
+                </p>
 
-                {/* Set Budget Form */}
-                <form onSubmit={handleAddBudget} className="border-t border-[#E5E5E5] pt-4 space-y-3">
-                    <h3 className="text-xs font-bold uppercase text-[#161616] tracking-wider">Set Category Budget</h3>
-                    <div className="grid grid-cols-2 gap-3">
-                        <select
-                            value={budgetForm.data.category_id}
-                            onChange={(e) => budgetForm.setData('category_id', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
-                            required
-                        >
-                            {categories.map((c) => (
-                                <option key={c.id} value={c.id}>{c.name}</option>
-                            ))}
-                        </select>
+                <form onSubmit={handleAddVariation} className="space-y-4">
+                    <div>
+                        <label className="block text-xs font-bold uppercase text-[#161616] mb-1.5 tracking-wider">
+                            Scope / Description *
+                        </label>
                         <input
-                            type="number"
-                            step="0.01"
-                            placeholder="Budget Amount (£)"
-                            value={budgetForm.data.budget_amount}
-                            onChange={(e) => budgetForm.setData('budget_amount', e.target.value)}
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#161616] focus:border-[#161616]"
+                            type="text"
+                            placeholder="e.g. Additional electrical conduit in corridor, plumbing re-routing..."
+                            value={variationForm.data.description}
+                            onChange={(e) => variationForm.setData('description', e.target.value)}
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
                             required
                         />
                     </div>
-                    <button
-                        type="submit"
-                        disabled={budgetForm.processing}
-                        className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2 rounded-xl text-xs font-bold shadow-md shadow-[#DF0A14]/20 transition"
-                    >
-                        Save Budget
-                    </button>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1.5 tracking-wider">
+                                Amount (£) *
+                            </label>
+                            <input
+                                type="number"
+                                step="0.01"
+                                placeholder="0.00"
+                                value={variationForm.data.variation_amount}
+                                onChange={(e) => variationForm.setData('variation_amount', e.target.value)}
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm font-semibold focus:ring-[#161616] focus:border-[#161616]"
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-xs font-bold uppercase text-[#161616] mb-1.5 tracking-wider">
+                                Approval State
+                            </label>
+                            <select
+                                value={variationForm.data.state}
+                                onChange={(e) => variationForm.setData('state', e.target.value)}
+                                className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
+                            >
+                                <option value="Draft">Draft (Pending)</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label className="block text-xs font-bold uppercase text-[#161616] mb-1.5 tracking-wider">
+                            Decision / Effective Date
+                        </label>
+                        <input
+                            type="date"
+                            value={variationForm.data.decision_date}
+                            onChange={(e) => variationForm.setData('decision_date', e.target.value)}
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
+                        />
+                    </div>
+
+                    <div className="pt-2">
+                        <button
+                            type="submit"
+                            disabled={variationForm.processing}
+                            className="w-full bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] py-2.5 rounded-xl text-xs font-bold shadow-md shadow-[#DF0A14]/20 transition active:scale-98"
+                        >
+                            Record Variation Order
+                        </button>
+                    </div>
                 </form>
             </div>
         </div>

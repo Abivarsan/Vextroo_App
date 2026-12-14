@@ -75,7 +75,7 @@ class PayrollController extends Controller
     {
         $period->load([
             'lockedByUser',
-            'earnings.worker.trade',
+            'earnings.worker',
             'earnings.allocations.project',
             'settlements.worker',
         ]);
@@ -85,7 +85,6 @@ class PayrollController extends Controller
             'worker_id' => $e->worker_id,
             'worker_code' => $e->worker->worker_code,
             'worker_name' => $e->worker->name,
-            'trade' => $e->worker->trade?->name,
             'rate_type' => $e->rate_type,
             'rate_applied' => (float)$e->rate_applied,
             'payable_days' => (float)$e->payable_days,
@@ -137,14 +136,13 @@ class PayrollController extends Controller
 
     public function advancesIndex(): Response
     {
-        $advances = WageAdvance::with(['worker.trade', 'creator'])
+        $advances = WageAdvance::with(['worker', 'creator'])
             ->latest('advance_date')
             ->paginate(20)
             ->through(fn($a) => [
                 'id' => $a->id,
                 'worker_code' => $a->worker->worker_code,
                 'worker_name' => $a->worker->name,
-                'trade' => $a->worker->trade?->name,
                 'advance_date' => $a->advance_date->toDateString(),
                 'amount' => (float)$a->amount,
                 'applied_amount' => (float)$a->applied_amount,
@@ -213,7 +211,7 @@ class PayrollController extends Controller
 
     public function payslip(PayrollEarning $earning)
     {
-        $earning->load(['period', 'worker.trade', 'allocations.project']);
+        $earning->load(['period', 'worker', 'allocations.project']);
 
         $pdf = Pdf::loadView('pdf.payslip', [
             'earning' => $earning,

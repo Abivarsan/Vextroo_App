@@ -2,30 +2,23 @@ import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { formatCurrency } from '@/utils/formatters';
 import { ProjectDetail } from '../../Types/project.types';
-import { Receipt, Plus } from 'lucide-react';
+import { Receipt, Plus, Search } from 'lucide-react';
 
 interface Props {
     project: ProjectDetail;
 }
 
 export default function ExpensesTab({ project }: Props) {
-    const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+    const [search, setSearch] = useState('');
 
-    // Group expenses by category for quick visual summary
-    const categoryTotals: Record<string, number> = {};
-    project.expense_allocations.forEach((a) => {
-        if (a.expense?.state === 'Posted') {
-            const cat = a.category?.name || 'Uncategorized';
-            categoryTotals[cat] = (categoryTotals[cat] || 0) + Number(a.line_total);
-        }
+    const filteredAllocations = project.expense_allocations.filter((a) => {
+        if (!search.trim()) return true;
+        const q = search.toLowerCase();
+        const vendor = (a.expense.vendor?.name ?? a.expense.vendor_name_adhoc ?? '').toLowerCase();
+        const desc = (a.description || '').toLowerCase();
+        const code = (a.expense.expense_code || '').toLowerCase();
+        return vendor.includes(q) || desc.includes(q) || code.includes(q);
     });
-
-    const filteredAllocations =
-        selectedCategory === 'ALL'
-            ? project.expense_allocations
-            : project.expense_allocations.filter(
-                  (a) => (a.category?.name || 'Uncategorized') === selectedCategory
-              );
 
     const filteredTotal = filteredAllocations.reduce(
         (sum, a) => sum + Number(a.line_total),
@@ -34,7 +27,7 @@ export default function ExpensesTab({ project }: Props) {
 
     return (
         <div className="space-y-6 animate-fade-in">
-            {/* Top Action & Category Summary Card */}
+            {/* Top Action & Summary Card */}
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
                     <div>
@@ -56,36 +49,22 @@ export default function ExpensesTab({ project }: Props) {
                     </Link>
                 </div>
 
-                {/* Category Filter Pills */}
-                {Object.keys(categoryTotals).length > 0 && (
-                    <div className="pt-4 flex flex-wrap gap-2">
-                        <button
-                            type="button"
-                            onClick={() => setSelectedCategory('ALL')}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                                selectedCategory === 'ALL'
-                                    ? 'bg-[#161616] text-white border-[#161616] shadow-sm'
-                                    : 'bg-[#F8F9FA] text-[#555555] border-[#D1D1D1] hover:bg-[#EFEFEF]'
-                            }`}
-                        >
-                            All Categories • {formatCurrency(project.non_labour_incurred_cost)}
-                        </button>
-                        {Object.entries(categoryTotals).map(([cat, total]) => (
-                            <button
-                                key={cat}
-                                type="button"
-                                onClick={() => setSelectedCategory(cat)}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                                    selectedCategory === cat
-                                        ? 'bg-[#161616] text-white border-[#161616] shadow-sm'
-                                        : 'bg-[#F8F9FA] text-[#161616] border-[#D1D1D1] hover:border-[#888888]'
-                                }`}
-                            >
-                                {cat}: <span className="font-extrabold">{formatCurrency(total)}</span>
-                            </button>
-                        ))}
+                {/* Instant Search Bar */}
+                <div className="pt-4 flex items-center justify-between gap-4">
+                    <div className="relative flex-1 max-w-md">
+                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#888888]" />
+                        <input
+                            type="text"
+                            placeholder="Filter by supplier, description, or voucher..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="w-full pl-9 pr-3 py-2 bg-[#F8F9FA] border border-[#D1D1D1] rounded-xl text-xs text-[#161616] placeholder:text-[#888888] focus:bg-white focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
+                        />
                     </div>
-                )}
+                    <div className="text-xs text-[#666666] font-semibold">
+                        Incurred Total: <span className="font-extrabold text-[#161616]">{formatCurrency(project.non_labour_incurred_cost)}</span>
+                    </div>
+                </div>
             </div>
 
             {/* Expenses Table */}
@@ -96,7 +75,7 @@ export default function ExpensesTab({ project }: Props) {
                             <tr>
                                 <th className="py-3 px-4 text-left">Date</th>
                                 <th className="py-3 px-4 text-left">Supplier / Store</th>
-                                <th className="py-3 px-4 text-left">Category &amp; Details</th>
+                                <th className="py-3 px-4 text-left">Item Description &amp; Details</th>
                                 <th className="py-3 px-4 text-left">Voucher</th>
                                 <th className="py-3 px-4 text-right">Amount</th>
                                 <th className="py-3 px-4 text-center">State</th>
@@ -111,13 +90,8 @@ export default function ExpensesTab({ project }: Props) {
                                     <td className="py-3 px-4 font-bold text-[#161616]">
                                         {a.expense.vendor?.name ?? a.expense.vendor_name_adhoc ?? 'Store / Cash'}
                                     </td>
-                                    <td className="py-3 px-4">
-                                        <span className="inline-block px-2 py-0.5 rounded bg-[#F5F5F5] border border-[#E0E0E0] text-[11px] font-bold text-[#444444]">
-                                            {a.category?.name}
-                                        </span>
-                                        {a.description && (
-                                            <div className="text-xs text-[#666666] mt-0.5">{a.description}</div>
-                                        )}
+                                    <td className="py-3 px-4 text-xs text-[#333333]">
+                                        {a.description || 'General Site Expense'}
                                     </td>
                                     <td className="py-3 px-4 font-mono text-xs font-semibold text-[#161616]">
                                         <Link href={route('expenses.show', a.expense.id)} className="hover:underline">
@@ -143,7 +117,7 @@ export default function ExpensesTab({ project }: Props) {
                             {filteredAllocations.length === 0 && (
                                 <tr>
                                     <td colSpan={6} className="py-8 text-center text-[#888888]">
-                                        No expenses recorded in this view yet.
+                                        No expenses matching the criteria.
                                     </td>
                                 </tr>
                             )}
@@ -152,7 +126,7 @@ export default function ExpensesTab({ project }: Props) {
                             <tfoot className="bg-[#F8F9FA] border-t-2 border-[#D1D1D1] font-extrabold text-[#161616]">
                                 <tr>
                                     <td colSpan={4} className="py-3.5 px-4 text-right uppercase text-xs tracking-wider text-[#555555]">
-                                        {selectedCategory === 'ALL' ? 'Total Project Expenses:' : `${selectedCategory} Subtotal:`}
+                                        Total Shown Expenses:
                                     </td>
                                     <td className="py-3.5 px-4 text-right text-base text-[#161616] tabular-nums">
                                         {formatCurrency(filteredTotal)}

@@ -10,7 +10,6 @@ use App\Domain\Workforce\Requests\StoreWorkerRequest;
 use App\Domain\Workforce\Requests\UpdateWorkerRequest;
 use App\Models\AuditEvent;
 use App\Models\Project;
-use App\Models\Trade;
 use App\Models\Worker;
 use App\Models\WorkLog;
 use Illuminate\Http\RedirectResponse;
@@ -22,11 +21,7 @@ class WorkforceController extends Controller
 {
     public function index(Request $request): Response
     {
-        $query = Worker::with(['trade', 'wageRates' => fn($q) => $q->latest('valid_from')]);
-
-        if ($request->filled('trade_id')) {
-            $query->where('trade_id', $request->trade_id);
-        }
+        $query = Worker::with(['wageRates' => fn($q) => $q->latest('valid_from')]);
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -47,7 +42,6 @@ class WorkforceController extends Controller
                 'worker_code' => $w->worker_code,
                 'name' => $w->name,
                 'contact' => $w->contact,
-                'trade' => $w->trade?->name,
                 'status' => $w->status,
                 'join_date' => $w->join_date?->toDateString(),
                 'payment_details' => $w->payment_details,
@@ -58,14 +52,11 @@ class WorkforceController extends Controller
                 ] : null,
             ]);
 
-        $trades = Trade::where('status', 'active')->select('id', 'name')->get();
-
         $nextNum = Worker::withTrashed()->count() + 1;
         $suggestedCode = 'WRK-' . str_pad((string)$nextNum, 4, '0', STR_PAD_LEFT);
 
         return Inertia::render('Workforce/Index', [
             'workers' => $workers,
-            'trades' => $trades,
             'suggestedCode' => $suggestedCode,
             'filters' => $request->only(['status', 'search']),
         ]);
@@ -103,9 +94,9 @@ class WorkforceController extends Controller
         $selectedProjectId = $request->get('project_id');
 
         $projects = Project::whereIn('status', ['Active', 'Approved'])->select('id', 'title', 'project_code')->get();
-        $workers = Worker::where('status', 'active')->with('trade')->orderBy('name')->get();
+        $workers = Worker::where('status', 'active')->orderBy('name')->get();
 
-        $existingLogsQuery = WorkLog::with(['worker.trade', 'project'])
+        $existingLogsQuery = WorkLog::with(['worker', 'project'])
             ->whereDate('work_date', $selectedDate);
 
         if ($selectedProjectId) {
