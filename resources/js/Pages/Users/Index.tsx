@@ -161,7 +161,7 @@ export default function Index({ users }: Props) {
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="Search users by name, @username, email, or phone..."
-                        className="w-full pl-9 pr-12 py-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
+                        className="w-full min-h-[44px] sm:min-h-0 pl-9 pr-12 py-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-base sm:text-sm text-[#161616] placeholder:text-[#888888] focus:ring-1 focus:ring-[#161616] focus:border-[#161616]"
                     />
                     {searchQuery && (
                         <button
@@ -175,11 +175,11 @@ export default function Index({ users }: Props) {
                 </div>
 
                 {/* Status Filter Tabs (USR-03 · P1) */}
-                <div className="flex items-center space-x-1.5 bg-[#F5F5F5] p-1 rounded-lg border border-[#D1D1D1] text-xs font-semibold self-start md:self-auto">
+                <div className="flex flex-wrap items-center gap-1.5 bg-[#F5F5F5] p-1 rounded-lg border border-[#D1D1D1] text-xs font-semibold self-stretch sm:self-start md:self-auto">
                     <button
                         type="button"
                         onClick={() => setStatusFilter('all')}
-                        className={`px-3 py-1.5 rounded-md transition-colors ${
+                        className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md transition-colors ${
                             statusFilter === 'all'
                                 ? 'bg-[#FFFFFF] text-[#161616] shadow-sm font-bold border border-[#D1D1D1]'
                                 : 'text-[#666666] hover:text-[#161616]'
@@ -190,7 +190,7 @@ export default function Index({ users }: Props) {
                     <button
                         type="button"
                         onClick={() => setStatusFilter('active')}
-                        className={`px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
+                        className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
                             statusFilter === 'active'
                                 ? 'bg-[#FFFFFF] text-emerald-700 shadow-sm font-bold border border-[#D1D1D1]'
                                 : 'text-[#666666] hover:text-[#161616]'
@@ -202,7 +202,7 @@ export default function Index({ users }: Props) {
                     <button
                         type="button"
                         onClick={() => setStatusFilter('inactive')}
-                        className={`px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
+                        className={`min-h-[38px] sm:min-h-0 px-3 py-1.5 rounded-md transition-colors flex items-center space-x-1.5 ${
                             statusFilter === 'inactive'
                                 ? 'bg-[#161616] text-[#FFFFFF] shadow-sm font-bold border border-[#161616]'
                                 : 'text-[#666666] hover:text-[#161616]'
@@ -230,7 +230,97 @@ export default function Index({ users }: Props) {
                     <span className="text-xs text-[#666666]">RBAC Role-Based Access Control</span>
                 </div>
 
-                <div className="overflow-x-auto">
+                {/* Mobile User Cards (< 768px) */}
+                <div className="md:hidden divide-y divide-[#EBEBEB]">
+                    {filteredUsers.length === 0 ? (
+                        <div className="px-4 py-10 text-center text-sm text-[#666666]">
+                            <p>No system users found matching your search or filter.</p>
+                            {(searchQuery || statusFilter !== 'all') && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSearchQuery('');
+                                        setStatusFilter('all');
+                                    }}
+                                    className="mt-2 min-h-[40px] px-3 py-1.5 text-xs text-[#161616] underline font-bold"
+                                >
+                                    Reset all filters
+                                </button>
+                            )}
+                        </div>
+                    ) : (
+                        filteredUsers.map((u) => (
+                            <div key={`m-${u.id}`} className="p-4 space-y-2.5 bg-[#FFFFFF]">
+                                <div className="flex items-start justify-between gap-2 min-w-0">
+                                    <div className="min-w-0">
+                                        <div className="font-bold text-sm text-[#161616] flex flex-wrap items-center gap-1.5">
+                                            <span className="break-words">{u.name}</span>
+                                            {u.id === currentUser.id && (
+                                                <span className="text-[11px] bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold px-1.5 py-0.5 rounded">
+                                                    You
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div className="text-xs font-mono text-[#666666] break-all mt-0.5">
+                                            @{u.username || '—'} · {u.email}
+                                        </div>
+                                    </div>
+                                    <span
+                                        className={`px-2 py-0.5 text-[11px] rounded-full font-bold uppercase border shrink-0 ${
+                                            u.status === 'active'
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                : 'bg-red-50 text-[#DF0A14] border-red-200'
+                                        }`}
+                                    >
+                                        {u.status}
+                                    </span>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-[#666666]">
+                                    <span
+                                        className={`px-2 py-0.5 text-[11px] rounded-full font-bold uppercase tracking-wider border ${
+                                            u.role === 'admin'
+                                                ? 'bg-purple-50 text-purple-700 border-purple-200'
+                                                : 'bg-[#F5F5F5] text-[#161616] border-[#D1D1D1]'
+                                        }`}
+                                    >
+                                        {u.role}
+                                    </span>
+                                    {u.phone && <span>{u.phone}</span>}
+                                    <span>Last login: {u.last_login_at || 'Never'}</span>
+                                </div>
+                                <div className="flex items-center gap-2 pt-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => setResettingUser(u)}
+                                        className="flex-1 min-h-[40px] px-3 py-2 rounded-lg border border-[#D1D1D1] bg-[#FFFFFF] hover:bg-[#F5F5F5] text-xs font-semibold text-[#161616] transition-colors"
+                                    >
+                                        Reset Password
+                                    </button>
+                                    {u.id !== currentUser.id && (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleToggleStatus(u)}
+                                            className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                                                u.status === 'active'
+                                                    ? 'text-[#DF0A14] bg-red-50 hover:bg-red-100 border-red-200'
+                                                    : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border-emerald-200'
+                                            }`}
+                                        >
+                                            {u.status === 'active' ? 'Deactivate' : 'Activate'}
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+
+                {/* Desktop Table */}
+                <div
+                    tabIndex={0}
+                    aria-label="Registered system users table"
+                    className="hidden md:block overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                >
                     <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
@@ -339,8 +429,8 @@ export default function Index({ users }: Props) {
 
             {/* Modal: Create User Account */}
             {showCreateModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-lg p-6">
+                <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-sm p-3 sm:p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto my-auto p-5 sm:p-6">
                         <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#D1D1D1]">
                             <h3 className="text-lg font-bold text-[#161616]">Provision User Account</h3>
                             <button

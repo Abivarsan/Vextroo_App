@@ -463,7 +463,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                             setDraftEndDate(r.end);
                                             setValidationError(null);
                                         }}
-                                        className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] text-[#161616] border border-[#D1D1D1] transition"
+                                        className="min-h-[38px] sm:min-h-0 text-xs font-bold px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] text-[#161616] border border-[#D1D1D1] transition"
                                     >
                                         This Month
                                     </button>
@@ -475,7 +475,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                             setDraftEndDate(r.end);
                                             setValidationError(null);
                                         }}
-                                        className="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] text-[#161616] border border-[#D1D1D1] transition"
+                                        className="min-h-[38px] sm:min-h-0 text-xs font-bold px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] text-[#161616] border border-[#D1D1D1] transition"
                                     >
                                         Last Month
                                     </button>
@@ -503,7 +503,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                             setValidationError(null);
                                         }}
                                         required={activeReportDef.projectFilter === 'required'}
-                                        className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-[#161616] focus:border-[#161616]"
+                                        className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-base sm:text-sm text-[#161616] focus:ring-[#161616] focus:border-[#161616]"
                                     >
                                         <option value="">
                                             {activeReportDef.projectFilter === 'required'
@@ -536,7 +536,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                                 setDraftStartDate(e.target.value);
                                                 setValidationError(null);
                                             }}
-                                            className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-[#161616] focus:border-[#161616]"
+                                            className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-base sm:text-sm text-[#161616] focus:ring-[#161616] focus:border-[#161616]"
                                         />
                                     </div>
                                     <div className="w-full md:w-44">
@@ -554,7 +554,7 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                                                 setDraftEndDate(e.target.value);
                                                 setValidationError(null);
                                             }}
-                                            className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] focus:ring-[#161616] focus:border-[#161616]"
+                                            className="w-full min-h-[44px] bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-base sm:text-sm text-[#161616] focus:ring-[#161616] focus:border-[#161616]"
                                         />
                                     </div>
                                 </>
@@ -669,7 +669,11 @@ export default function Index({ reportCode, reportData, projects, filters }: Pro
                             </div>
 
                             {/* Detailed Report Table */}
-                            <div className="overflow-x-auto">
+                            <div
+                                tabIndex={0}
+                                aria-label="Report results table"
+                                className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                            >
                                 {!reportData.columns ||
                                 reportData.columns.length === 0 ||
                                 !reportData.rows ||

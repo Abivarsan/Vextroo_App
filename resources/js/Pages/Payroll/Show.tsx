@@ -345,7 +345,7 @@ export default function Show({ period, earnings, settlements }: Props) {
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search worker name or code..."
                             aria-label="Search workers by name or code"
-                            className="w-full min-h-[40px] pl-9 pr-8 py-1.5 bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] focus:ring-[#161616] focus:border-[#161616]"
+                            className="w-full min-h-[44px] sm:min-h-[40px] pl-9 pr-8 py-1.5 bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-base sm:text-sm text-[#161616] placeholder:text-[#888888] focus:ring-[#161616] focus:border-[#161616]"
                         />
                         {searchQuery && (
                             <button

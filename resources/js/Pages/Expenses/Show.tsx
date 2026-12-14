@@ -101,27 +101,27 @@ export default function Show({ expense }: Props) {
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex justify-between items-center">
-                    <div className="flex items-center space-x-3">
-                        <span className="font-mono text-sm px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold">
+                <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <span className="font-mono text-xs sm:text-sm px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-bold shrink-0">
                             {expense.expense_code}
                         </span>
-                        <h1 className="text-xl font-bold text-[#161616]">
+                        <h1 className="text-lg sm:text-xl font-bold text-[#161616] break-words min-w-0">
                             Vendor Bill: {expense.vendor?.name ?? expense.vendor_name_adhoc ?? 'Ad-hoc'}
                         </h1>
-                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${getStateBadge(expense.state)}`}>
+                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border shrink-0 ${getStateBadge(expense.state)}`}>
                             {expense.state}
                         </span>
-                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${getPaymentBadge(expense.payment_status)}`}>
+                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border shrink-0 ${getPaymentBadge(expense.payment_status)}`}>
                             {expense.payment_status}
                         </span>
                     </div>
 
-                    <div className="flex items-center space-x-2">
+                    <div className="flex flex-wrap items-center gap-2">
                         {expense.state === 'Draft' && (
                             <button
                                 onClick={handlePost}
-                                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition"
+                                className="min-h-[40px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition"
                             >
                                 Post to Costs
                             </button>
@@ -129,7 +129,7 @@ export default function Show({ expense }: Props) {
                         {expense.state === 'Posted' && (
                             <button
                                 onClick={() => setShowVoidModal(true)}
-                                className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition"
+                                className="min-h-[40px] bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition"
                             >
                                 Void Expense
                             </button>
@@ -137,14 +137,14 @@ export default function Show({ expense }: Props) {
                         {expense.state === 'Posted' && expense.outstanding_balance > 0 && (
                             <button
                                 onClick={() => setShowSettleModal(true)}
-                                className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-xs font-bold px-3 py-2 rounded-xl shadow-md shadow-[#DF0A14]/20 transition"
+                                className="min-h-[40px] bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] text-xs font-bold px-3.5 py-2 rounded-xl shadow-md shadow-[#DF0A14]/20 transition"
                             >
                                 Record Payment Settlement
                             </button>
                         )}
                         <Link
                             href={route('expenses.index')}
-                            className="text-xs font-semibold text-[#666666] hover:text-[#161616] ml-2 transition"
+                            className="inline-flex items-center min-h-[40px] px-2 text-xs font-semibold text-[#666666] hover:text-[#161616] transition"
                         >
                             &larr; Back
                         </Link>
@@ -187,9 +187,13 @@ export default function Show({ expense }: Props) {
             </div>
 
             {/* Line Items Table */}
-            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm mb-6">
+            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-4 sm:p-6 shadow-sm mb-6">
                 <h2 className="text-base font-bold text-[#161616] mb-4">Cost Line Allocations</h2>
-                <div className="overflow-x-auto">
+                <div
+                    tabIndex={0}
+                    aria-label="Cost line allocations table"
+                    className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20 rounded-xl"
+                >
                     <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold tracking-wider">
                             <tr>
@@ -228,37 +232,42 @@ export default function Show({ expense }: Props) {
             </div>
 
             {/* Supplier Settlements (Payments Made) */}
-            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-6 shadow-sm mb-6">
+            <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl p-4 sm:p-6 shadow-sm mb-6">
                 <h2 className="text-base font-bold text-[#161616] mb-4">Supplier Payment Settlements</h2>
-                <div className="overflow-x-auto">
-                    <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
-                        <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold tracking-wider">
-                            <tr>
-                                <th className="py-3 px-4 text-left">Payment Date</th>
-                                <th className="py-3 px-4 text-left">Method</th>
-                                <th className="py-3 px-4 text-left">Reference</th>
-                                <th className="py-3 px-4 text-left">Recorded By</th>
-                                <th className="py-3 px-4 text-right">Settled Amount</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#E5E5E5]">
-                            {expense.settlements.map((s) => (
-                                <tr key={s.id} className="hover:bg-[#F9F9F9] transition-colors">
-                                    <td className="py-3 px-4 text-[#161616] font-medium">{s.payment_date}</td>
-                                    <td className="py-3 px-4 text-[#666666]">{s.method}</td>
-                                    <td className="py-3 px-4 text-[#666666]">{s.reference || '—'}</td>
-                                    <td className="py-3 px-4 text-[#888888] text-xs">{s.creator?.name ?? 'System'}</td>
-                                    <td className="py-3 px-4 text-right font-bold text-emerald-700">{formatCurrency(s.amount)}</td>
-                                </tr>
-                            ))}
-                            {expense.settlements.length === 0 && (
+                {expense.settlements.length === 0 ? (
+                    <div className="py-6 text-center text-sm text-[#888888]">
+                        No payment settlements recorded yet.
+                    </div>
+                ) : (
+                    <div
+                        tabIndex={0}
+                        aria-label="Supplier payment settlements table"
+                        className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20 rounded-xl"
+                    >
+                        <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
+                            <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold tracking-wider">
                                 <tr>
-                                    <td colSpan={5} className="py-4 text-center text-[#888888]">No payment settlements recorded yet.</td>
+                                    <th className="py-3 px-4 text-left">Payment Date</th>
+                                    <th className="py-3 px-4 text-left">Method</th>
+                                    <th className="py-3 px-4 text-left">Reference</th>
+                                    <th className="py-3 px-4 text-left">Recorded By</th>
+                                    <th className="py-3 px-4 text-right">Settled Amount</th>
                                 </tr>
-                            )}
-                        </tbody>
-                    </table>
-                </div>
+                            </thead>
+                            <tbody className="divide-y divide-[#E5E5E5]">
+                                {expense.settlements.map((s) => (
+                                    <tr key={s.id} className="hover:bg-[#F9F9F9] transition-colors">
+                                        <td className="py-3 px-4 text-[#161616] font-medium whitespace-nowrap">{s.payment_date}</td>
+                                        <td className="py-3 px-4 text-[#666666]">{s.method}</td>
+                                        <td className="py-3 px-4 text-[#666666]">{s.reference || '—'}</td>
+                                        <td className="py-3 px-4 text-[#888888] text-xs">{s.creator?.name ?? 'System'}</td>
+                                        <td className="py-3 px-4 text-right font-bold text-emerald-700 whitespace-nowrap tabular-nums">{formatCurrency(s.amount)}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
             </div>
 
             {/* Attached Documents */}
@@ -284,8 +293,8 @@ export default function Show({ expense }: Props) {
 
             {/* Void Modal */}
             {showVoidModal && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl max-w-md w-full p-6 shadow-2xl text-[#161616]">
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-start sm:items-center justify-center overflow-y-auto z-50 p-3 sm:p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto my-auto p-5 sm:p-6 shadow-2xl text-[#161616]">
                         <h3 className="text-lg font-bold text-[#161616] mb-2">Void Expense Voucher</h3>
                         <p className="text-xs text-[#666666] mb-4">
                             Voiding reverses the incurred cost effect from project budgets while preserving the audit record.
@@ -298,22 +307,22 @@ export default function Show({ expense }: Props) {
                                     value={voidForm.data.void_reason}
                                     onChange={(e) => voidForm.setData('void_reason', e.target.value)}
                                     placeholder="State why this expense is being voided..."
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-base sm:text-sm focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 ></textarea>
                             </div>
-                            <div className="flex justify-end space-x-2">
+                            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
                                 <button
                                     type="button"
                                     onClick={() => setShowVoidModal(false)}
-                                    className="px-4 py-2 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition"
+                                    className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={voidForm.processing}
-                                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md transition"
+                                    className="min-h-[44px] sm:min-h-0 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md transition"
                                 >
                                     Confirm Void
                                 </button>
@@ -325,8 +334,8 @@ export default function Show({ expense }: Props) {
 
             {/* Settle Modal */}
             {showSettleModal && (
-                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl max-w-md w-full p-6 shadow-2xl text-[#161616]">
+                <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-start sm:items-center justify-center overflow-y-auto z-50 p-3 sm:p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl max-w-md w-full max-h-[calc(100dvh-2rem)] overflow-y-auto my-auto p-5 sm:p-6 shadow-2xl text-[#161616]">
                         <h3 className="text-lg font-bold text-[#161616] mb-2">Record Supplier Settlement</h3>
                         <p className="text-xs text-[#666666] mb-4">
                             Disburse payment against this bill. Settling settles liability; it does NOT create a new project cost.
@@ -338,7 +347,7 @@ export default function Show({ expense }: Props) {
                                     type="date"
                                     value={settleForm.data.payment_date}
                                     onChange={(e) => settleForm.setData('payment_date', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-base sm:text-sm focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                             </div>
@@ -346,11 +355,12 @@ export default function Show({ expense }: Props) {
                                 <label className="block text-xs font-bold uppercase text-[#161616] mb-1 tracking-wider">Amount (£) *</label>
                                 <input
                                     type="number"
+                                    inputMode="decimal"
                                     step="0.01"
                                     max={expense.outstanding_balance}
                                     value={settleForm.data.amount}
                                     onChange={(e) => settleForm.setData('amount', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-base sm:text-sm font-bold focus:ring-[#161616] focus:border-[#161616]"
                                     required
                                 />
                             </div>
@@ -359,7 +369,7 @@ export default function Show({ expense }: Props) {
                                 <select
                                     value={settleForm.data.method}
                                     onChange={(e) => settleForm.setData('method', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-base sm:text-sm focus:ring-[#161616] focus:border-[#161616]"
                                 >
                                     <option value="Cash">Cash</option>
                                     <option value="Bank Transfer">Bank Transfer</option>
@@ -373,21 +383,21 @@ export default function Show({ expense }: Props) {
                                     placeholder="Cheque # or transfer ref"
                                     value={settleForm.data.reference}
                                     onChange={(e) => settleForm.setData('reference', e.target.value)}
-                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-[#161616] focus:border-[#161616]"
+                                    className="w-full bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] placeholder:text-[#888888] rounded-xl text-base sm:text-sm focus:ring-[#161616] focus:border-[#161616]"
                                 />
                             </div>
-                            <div className="flex justify-end space-x-2">
+                            <div className="flex flex-col-reverse sm:flex-row justify-end gap-2">
                                 <button
                                     type="button"
                                     onClick={() => setShowSettleModal(false)}
-                                    className="px-4 py-2 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition"
+                                    className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] text-sm font-semibold text-[#161616] hover:bg-[#F5F5F5] transition"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={settleForm.processing}
-                                    className="bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] px-4 py-2 rounded-xl text-sm font-bold shadow-md shadow-[#DF0A14]/20 transition"
+                                    className="min-h-[44px] sm:min-h-0 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] px-4 py-2 rounded-xl text-sm font-bold shadow-md shadow-[#DF0A14]/20 transition"
                                 >
                                     Record Payment
                                 </button>

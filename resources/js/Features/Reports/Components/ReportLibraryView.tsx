@@ -79,7 +79,7 @@ export default function ReportLibraryView({
                             onChange={(e) => onSearchChange(e.target.value)}
                             placeholder="Search reports by name, code (e.g. R04), or topic..."
                             aria-label="Search report library"
-                            className="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-sm text-[#161616] placeholder:text-[#888888] focus:ring-[#161616] focus:border-[#161616]"
+                            className="w-full min-h-[44px] pl-10 pr-9 py-2 bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl text-base sm:text-sm text-[#161616] placeholder:text-[#888888] focus:ring-[#161616] focus:border-[#161616]"
                         />
                         {searchQuery && (
                             <button

@@ -122,7 +122,16 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                     <span className="text-xs text-[#666666]">FRS R08 Billing Statement</span>
                 </div>
 
-                <div className="overflow-x-auto">
+                {invoices.data.length === 0 ? (
+                    <div className="px-4 py-10 text-center text-sm text-[#666666]">
+                        No client invoices recorded. Click &quot;+ Raise Progress Invoice&quot; to add one.
+                    </div>
+                ) : (
+                <div
+                    tabIndex={0}
+                    aria-label="Client invoices table"
+                    className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                >
                     <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
@@ -137,14 +146,7 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E5E5E5]">
-                            {invoices.data.length === 0 ? (
-                                <tr>
-                                    <td colSpan={8} className="px-4 py-8 text-center text-[#888888]">
-                                        No client invoices recorded. Click "+ Raise Progress Invoice" to add one.
-                                    </td>
-                                </tr>
-                            ) : (
-                                invoices.data.map((inv) => (
+                            {invoices.data.map((inv) => (
                                     <tr key={inv.id} className="hover:bg-[#F9F9F9] transition-colors">
                                         <td className="px-4 py-3 font-mono font-bold text-[#161616] whitespace-nowrap">
                                             {inv.invoice_number}
@@ -184,11 +186,11 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
                                             </span>
                                         </td>
                                     </tr>
-                                ))
-                            )}
+                                ))}
                         </tbody>
                     </table>
                 </div>
+                )}
 
                 {/* Pagination */}
                 {invoices.links && invoices.links.length > 3 && (
@@ -213,8 +215,8 @@ export default function Invoices({ invoices, projects, suggestedNumber }: Props)
 
             {/* Modal: Create Client Invoice */}
             {showModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl w-full max-w-lg p-6 text-[#161616]">
+                <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-xs p-3 sm:p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto my-auto p-5 sm:p-6 text-[#161616]">
                         <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#E5E5E5]">
                             <h3 className="text-lg font-bold text-[#161616]">Raise Progress Billing Invoice</h3>
                             <button

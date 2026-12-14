@@ -117,7 +117,16 @@ export default function Advances({ advances, workers }: Props) {
                     <span className="text-xs text-[#666666]">Auto-deducted at monthly wage calculation</span>
                 </div>
 
-                <div className="overflow-x-auto">
+                {advances.data.length === 0 ? (
+                    <div className="px-4 py-10 text-center text-sm text-[#666666]">
+                        No wage advances recorded yet. Click &quot;+ Issue Salary Advance&quot; to record one.
+                    </div>
+                ) : (
+                <div
+                    tabIndex={0}
+                    aria-label="Wage advances transaction log table"
+                    className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                >
                     <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
@@ -131,14 +140,7 @@ export default function Advances({ advances, workers }: Props) {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#EBEBEB]">
-                            {advances.data.length === 0 ? (
-                                <tr>
-                                    <td colSpan={7} className="px-4 py-8 text-center text-[#888888]">
-                                        No wage advances recorded yet. Click "+ Issue Salary Advance" to record one.
-                                    </td>
-                                </tr>
-                            ) : (
-                                advances.data.map((a) => (
+                            {advances.data.map((a) => (
                                     <tr key={a.id} className="hover:bg-[#F9F9F9] transition-colors">
                                         <td className="px-4 py-3 font-semibold text-[#161616] whitespace-nowrap">
                                             {a.advance_date}
@@ -174,11 +176,11 @@ export default function Advances({ advances, workers }: Props) {
                                             <div className="text-[#888888] font-light mt-0.5">By: {a.creator_name || 'System'}</div>
                                         </td>
                                     </tr>
-                                ))
-                            )}
+                                ))}
                         </tbody>
                     </table>
                 </div>
+                )}
 
                 {/* Pagination */}
                 {advances.links && advances.links.length > 3 && (
@@ -203,8 +205,8 @@ export default function Advances({ advances, workers }: Props) {
 
             {/* Modal: Issue Salary Advance */}
             {showModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-lg p-6">
+                <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-sm p-3 sm:p-4">
+                    <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-xl shadow-2xl w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto my-auto p-5 sm:p-6">
                         <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#D1D1D1]">
                             <h3 className="text-lg font-bold text-[#161616]">Record Salary Advance</h3>
                             <button
