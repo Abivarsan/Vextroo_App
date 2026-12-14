@@ -145,7 +145,7 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search by name, code, phone, bank..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
+                            className="w-full min-h-[44px] sm:min-h-0 bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-2 sm:py-1.5 text-base sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                         {search && (
                             <button
@@ -160,7 +160,95 @@ export default function Vendors({ vendors, suggestedCode, filters }: Props) {
                     </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                {/* Mobile Vendor Cards (< 768px) */}
+                <div className="md:hidden divide-y divide-[#EBEBEB]">
+                    {vendors.data.length === 0 ? (
+                        <div className="px-4 py-10 text-center text-sm text-[#666666]">
+                            {search ? (
+                                <div className="flex flex-col items-center space-y-2">
+                                    <Search className="w-7 h-7 text-[#CCCCCC]" />
+                                    <p className="font-semibold text-[#161616]">No vendors matching &quot;{search}&quot;</p>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearch('')}
+                                        className="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#161616] underline"
+                                    >
+                                        Clear search
+                                    </button>
+                                </div>
+                            ) : (
+                                'No vendors found. Click "+ Register Vendor" to add your first supplier or subcontractor.'
+                            )}
+                        </div>
+                    ) : (
+                        vendors.data.map((v) => (
+                            <div key={`m-${v.id}`} className="p-4 space-y-2.5 bg-[#FFFFFF]">
+                                <div className="flex items-start justify-between gap-2 min-w-0">
+                                    <div className="min-w-0">
+                                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F5F5F5] border border-[#D1D1D1] text-[#161616]">
+                                            {v.vendor_code}
+                                        </span>
+                                        <div className="font-bold text-sm text-[#161616] mt-1 break-words">{v.name}</div>
+                                    </div>
+                                    <span
+                                        className={`px-2 py-0.5 text-[11px] rounded-full font-bold uppercase border shrink-0 ${
+                                            v.status === 'active'
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                : 'bg-[#F5F5F5] text-[#666666] border border-[#D1D1D1]'
+                                        }`}
+                                    >
+                                        {v.status}
+                                    </span>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-[#666666]">
+                                    <span
+                                        className={`px-2 py-0.5 text-[11px] rounded-full font-bold uppercase tracking-wider border ${
+                                            v.type === 'subcontractor'
+                                                ? 'bg-purple-50 text-purple-700 border-purple-200'
+                                                : 'bg-blue-50 text-blue-700 border-blue-200'
+                                        }`}
+                                    >
+                                        {v.type}
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded-full bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-medium">
+                                        {v.expenses_count} Bills
+                                    </span>
+                                    {v.phone && <span className="break-all">{v.phone}</span>}
+                                    {v.bank_reference && <span className="font-mono">Bank: {v.bank_reference}</span>}
+                                </div>
+                                {isAdmin && (
+                                    <div className="flex items-center gap-2 pt-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => handleToggleStatus(v)}
+                                            className={`flex-1 min-h-[40px] text-xs font-semibold px-3 py-2 rounded-lg transition-colors ${
+                                                v.status === 'active'
+                                                    ? 'text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+                                                    : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
+                                            }`}
+                                        >
+                                            {v.status === 'active' ? 'Deactivate' : 'Activate'}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDelete(v)}
+                                            className="min-h-[40px] text-xs font-semibold px-3.5 py-2 rounded-lg text-[#DF0A14] bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
+                                        >
+                                            Delete
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        ))
+                    )}
+                </div>
+
+                {/* Desktop Table */}
+                <div
+                    tabIndex={0}
+                    aria-label="Registered vendors table"
+                    className="hidden md:block overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                >
                     <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>

@@ -151,7 +151,16 @@ export default function Receipts({ receipts, projects }: Props) {
                     <span className="text-xs text-[#666666]">Immutable ledger (Reversible only via Void)</span>
                 </div>
 
-                <div className="overflow-x-auto">
+                {receipts.data.length === 0 ? (
+                    <div className="px-4 py-10 text-center text-sm text-[#666666]">
+                        No client receipts recorded yet. Click &quot;+ Record Client Payment&quot; to add one.
+                    </div>
+                ) : (
+                <div
+                    tabIndex={0}
+                    aria-label="Client payments journal table"
+                    className="overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                >
                     <table className="min-w-full divide-y divide-[#E5E5E5] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>
@@ -166,14 +175,7 @@ export default function Receipts({ receipts, projects }: Props) {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-[#E5E5E5]">
-                            {receipts.data.length === 0 ? (
-                                <tr>
-                                    <td colSpan={8} className="px-4 py-8 text-center text-[#888888]">
-                                        No client receipts recorded yet. Click "+ Record Client Payment" to add one.
-                                    </td>
-                                </tr>
-                            ) : (
-                                receipts.data.map((r) => (
+                            {receipts.data.map((r) => (
                                     <tr key={r.id} className="hover:bg-[#F9F9F9] transition-colors">
                                         <td className="px-4 py-3 font-semibold text-[#161616] whitespace-nowrap">
                                             {r.receipt_date}
@@ -227,11 +229,11 @@ export default function Receipts({ receipts, projects }: Props) {
                                             )}
                                         </td>
                                     </tr>
-                                ))
-                            )}
+                                ))}
                         </tbody>
                     </table>
                 </div>
+                )}
 
                 {/* Pagination */}
                 {receipts.links && receipts.links.length > 3 && (

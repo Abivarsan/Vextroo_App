@@ -182,7 +182,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     <button
                                         type="button"
                                         onClick={() => handleOpenEdit(w)}
-                                        className="text-xs font-bold px-3 py-1.5 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] transition active:scale-95 inline-flex items-center gap-1"
+                                        className="min-h-[40px] text-xs font-bold px-3.5 py-2 rounded-xl border border-[#D1D1D1] bg-[#FFFFFF] hover:bg-[#F5F5F5] text-[#161616] transition active:scale-95 inline-flex items-center gap-1"
                                     >
                                         <Pencil className="w-3.5 h-3.5" />
                                         Edit
@@ -190,7 +190,7 @@ export default function Index({ workers, suggestedCode, filters }: Props) {
                                     <button
                                         type="button"
                                         onClick={() => handleToggleStatus(w)}
-                                        className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition active:scale-95 ${
+                                        className={`min-h-[40px] text-xs font-bold px-3.5 py-2 rounded-xl border transition active:scale-95 ${
                                             w.status === 'active'
                                                 ? 'text-amber-700 bg-amber-50 hover:bg-amber-100 border-amber-200'
                                                 : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border-emerald-200'

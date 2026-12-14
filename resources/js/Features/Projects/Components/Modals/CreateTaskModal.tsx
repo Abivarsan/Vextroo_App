@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useForm } from '@inertiajs/react';
 
 interface Props {
@@ -18,11 +18,24 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
         progress_percent: 0,
     });
 
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape' && !createTaskForm.processing) {
+                onClose();
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isOpen, createTaskForm.processing, onClose]);
+
     if (!isOpen) return null;
 
     const handleCreateTask = (e: React.FormEvent) => {
         e.preventDefault();
+        if (createTaskForm.processing) return;
         createTaskForm.post(route('projects.tasks.store', projectId), {
+            preserveScroll: true,
             onSuccess: () => {
                 createTaskForm.reset();
                 onClose();
@@ -31,14 +44,20 @@ export default function CreateTaskModal({ projectId, isOpen, onClose, staffUsers
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Add Milestone or Task"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+        >
             <div className="bg-[#FFFFFF] border border-[#D1D1D1] rounded-2xl shadow-2xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 duration-150 text-[#161616]">
                 <div className="flex justify-between items-center mb-4 border-b border-[#E5E5E5] pb-3">
                     <h3 className="text-base font-bold text-[#161616]">Add Milestone / Task</h3>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="text-[#666666] hover:text-[#161616] text-lg font-bold"
+                        aria-label="Close modal"
+                        className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-lg text-[#666666] hover:text-[#161616] hover:bg-[#F5F5F5] text-lg font-bold"
                     >
                         ✕
                     </button>

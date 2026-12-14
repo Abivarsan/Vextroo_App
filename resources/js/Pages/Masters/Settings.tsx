@@ -66,6 +66,7 @@ export default function Settings({ settings }: Props) {
                                 <div className="flex items-center">
                                     <input
                                         type="number"
+                                        inputMode="decimal"
                                         step="0.5"
                                         min="1"
                                         max="24"
@@ -76,7 +77,7 @@ export default function Settings({ settings }: Props) {
                                                 parseFloat(e.target.value) || 0
                                             )
                                         }
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
+                                        className="w-full min-h-[44px] sm:min-h-0 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-base sm:text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                                         required
                                     />
                                     <span className="ml-2.5 text-sm text-[#666666] font-medium shrink-0">
@@ -100,6 +101,7 @@ export default function Settings({ settings }: Props) {
                                 <div className="flex items-center">
                                     <input
                                         type="number"
+                                        inputMode="decimal"
                                         step="0.05"
                                         min="1"
                                         max="5"
@@ -110,7 +112,7 @@ export default function Settings({ settings }: Props) {
                                                 parseFloat(e.target.value) || 0
                                             )
                                         }
-                                        className="w-full bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
+                                        className="w-full min-h-[44px] sm:min-h-0 bg-[#FFFFFF] border border-[#D1D1D1] rounded-lg text-base sm:text-sm text-[#161616] focus:ring-1 focus:ring-[#161616] focus:border-[#161616] py-2 px-3"
                                         required
                                     />
                                     <span className="ml-2.5 text-sm text-[#666666] font-medium shrink-0">
@@ -138,7 +140,7 @@ export default function Settings({ settings }: Props) {
                                     type="text"
                                     value={settings.currency}
                                     disabled
-                                    className="w-full bg-[#F5F5F5] border border-[#D1D1D1] rounded-lg text-sm text-[#666666] cursor-not-allowed font-mono py-2 px-3"
+                                    className="w-full min-h-[44px] sm:min-h-0 bg-[#F5F5F5] border border-[#D1D1D1] rounded-lg text-base sm:text-sm text-[#666666] cursor-not-allowed font-mono py-2 px-3"
                                 />
                                 <span className="text-xs text-[#666666] mt-1.5 block">
                                     British Pound Sterling (GBP, £)
@@ -153,7 +155,7 @@ export default function Settings({ settings }: Props) {
                                     type="text"
                                     value={settings.timezone}
                                     disabled
-                                    className="w-full bg-[#F5F5F5] border border-[#D1D1D1] rounded-lg text-sm text-[#666666] cursor-not-allowed font-mono py-2 px-3"
+                                    className="w-full min-h-[44px] sm:min-h-0 bg-[#F5F5F5] border border-[#D1D1D1] rounded-lg text-base sm:text-sm text-[#666666] cursor-not-allowed font-mono py-2 px-3"
                                 />
                                 <span className="text-xs text-[#666666] mt-1.5 block">
                                     Europe/London (GMT/BST - Automatic Daylight Saving Time)
@@ -165,7 +167,7 @@ export default function Settings({ settings }: Props) {
                             <button
                                 type="submit"
                                 disabled={opForm.processing}
-                                className="px-6 py-2.5 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 disabled:opacity-50"
+                                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 bg-[#DF0A14] hover:bg-[#B80810] text-[#FFFFFF] rounded-lg text-sm font-bold shadow-sm transition-all active:scale-95 disabled:opacity-50"
                             >
                                 {opForm.processing ? 'Saving...' : 'Update Operational Baselines'}
                             </button>

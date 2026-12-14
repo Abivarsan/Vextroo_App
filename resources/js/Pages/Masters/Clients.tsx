@@ -142,7 +142,7 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search by name, code, phone, address..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-1.5 text-xs sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
+                            className="w-full min-h-[44px] sm:min-h-0 bg-[#FFFFFF] border border-[#D1D1D1] pl-9 pr-8 py-2 sm:py-1.5 text-base sm:text-sm text-[#161616] placeholder:text-[#888888] rounded-lg focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                         {search && (
                             <button
@@ -157,7 +157,88 @@ export default function Clients({ clients, suggestedCode, filters }: Props) {
                     </div>
                 </div>
 
-                <div className="overflow-x-auto">
+                {/* Mobile Client Cards (< 768px) */}
+                <div className="md:hidden divide-y divide-[#EBEBEB]">
+                    {clients.data.length === 0 ? (
+                        <div className="px-4 py-10 text-center text-sm text-[#666666]">
+                            {search ? (
+                                <div className="flex flex-col items-center space-y-2">
+                                    <Search className="w-7 h-7 text-[#CCCCCC]" />
+                                    <p className="font-semibold text-[#161616]">No clients matching &quot;{search}&quot;</p>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSearch('')}
+                                        className="min-h-[40px] px-3 py-1.5 text-xs font-bold text-[#161616] underline"
+                                    >
+                                        Clear search
+                                    </button>
+                                </div>
+                            ) : (
+                                'No clients found. Click "+ Register Client" to add your first client.'
+                            )}
+                        </div>
+                    ) : (
+                        clients.data.map((c) => (
+                            <div key={`m-${c.id}`} className="p-4 space-y-2.5 bg-[#FFFFFF]">
+                                <div className="flex items-start justify-between gap-2 min-w-0">
+                                    <div className="min-w-0">
+                                        <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#F5F5F5] border border-[#D1D1D1] text-[#161616]">
+                                            {c.client_code}
+                                        </span>
+                                        <div className="font-bold text-sm text-[#161616] mt-1 break-words">{c.name}</div>
+                                        {c.organization && <div className="text-xs text-[#666666] break-words">{c.organization}</div>}
+                                    </div>
+                                    <span
+                                        className={`px-2 py-0.5 text-[11px] rounded-full font-bold uppercase border shrink-0 ${
+                                            c.status === 'active'
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                                : 'bg-[#F5F5F5] text-[#666666] border border-[#D1D1D1]'
+                                        }`}
+                                    >
+                                        {c.status}
+                                    </span>
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-[#666666]">
+                                    <span className="px-2 py-0.5 rounded-full bg-[#F5F5F5] text-[#161616] border border-[#D1D1D1] font-medium">
+                                        {c.projects_count} Projects
+                                    </span>
+                                    {c.phone && <span className="break-all">{c.phone}</span>}
+                                    {c.email && <span className="break-all">{c.email}</span>}
+                                </div>
+                                {c.billing_address && (
+                                    <p className="text-xs text-[#666666] break-words">{c.billing_address}</p>
+                                )}
+                                <div className="flex items-center gap-2 pt-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => handleToggleStatus(c)}
+                                        className={`flex-1 min-h-[40px] text-xs font-semibold px-3 py-2 rounded-lg transition-colors ${
+                                            c.status === 'active'
+                                                ? 'text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+                                                : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
+                                        }`}
+                                    >
+                                        {c.status === 'active' ? 'Deactivate' : 'Activate'}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleDelete(c)}
+                                        className="min-h-[40px] text-xs font-semibold px-3.5 py-2 rounded-lg text-[#DF0A14] bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+
+                {/* Desktop Table */}
+                <div
+                    tabIndex={0}
+                    aria-label="Registered clients table"
+                    className="hidden md:block overflow-x-auto focus:outline-none focus:ring-2 focus:ring-[#161616]/20"
+                >
                     <table className="min-w-full divide-y divide-[#EBEBEB] text-sm">
                         <thead className="bg-[#F5F5F5] text-[#666666] uppercase text-xs font-semibold">
                             <tr>

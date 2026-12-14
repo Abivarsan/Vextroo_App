@@ -14,6 +14,7 @@ export default function TasksMilestonesTab({
     onOpenEditModal,
 }: Props) {
     const [taskFilter, setTaskFilter] = useState<'all' | 'incomplete' | 'overdue' | 'completed'>('all');
+    const [togglingTaskId, setTogglingTaskId] = useState<number | null>(null);
 
     const totalTasksCount = project.tasks.length;
     const completedTasksCount = project.tasks.filter((t) => t.status === 'Completed').length;
@@ -28,7 +29,9 @@ export default function TasksMilestonesTab({
     });
 
     const handleToggleTaskComplete = (task: TaskItem) => {
+        if (togglingTaskId === task.id) return;
         const isCompleted = task.status === 'Completed';
+        setTogglingTaskId(task.id);
         router.put(
             route('projects.tasks.update', [project.id, task.id]),
             {
@@ -37,6 +40,7 @@ export default function TasksMilestonesTab({
             },
             {
                 preserveScroll: true,
+                onFinish: () => setTogglingTaskId(null),
             }
         );
     };
@@ -186,9 +190,11 @@ export default function TasksMilestonesTab({
                                 <div className="flex items-start space-x-3 flex-1 min-w-0">
                                     <button
                                         type="button"
+                                        disabled={togglingTaskId === t.id}
                                         onClick={() => handleToggleTaskComplete(t)}
+                                        aria-label={t.status === 'Completed' ? `Mark ${t.name} incomplete` : `Mark ${t.name} completed`}
                                         title={t.status === 'Completed' ? 'Mark incomplete' : 'Mark completed'}
-                                        className={`mt-0.5 h-6 w-6 rounded-full flex items-center justify-center border text-xs font-bold transition-colors shrink-0 ${
+                                        className={`mt-0.5 h-7 w-7 rounded-full flex items-center justify-center border text-xs font-bold transition-colors shrink-0 disabled:opacity-50 ${
                                             t.status === 'Completed'
                                                 ? 'bg-emerald-600 border-emerald-600 text-white hover:bg-emerald-700'
                                                 : 'border-[#D1D1D1] hover:border-emerald-600 text-transparent hover:text-emerald-600'

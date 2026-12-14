@@ -99,7 +99,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search code, invoice #, vendor..."
-                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-10 pr-4 py-2.5 text-[#161616] placeholder:text-[#888888] rounded-xl text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
+                            className="w-full bg-[#FFFFFF] border border-[#D1D1D1] pl-10 pr-4 py-2.5 text-[#161616] placeholder:text-[#888888] rounded-xl text-base sm:text-sm focus:ring-1 focus:ring-[#161616] focus:border-[#161616] transition"
                         />
                     </div>
 
@@ -107,7 +107,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         <select
                             value={state}
                             onChange={(e) => setState(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-base sm:text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial"
                         >
                             <option value="">All States</option>
                             <option value="Draft">Draft</option>
@@ -118,7 +118,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         <select
                             value={vendorId}
                             onChange={(e) => setVendorId(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial max-w-[180px]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-base sm:text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial sm:max-w-[180px]"
                         >
                             <option value="">All Vendors</option>
                             {vendors.map((v) => (
@@ -129,7 +129,7 @@ export default function Index({ expenses, projects, vendors, filters }: Props) {
                         <select
                             value={projectId}
                             onChange={(e) => setProjectId(e.target.value)}
-                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial max-w-[180px]"
+                            className="bg-[#FFFFFF] border border-[#D1D1D1] text-[#161616] rounded-xl text-base sm:text-sm py-2.5 px-3 focus:ring-1 focus:ring-[#161616] focus:border-[#161616] flex-1 sm:flex-initial sm:max-w-[180px]"
                         >
                             <option value="">All Projects</option>
                             {projects.map((p) => (
